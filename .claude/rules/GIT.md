@@ -9,9 +9,9 @@
 - Pushing unverified or bugged commits pollutes PR history and is strictly prohibited.
 
 ## PR and Main Merge Workflow Guard
-- **DEFAULT MERGE WORKFLOW IS VIA PULL REQUEST TO MAIN ON GITHUB.**
-- The standard path is: push the feature branch (once approved), create a Pull Request targeting `main`, and merge through GitHub PR (`gh pr merge`).
-- **NEVER merge feature branches directly into local `main` without an explicit manual override from the user** (e.g. "merge locally to main").
+- **DEFAULT FEATURE PR TARGET IS `develop`; RELEASES PROMOTE `develop` → `main` VIA PR ON GITHUB.**
+- The standard path is: push the feature branch (once approved), create a Pull Request targeting `develop`, and merge through GitHub PR (`gh pr merge`). Promote `develop` to `main` via a release PR on GitHub.
+- **NEVER merge feature branches directly into local `main` or `develop` without an explicit manual override from the user** (e.g. "merge locally to develop").
 - **ALWAYS assign PRs to `@me` (`--assignee "@me"`) upon creation.**
 
 ## Working Tree & Scope Isolation Guard
