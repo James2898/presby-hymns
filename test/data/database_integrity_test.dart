@@ -102,20 +102,20 @@ void main() {
           'All chord tokens must match musical regex. Invalid chords found:\n${invalidChords.join('\n')}',
     );
 
-    // 5. Verify PRAGMA user_version and meta schema_version match Drift v2 (AM-2)
+    // 5. Verify PRAGMA user_version and meta schema_version match Drift v3
     final userVersion =
         db.select('PRAGMA user_version;').first.values.first as int;
     expect(
       userVersion,
-      equals(2),
-      reason: 'PRAGMA user_version must match Drift schemaVersion (2)',
+      equals(3),
+      reason: 'PRAGMA user_version must match Drift schemaVersion (3)',
     );
     final schemaVersionMeta =
         db
                 .select("SELECT value FROM meta WHERE key = 'schema_version';")
                 .first['value']
             as String;
-    expect(schemaVersionMeta, equals('2'));
+    expect(schemaVersionMeta, equals('3'));
 
     // 6. Verify Tagalog Responsive Readings table & lines (AC-8..AC-15)
     final readings = db.select(
@@ -230,6 +230,104 @@ void main() {
         '1 Pedro 1:24-25; Santiago 4:14; Galacia 6:10; Efeso 6:16; Colosas 3:13; Mateo 28:19-20',
       ),
     );
+
+    // 9. Verify total responsive reading lines count (571) and total unique hymns (173)
+    final uniqueHymnsCount =
+        db.select('SELECT COUNT(*) as c FROM hymns;').first['c'] as int;
+    expect(uniqueHymnsCount, equals(173));
+    final totalReadingLinesCount =
+        db
+                .select('SELECT COUNT(*) as c FROM responsive_reading_lines;')
+                .first['c']
+            as int;
+    expect(totalReadingLinesCount, equals(571));
+
+    // 10. Verify Westminster Shorter Catechism table (Q. 1..107)
+    final catechismRows = db.select(
+      "SELECT id, language, number, question, answer, scripture_proofs FROM catechism_questions WHERE language = 'EN' ORDER BY number ASC;",
+    );
+    expect(
+      catechismRows.length,
+      equals(107),
+      reason: 'Must contain all 107 English Westminster Shorter Catechism rows',
+    );
+
+    for (int i = 0; i < catechismRows.length; i++) {
+      final row = catechismRows[i];
+      final expectedNum = i + 1;
+      final num = row['number'] as int;
+      final question = row['question'] as String;
+      final answer = row['answer'] as String;
+      final proofs = row['scripture_proofs'] as String;
+
+      expect(
+        num,
+        equals(expectedNum),
+        reason: 'Catechism questions must be contiguous 1..107',
+      );
+      expect(
+        question.trim().isNotEmpty,
+        isTrue,
+        reason: 'Q.$num must have non-empty question',
+      );
+      expect(
+        answer.trim().isNotEmpty,
+        isTrue,
+        reason: 'Q.$num must have non-empty answer',
+      );
+      expect(
+        proofs.trim().isNotEmpty,
+        isTrue,
+        reason: 'Q.$num must have non-empty scripture_proofs',
+      );
+      expect(
+        proofs.startsWith('(') && proofs.endsWith(')'),
+        isFalse,
+        reason:
+            'Q.$num scripture_proofs should have outer parentheses stripped',
+      );
+    }
+
+    // Spot-check Q.1 and Q.107
+    expect(
+      catechismRows.first['question'],
+      equals('What is the chief end of man?'),
+    );
+    expect(
+      catechismRows.first['answer'],
+      equals('Man’s chief end is to glorify God, and to enjoy him for ever.'),
+    );
+    expect(
+      catechismRows.first['scripture_proofs'],
+      equals('1 Cor. 10:31; Rom. 11:36; Ps. 73:25-28'),
+    );
+    expect(
+      catechismRows.last['question'],
+      equals('What doth the conclusion of the Lord’s Prayer teach us?'),
+    );
+    expect(
+      catechismRows.last['scripture_proofs'],
+      equals(
+        'Matt. 6:13; Dan. 9:4-9, 16-19; 1 Chr 29:10-13; 1 Cor. 14:16; Rev. 22:20-21',
+      ),
+    );
+
+    // Verify all 107 Tagalog Westminster Shorter Catechism rows ('TL', 1..107)
+    final tlCatechismRows = db.select(
+      "SELECT number, question, answer, scripture_proofs FROM catechism_questions WHERE language = 'TL' ORDER BY number ASC",
+    );
+    expect(
+      tlCatechismRows.length,
+      equals(107),
+      reason: 'Must contain all 107 Tagalog Westminster Shorter Catechism rows',
+    );
+    for (int i = 0; i < tlCatechismRows.length; i++) {
+      final row = tlCatechismRows[i];
+      expect(row['number'], equals(i + 1));
+      expect((row['question'] as String).trim().isNotEmpty, isTrue);
+      expect((row['answer'] as String).trim().isNotEmpty, isTrue);
+      expect((row['scripture_proofs'] as String).trim().isNotEmpty, isTrue);
+    }
 
     db.close();
   });

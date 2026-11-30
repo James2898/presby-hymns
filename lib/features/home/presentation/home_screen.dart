@@ -14,12 +14,14 @@ class HomeScreen extends ConsumerStatefulWidget {
   onHymnSelected;
   final void Function(String language)? onBrowseCatalog;
   final VoidCallback? onBrowseReadings;
+  final VoidCallback? onBrowseCatechism;
 
   const HomeScreen({
     super.key,
     this.onHymnSelected,
     this.onBrowseCatalog,
     this.onBrowseReadings,
+    this.onBrowseCatechism,
   });
 
   @override
@@ -130,17 +132,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               },
             ),
             const SizedBox(height: 16),
-            const CatalogCard(
+            CatalogCard(
               title: 'Westminster Shorter Catechism',
               description: 'Foundational Reformed questions and answers on Christian faith and duty.',
-              badgeText: 'Coming soon',
-              badgeBackgroundColor: AppColors.accentSoft,
-              badgeTextColor: AppColors.accentText,
-              primaryColor: AppColors.textMuted,
-              topBarColor: AppColors.borderStrong,
+              primaryColor: AppColors.primary,
+              topBarColor: AppColors.primary,
               buttonLabel: 'Browse Catechism',
-              enabled: false,
-              onTap: null,
+              onTap: () {
+                widget.onBrowseCatechism?.call();
+              },
             ),
           ],
         ),
