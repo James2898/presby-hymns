@@ -1879,6 +1879,412 @@ class ResponsiveReadingLinesCompanion
   }
 }
 
+class $CatechismQuestionsTable extends CatechismQuestions
+    with TableInfo<$CatechismQuestionsTable, CatechismQuestion> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CatechismQuestionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _languageMeta = const VerificationMeta(
+    'language',
+  );
+  @override
+  late final GeneratedColumn<String> language = GeneratedColumn<String>(
+    'language',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _numberMeta = const VerificationMeta('number');
+  @override
+  late final GeneratedColumn<int> number = GeneratedColumn<int>(
+    'number',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _questionMeta = const VerificationMeta(
+    'question',
+  );
+  @override
+  late final GeneratedColumn<String> question = GeneratedColumn<String>(
+    'question',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _answerMeta = const VerificationMeta('answer');
+  @override
+  late final GeneratedColumn<String> answer = GeneratedColumn<String>(
+    'answer',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _scriptureProofsMeta = const VerificationMeta(
+    'scriptureProofs',
+  );
+  @override
+  late final GeneratedColumn<String> scriptureProofs = GeneratedColumn<String>(
+    'scripture_proofs',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    language,
+    number,
+    question,
+    answer,
+    scriptureProofs,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'catechism_questions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CatechismQuestion> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('language')) {
+      context.handle(
+        _languageMeta,
+        language.isAcceptableOrUnknown(data['language']!, _languageMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_languageMeta);
+    }
+    if (data.containsKey('number')) {
+      context.handle(
+        _numberMeta,
+        number.isAcceptableOrUnknown(data['number']!, _numberMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_numberMeta);
+    }
+    if (data.containsKey('question')) {
+      context.handle(
+        _questionMeta,
+        question.isAcceptableOrUnknown(data['question']!, _questionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_questionMeta);
+    }
+    if (data.containsKey('answer')) {
+      context.handle(
+        _answerMeta,
+        answer.isAcceptableOrUnknown(data['answer']!, _answerMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_answerMeta);
+    }
+    if (data.containsKey('scripture_proofs')) {
+      context.handle(
+        _scriptureProofsMeta,
+        scriptureProofs.isAcceptableOrUnknown(
+          data['scripture_proofs']!,
+          _scriptureProofsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_scriptureProofsMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {language, number},
+  ];
+  @override
+  CatechismQuestion map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CatechismQuestion(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      language: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}language'],
+      )!,
+      number: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}number'],
+      )!,
+      question: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}question'],
+      )!,
+      answer: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}answer'],
+      )!,
+      scriptureProofs: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}scripture_proofs'],
+      )!,
+    );
+  }
+
+  @override
+  $CatechismQuestionsTable createAlias(String alias) {
+    return $CatechismQuestionsTable(attachedDatabase, alias);
+  }
+}
+
+class CatechismQuestion extends DataClass
+    implements Insertable<CatechismQuestion> {
+  final int id;
+  final String language;
+  final int number;
+  final String question;
+  final String answer;
+  final String scriptureProofs;
+  const CatechismQuestion({
+    required this.id,
+    required this.language,
+    required this.number,
+    required this.question,
+    required this.answer,
+    required this.scriptureProofs,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['language'] = Variable<String>(language);
+    map['number'] = Variable<int>(number);
+    map['question'] = Variable<String>(question);
+    map['answer'] = Variable<String>(answer);
+    map['scripture_proofs'] = Variable<String>(scriptureProofs);
+    return map;
+  }
+
+  CatechismQuestionsCompanion toCompanion(bool nullToAbsent) {
+    return CatechismQuestionsCompanion(
+      id: Value(id),
+      language: Value(language),
+      number: Value(number),
+      question: Value(question),
+      answer: Value(answer),
+      scriptureProofs: Value(scriptureProofs),
+    );
+  }
+
+  factory CatechismQuestion.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CatechismQuestion(
+      id: serializer.fromJson<int>(json['id']),
+      language: serializer.fromJson<String>(json['language']),
+      number: serializer.fromJson<int>(json['number']),
+      question: serializer.fromJson<String>(json['question']),
+      answer: serializer.fromJson<String>(json['answer']),
+      scriptureProofs: serializer.fromJson<String>(json['scriptureProofs']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'language': serializer.toJson<String>(language),
+      'number': serializer.toJson<int>(number),
+      'question': serializer.toJson<String>(question),
+      'answer': serializer.toJson<String>(answer),
+      'scriptureProofs': serializer.toJson<String>(scriptureProofs),
+    };
+  }
+
+  CatechismQuestion copyWith({
+    int? id,
+    String? language,
+    int? number,
+    String? question,
+    String? answer,
+    String? scriptureProofs,
+  }) => CatechismQuestion(
+    id: id ?? this.id,
+    language: language ?? this.language,
+    number: number ?? this.number,
+    question: question ?? this.question,
+    answer: answer ?? this.answer,
+    scriptureProofs: scriptureProofs ?? this.scriptureProofs,
+  );
+  CatechismQuestion copyWithCompanion(CatechismQuestionsCompanion data) {
+    return CatechismQuestion(
+      id: data.id.present ? data.id.value : this.id,
+      language: data.language.present ? data.language.value : this.language,
+      number: data.number.present ? data.number.value : this.number,
+      question: data.question.present ? data.question.value : this.question,
+      answer: data.answer.present ? data.answer.value : this.answer,
+      scriptureProofs: data.scriptureProofs.present
+          ? data.scriptureProofs.value
+          : this.scriptureProofs,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CatechismQuestion(')
+          ..write('id: $id, ')
+          ..write('language: $language, ')
+          ..write('number: $number, ')
+          ..write('question: $question, ')
+          ..write('answer: $answer, ')
+          ..write('scriptureProofs: $scriptureProofs')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, language, number, question, answer, scriptureProofs);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CatechismQuestion &&
+          other.id == this.id &&
+          other.language == this.language &&
+          other.number == this.number &&
+          other.question == this.question &&
+          other.answer == this.answer &&
+          other.scriptureProofs == this.scriptureProofs);
+}
+
+class CatechismQuestionsCompanion extends UpdateCompanion<CatechismQuestion> {
+  final Value<int> id;
+  final Value<String> language;
+  final Value<int> number;
+  final Value<String> question;
+  final Value<String> answer;
+  final Value<String> scriptureProofs;
+  const CatechismQuestionsCompanion({
+    this.id = const Value.absent(),
+    this.language = const Value.absent(),
+    this.number = const Value.absent(),
+    this.question = const Value.absent(),
+    this.answer = const Value.absent(),
+    this.scriptureProofs = const Value.absent(),
+  });
+  CatechismQuestionsCompanion.insert({
+    this.id = const Value.absent(),
+    required String language,
+    required int number,
+    required String question,
+    required String answer,
+    required String scriptureProofs,
+  }) : language = Value(language),
+       number = Value(number),
+       question = Value(question),
+       answer = Value(answer),
+       scriptureProofs = Value(scriptureProofs);
+  static Insertable<CatechismQuestion> custom({
+    Expression<int>? id,
+    Expression<String>? language,
+    Expression<int>? number,
+    Expression<String>? question,
+    Expression<String>? answer,
+    Expression<String>? scriptureProofs,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (language != null) 'language': language,
+      if (number != null) 'number': number,
+      if (question != null) 'question': question,
+      if (answer != null) 'answer': answer,
+      if (scriptureProofs != null) 'scripture_proofs': scriptureProofs,
+    });
+  }
+
+  CatechismQuestionsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? language,
+    Value<int>? number,
+    Value<String>? question,
+    Value<String>? answer,
+    Value<String>? scriptureProofs,
+  }) {
+    return CatechismQuestionsCompanion(
+      id: id ?? this.id,
+      language: language ?? this.language,
+      number: number ?? this.number,
+      question: question ?? this.question,
+      answer: answer ?? this.answer,
+      scriptureProofs: scriptureProofs ?? this.scriptureProofs,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (language.present) {
+      map['language'] = Variable<String>(language.value);
+    }
+    if (number.present) {
+      map['number'] = Variable<int>(number.value);
+    }
+    if (question.present) {
+      map['question'] = Variable<String>(question.value);
+    }
+    if (answer.present) {
+      map['answer'] = Variable<String>(answer.value);
+    }
+    if (scriptureProofs.present) {
+      map['scripture_proofs'] = Variable<String>(scriptureProofs.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CatechismQuestionsCompanion(')
+          ..write('id: $id, ')
+          ..write('language: $language, ')
+          ..write('number: $number, ')
+          ..write('question: $question, ')
+          ..write('answer: $answer, ')
+          ..write('scriptureProofs: $scriptureProofs')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1888,6 +2294,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $ResponsiveReadingsTable(this);
   late final $ResponsiveReadingLinesTable responsiveReadingLines =
       $ResponsiveReadingLinesTable(this);
+  late final $CatechismQuestionsTable catechismQuestions =
+      $CatechismQuestionsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1897,6 +2305,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     hymnTexts,
     responsiveReadings,
     responsiveReadingLines,
+    catechismQuestions,
   ];
 }
 
@@ -3343,6 +3752,245 @@ typedef $$ResponsiveReadingLinesTableProcessedTableManager =
       ResponsiveReadingLine,
       PrefetchHooks Function({bool readingId})
     >;
+typedef $$CatechismQuestionsTableCreateCompanionBuilder =
+    CatechismQuestionsCompanion Function({
+      Value<int> id,
+      required String language,
+      required int number,
+      required String question,
+      required String answer,
+      required String scriptureProofs,
+    });
+typedef $$CatechismQuestionsTableUpdateCompanionBuilder =
+    CatechismQuestionsCompanion Function({
+      Value<int> id,
+      Value<String> language,
+      Value<int> number,
+      Value<String> question,
+      Value<String> answer,
+      Value<String> scriptureProofs,
+    });
+
+class $$CatechismQuestionsTableFilterComposer
+    extends Composer<_$AppDatabase, $CatechismQuestionsTable> {
+  $$CatechismQuestionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get language => $composableBuilder(
+    column: $table.language,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get number => $composableBuilder(
+    column: $table.number,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get question => $composableBuilder(
+    column: $table.question,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get answer => $composableBuilder(
+    column: $table.answer,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get scriptureProofs => $composableBuilder(
+    column: $table.scriptureProofs,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CatechismQuestionsTableOrderingComposer
+    extends Composer<_$AppDatabase, $CatechismQuestionsTable> {
+  $$CatechismQuestionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get language => $composableBuilder(
+    column: $table.language,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get number => $composableBuilder(
+    column: $table.number,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get question => $composableBuilder(
+    column: $table.question,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get answer => $composableBuilder(
+    column: $table.answer,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get scriptureProofs => $composableBuilder(
+    column: $table.scriptureProofs,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CatechismQuestionsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CatechismQuestionsTable> {
+  $$CatechismQuestionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get language =>
+      $composableBuilder(column: $table.language, builder: (column) => column);
+
+  GeneratedColumn<int> get number =>
+      $composableBuilder(column: $table.number, builder: (column) => column);
+
+  GeneratedColumn<String> get question =>
+      $composableBuilder(column: $table.question, builder: (column) => column);
+
+  GeneratedColumn<String> get answer =>
+      $composableBuilder(column: $table.answer, builder: (column) => column);
+
+  GeneratedColumn<String> get scriptureProofs => $composableBuilder(
+    column: $table.scriptureProofs,
+    builder: (column) => column,
+  );
+}
+
+class $$CatechismQuestionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CatechismQuestionsTable,
+          CatechismQuestion,
+          $$CatechismQuestionsTableFilterComposer,
+          $$CatechismQuestionsTableOrderingComposer,
+          $$CatechismQuestionsTableAnnotationComposer,
+          $$CatechismQuestionsTableCreateCompanionBuilder,
+          $$CatechismQuestionsTableUpdateCompanionBuilder,
+          (
+            CatechismQuestion,
+            BaseReferences<
+              _$AppDatabase,
+              $CatechismQuestionsTable,
+              CatechismQuestion
+            >,
+          ),
+          CatechismQuestion,
+          PrefetchHooks Function()
+        > {
+  $$CatechismQuestionsTableTableManager(
+    _$AppDatabase db,
+    $CatechismQuestionsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CatechismQuestionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CatechismQuestionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CatechismQuestionsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> language = const Value.absent(),
+                Value<int> number = const Value.absent(),
+                Value<String> question = const Value.absent(),
+                Value<String> answer = const Value.absent(),
+                Value<String> scriptureProofs = const Value.absent(),
+              }) => CatechismQuestionsCompanion(
+                id: id,
+                language: language,
+                number: number,
+                question: question,
+                answer: answer,
+                scriptureProofs: scriptureProofs,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String language,
+                required int number,
+                required String question,
+                required String answer,
+                required String scriptureProofs,
+              }) => CatechismQuestionsCompanion.insert(
+                id: id,
+                language: language,
+                number: number,
+                question: question,
+                answer: answer,
+                scriptureProofs: scriptureProofs,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CatechismQuestionsTable, CatechismQuestion>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CatechismQuestionsTable,
+                    CatechismQuestion
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CatechismQuestionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CatechismQuestionsTable,
+      CatechismQuestion,
+      $$CatechismQuestionsTableFilterComposer,
+      $$CatechismQuestionsTableOrderingComposer,
+      $$CatechismQuestionsTableAnnotationComposer,
+      $$CatechismQuestionsTableCreateCompanionBuilder,
+      $$CatechismQuestionsTableUpdateCompanionBuilder,
+      (
+        CatechismQuestion,
+        BaseReferences<
+          _$AppDatabase,
+          $CatechismQuestionsTable,
+          CatechismQuestion
+        >,
+      ),
+      CatechismQuestion,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -3358,4 +4006,6 @@ class $AppDatabaseManager {
         _db,
         _db.responsiveReadingLines,
       );
+  $$CatechismQuestionsTableTableManager get catechismQuestions =>
+      $$CatechismQuestionsTableTableManager(_db, _db.catechismQuestions);
 }

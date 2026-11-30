@@ -1,9 +1,10 @@
-import 'package:drift/drift.dart' hide isNull;
+import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:presby_hymns/core/theme/app_colors.dart';
 import 'package:presby_hymns/data/database/app_database.dart';
 import 'package:presby_hymns/features/home/presentation/home_screen.dart';
 import 'package:presby_hymns/features/home/presentation/widgets/catalog_card.dart';
@@ -135,9 +136,9 @@ void main() {
   });
 
   testWidgets(
-    'Home Screen displays redesigned navigation cards, unique hymn count, disabled WSC card, and hymns-only search (AC-1..AC-7, AM-1)',
+    'Home Screen displays navigation cards, unique hymn count, enabled WSC card, and hymns-only search',
     (WidgetTester tester) async {
-      // Seed a Tagalog Responsive Reading to confirm Home search stays hymns-only (AC-3)
+      // Seed a Tagalog Responsive Reading and a Catechism Question to confirm Home search stays hymns-only
       final readingId = await db
           .into(db.responsiveReadings)
           .insert(
@@ -160,9 +161,21 @@ void main() {
                   'Mapalad ang tao na hindi lumalakad sa payo ng masama,',
             ),
           );
+      await db
+          .into(db.catechismQuestions)
+          .insert(
+            CatechismQuestionsCompanion.insert(
+              language: 'EN',
+              number: 1,
+              question: 'What is the chief end of man?',
+              answer: 'Man’s chief end is to glorify God, and to enjoy him for ever.',
+              scriptureProofs: '1 Cor. 10:31; Rom. 11:36; Ps. 73:25-28',
+            ),
+          );
 
       String? browsedCatalog;
       bool browsedReadings = false;
+      bool browsedCatechism = false;
 
       await tester.pumpWidget(
         ProviderScope(
@@ -171,6 +184,7 @@ void main() {
             home: HomeScreen(
               onBrowseCatalog: (lang) => browsedCatalog = lang,
               onBrowseReadings: () => browsedReadings = true,
+              onBrowseCatechism: () => browsedCatechism = true,
             ),
           ),
         ),
@@ -195,45 +209,65 @@ void main() {
       expect(cards[1].title, equals('Tugunang Pagbasa'));
       expect(cards[2].title, equals('Westminster Shorter Catechism'));
 
-      // Unified Hymns card shows unique hymn count (3 hymns, not 4 hymn_texts rows) (AC-5, AM-1)
+      // Unified Hymns card shows unique hymn count (3 hymns, not 4 hymn_texts rows)
       expect(find.text('3 Hymns'), findsOneWidget);
 
-      // Tugunang Pagbasa card shows Tagalog button and no count (AC-6)
+      // Tugunang Pagbasa card shows Tagalog button and no count
       expect(cards[1].count, isNull);
       expect(find.text('Tingnan ang mga Pagbasa'), findsOneWidget);
 
-      // Westminster Shorter Catechism card shows Coming soon badge, no count, disabled state (AC-7)
+      // Westminster Shorter Catechism card is enabled with AppColors.primary, no Coming soon badge, no count
       expect(cards[2].count, isNull);
-      expect(cards[2].enabled, isFalse);
-      expect(find.text('Coming soon'), findsOneWidget);
+      expect(cards[2].enabled, isTrue);
+      expect(cards[2].primaryColor, equals(AppColors.primary));
+      expect(cards[2].topBarColor, equals(AppColors.primary));
+      expect(find.text('Coming soon'), findsNothing);
       final wscButton = tester.widget<ElevatedButton>(
         find.descendant(
           of: find.byWidget(cards[2]),
           matching: find.byType(ElevatedButton),
         ),
       );
-      expect(wscButton.onPressed, isNull);
+      expect(wscButton.onPressed, isNotNull);
 
-      // Tapping Hymns card opens Index on ALL (AC-5)
+      // Tapping Hymns card opens Index on ALL
       await tester.tap(find.text('Browse Hymns'));
       await tester.pump();
       expect(browsedCatalog, equals('ALL'));
 
-      // Tapping Tugunang Pagbasa card invokes onBrowseReadings (AC-6)
+      // Tapping Tugunang Pagbasa card invokes onBrowseReadings
       await tester.ensureVisible(find.text('Tingnan ang mga Pagbasa'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Tingnan ang mga Pagbasa'));
       await tester.pump();
       expect(browsedReadings, isTrue);
 
-      // Home search stays hymns-only (AC-3): searching reading title returns no reading results
-      await tester.enterText(find.byType(TextField), 'Ang Daan Ng Buhay');
-      await tester.pump(const Duration(milliseconds: 300));
+      // Tapping Westminster Shorter Catechism card invokes onBrowseCatechism
+      await tester.ensureVisible(find.text('Browse Catechism'));
       await tester.pumpAndSettle();
-      expect(
-        find.text('Ang Daan Ng Buhay'),
-        findsOneWidget,
-      ); // Only inside TextField, not dropdown
+      await tester.tap(find.text('Browse Catechism'));
+      await tester.pump();
+      expect(browsedCatechism, isTrue);
+
+      // Home search stays hymns-only: searching reading or catechism phrases returns no results
+      await tester.ensureVisible(find.byType(TextField));
+      await tester.pumpAndSettle();
+      for (final query in [
+        'Ang Daan Ng Buhay',
+        'chief end',
+        'glorify God',
+        'Westminster',
+        'Q1',
+      ]) {
+        await tester.enterText(find.byType(TextField), query);
+        await tester.pump(const Duration(milliseconds: 300));
+        await tester.pumpAndSettle();
+        expect(
+          find.text('What is the chief end of man?'),
+          findsNothing,
+          reason: 'Home search must not return catechism entries for "$query"',
+        );
+      }
     },
   );
 

@@ -3,6 +3,7 @@
 import 'dart:io';
 
 import 'package:sqlite3/sqlite3.dart';
+import 'package:presby_hymns/core/catechism/catechism_parser.dart';
 import 'package:presby_hymns/core/chordpro/chordpro_parser.dart';
 import 'package:presby_hymns/core/readings/responsive_reading_parser.dart';
 import 'package:presby_hymns/core/search/search_normalizer.dart';
@@ -37,6 +38,7 @@ class ContentReport {
   final int validatedChordsCount;
   final int responsiveReadingsCount;
   final int responsiveReadingLinesCount;
+  final int catechismQuestionsCount;
   final List<ValidationError> errors;
   final List<String> warnings;
 
@@ -51,6 +53,7 @@ class ContentReport {
     required this.validatedChordsCount,
     required this.responsiveReadingsCount,
     required this.responsiveReadingLinesCount,
+    required this.catechismQuestionsCount,
     required this.errors,
     required this.warnings,
   });
@@ -75,6 +78,9 @@ class ContentReport {
       '- **Responsive Reading Lines:** $responsiveReadingLinesCount',
     );
     buffer.writeln(
+      '- **Westminster Shorter Catechism Questions:** $catechismQuestionsCount',
+    );
+    buffer.writeln(
       '- **Verse Numbering Anomalies:** ${errors.where((e) => e.message.contains("Verse")).length}',
     );
     buffer.writeln(
@@ -93,7 +99,7 @@ class ContentReport {
       buffer.writeln('## Validation Passed');
       buffer.writeln();
       buffer.writeln(
-        'All hymn texts and responsive readings passed structural, chord syntax, contiguous verse numbering, and bilingual parity checks.',
+        'All hymn texts, responsive readings, and catechism questions passed structural, chord syntax, contiguous numbering, and parity checks.',
       );
       buffer.writeln();
     }
@@ -359,6 +365,38 @@ void main() {
     (sum, r) => sum + r.lines.length,
   );
 
+  // Parse and validate Westminster Shorter Catechism (EN & TL, Q. 1..107 each)
+  final catechismSources = <(String, String)>[
+    ('raw_content/Westminster Shorter Catechism.md', 'EN'),
+    ('raw_content/Tagalog Westminster Shorter Catechism.md', 'TL'),
+  ];
+  final parsedCatechism = <ParsedCatechismQuestion>[];
+  for (final (path, lang) in catechismSources) {
+    final catechismFile = File(path);
+    if (!catechismFile.existsSync()) {
+      errors.add(
+        ValidationError(
+          file: catechismFile.path,
+          message:
+              'Missing required Westminster Shorter Catechism ($lang) source file.',
+        ),
+      );
+      continue;
+    }
+    final catechismRaw = catechismFile.readAsStringSync();
+    final parsedLang = CatechismParser.parse(catechismRaw, language: lang);
+    final catechismIssues = CatechismParser.validate(
+      parsedLang,
+      expectedCount: 107,
+    );
+    for (final issue in catechismIssues) {
+      errors.add(
+        ValidationError(file: catechismFile.path, message: issue.toString()),
+      );
+    }
+    parsedCatechism.addAll(parsedLang);
+  }
+
   // Count paired hymns
   final pairedCount = allNumbers
       .where((n) => enDocs.containsKey(n) && tlDocs.containsKey(n))
@@ -373,6 +411,7 @@ void main() {
     validatedChordsCount: validatedChordsCount,
     responsiveReadingsCount: parsedReadings.length,
     responsiveReadingLinesCount: totalReadingLines,
+    catechismQuestionsCount: parsedCatechism.length,
     errors: errors,
     warnings: warnings,
   );
@@ -467,14 +506,26 @@ void main() {
     CREATE INDEX idx_reading_lines_reading_order
       ON responsive_reading_lines(reading_id, line_order);
 
-    PRAGMA user_version = 2;
+    CREATE TABLE catechism_questions (
+      id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+      language TEXT NOT NULL CHECK (language IN ('EN', 'TL')),
+      number INTEGER NOT NULL,
+      question TEXT NOT NULL,
+      answer TEXT NOT NULL,
+      scripture_proofs TEXT NOT NULL,
+      UNIQUE (language, number)
+    );
+
+    CREATE INDEX idx_catechism_lang_num ON catechism_questions(language, number);
+
+    PRAGMA user_version = 3;
   ''');
 
   final now = DateTime.now().toIso8601String();
   db.execute("INSERT INTO meta(key, value) VALUES('content_version', ?);", [
     now,
   ]);
-  db.execute("INSERT INTO meta(key, value) VALUES('schema_version', '2');");
+  db.execute("INSERT INTO meta(key, value) VALUES('schema_version', '3');");
 
   int hymnsCount = 0;
   int enCount = 0;
@@ -592,6 +643,24 @@ void main() {
   insertReadingStmt.close();
   insertLineStmt.close();
 
+  // Insert Westminster Shorter Catechism questions
+  int catechismInserted = 0;
+  final insertCatechismStmt = db.prepare('''
+    INSERT INTO catechism_questions(language, number, question, answer, scripture_proofs)
+    VALUES(?, ?, ?, ?, ?);
+  ''');
+  for (final q in parsedCatechism) {
+    insertCatechismStmt.execute([
+      q.language,
+      q.number,
+      q.question,
+      q.answer,
+      q.scriptureProofs,
+    ]);
+    catechismInserted++;
+  }
+  insertCatechismStmt.close();
+
   // Summary
   print('Successfully compiled database:');
   print('  Unique Hymns: $hymnsCount');
@@ -600,6 +669,7 @@ void main() {
   print('  Hymns with transcribed chords: $chordsCount');
   print('  Tagalog Responsive Readings: $readingsInserted');
   print('  Responsive Reading Lines: $readingLinesInserted');
+  print('  Westminster Shorter Catechism Questions: $catechismInserted');
   print(
     '  Database size: ${(dbFile.lengthSync() / 1024).toStringAsFixed(1)} KB',
   );

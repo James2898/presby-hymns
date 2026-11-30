@@ -60,14 +60,46 @@ class ResponsiveReadingLines extends Table {
   ];
 }
 
+class CatechismQuestions extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get language => text()();
+  IntColumn get number => integer()();
+  TextColumn get question => text()();
+  TextColumn get answer => text()();
+  TextColumn get scriptureProofs => text()();
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {language, number},
+  ];
+}
+
 @DriftDatabase(
-  tables: [Hymns, HymnTexts, ResponsiveReadings, ResponsiveReadingLines],
+  tables: [
+    Hymns,
+    HymnTexts,
+    ResponsiveReadings,
+    ResponsiveReadingLines,
+    CatechismQuestions,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? e]) : super(e ?? openAppDatabaseConnection());
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (m) async {
+      await m.createAll();
+    },
+    onUpgrade: (m, from, to) async {
+      if (from < 3) {
+        await m.createTable(catechismQuestions);
+      }
+    },
+  );
 }
 
 final appDatabaseProvider = Provider<AppDatabase>((ref) {

@@ -37,7 +37,8 @@ void main() {
       expect(find.text('Tugunang Pagbasa'), findsOneWidget);
       expect(find.text('Tingnan ang mga Pagbasa'), findsOneWidget);
       expect(find.text('Westminster Shorter Catechism'), findsOneWidget);
-      expect(find.text('Coming soon'), findsOneWidget);
+      expect(find.text('Browse Catechism'), findsOneWidget);
+      expect(find.text('Coming soon'), findsNothing);
       expect(find.text('English Hymnal'), findsNothing);
       expect(find.text('Tagalog Himnaryo'), findsNothing);
     },

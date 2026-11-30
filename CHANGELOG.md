@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-11-30
+
+### Added
+- **Westminster Shorter Catechism (English & Tagalog) Content Pipeline, Searchable List & Detail Reader (`TASK-20261130-v7u`)**:
+  - Saved the verbatim 107-question English text to `raw_content/Westminster Shorter Catechism.md` and added the 107-question Tagalog translation (*Maikling Katesismo ng Westminster*, marked under review) to `raw_content/Tagalog Westminster Shorter Catechism.md`, parsed and strictly validated via `CatechismParser` (`lib/core/catechism/catechism_parser.dart`) and `tool/build_content.dart` (214 rows total: 107 `EN` + 107 `TL`, contiguous `1..107`, non-empty question/answer/scripture proofs).
+  - Added the `CatechismQuestions` Drift table (`UNIQUE (language, number)`), bumped `AppDatabase.schemaVersion` from `2` to `3` with `onCreate` and `2 -> 3` `onUpgrade` migration, regenerated `lib/data/database/app_database.g.dart`, and rebuilt `assets/db/hymns.db` with `PRAGMA user_version = 3` and `meta.schema_version = '3'` while preserving all 173 hymns and 57 responsive readings (571 lines).
+  - Added `lib/features/catechism/` (models, `CatechismRepository`, `CatechismSearchHelper`, Riverpod 3.x providers, `CatechismListScreen`, and `CatechismDetailScreen`) with English (`AppColors.canvasEn` + `AppColors.primary`) and Tagalog (`AppColors.canvasTl` + `AppColors.accent`) palettes, Hymnal-style `English | Tagalog` segmented AppBar toggle on the viewer, Tagalog translation under-review preface banners (`Paunawa sa Salin`), real-time trimmed case-insensitive search (`1`/`Q1`/`T1` prefixes, curly-apostrophe normalization, question & answer text), collapsed-by-default `"Scripture Proofs"` / `"Mga Patunay sa Kasulatan"` drawer (reset on Prev/Next), `A-`/`A+` text-size bounds (`12.0`–`28.0`, default `18.0`, step `2.0`, persisted under `'catechism_font_size'`), `WakelockPlus` lifecycle, Previous/Next navigation (with boundary buttons omitted on Q1/Q107 and scroll reset), and missing-question fallback.
+  - Added unit, database integrity, and widget tests in `test/core/catechism_parser_test.dart`, `test/data/database_integrity_test.dart`, and `test/features/catechism_screens_test.dart`.
+  - Affected files: `raw_content/Westminster Shorter Catechism.md`, `raw_content/Tagalog Westminster Shorter Catechism.md`, `lib/core/catechism/catechism_parser.dart`, `lib/data/database/app_database.dart`, `lib/data/database/app_database.g.dart`, `tool/build_content.dart`, `assets/db/hymns.db`, `lib/features/catechism/`, `test/core/catechism_parser_test.dart`, `test/data/database_integrity_test.dart`, `test/features/catechism_screens_test.dart`
+
+### Changed
+- **Home Screen WSC Card, Unified Card Number Display & Cache Version Sync (`TASK-20261130-v7u`)**:
+  - Enabled the `"Westminster Shorter Catechism"` `CatalogCard` on `HomeScreen` with `AppColors.primary` styling (no `"Coming soon"` badge or item count), wired `onBrowseCatechism` through `HomeNavigationHost` in `lib/main.dart`, kept Home search hymns-only, and bumped `kAppDbVersion` from `4` to `5` in `lib/data/database/connection/connection_native.dart`.
+  - Standardized list card number displays across Hymns (`lib/features/index/widgets/song_card.dart`) and Catechism (`lib/features/catechism/presentation/catechism_list_screen.dart`) to match Responsive Readings (plain bold number with no background box, border, or `NO.`/`Q` prefix).
+  - Updated Home card and app smoke tests in `test/features/screens_test.dart` and `test/widget_test.dart`.
+  - Affected files: `lib/features/home/presentation/home_screen.dart`, `lib/features/index/widgets/song_card.dart`, `lib/main.dart`, `lib/data/database/connection/connection_native.dart`, `test/features/screens_test.dart`, `test/widget_test.dart`
+
 ## [Unreleased] — 2026-11-29
 
 ### Added

@@ -38,35 +38,23 @@ class SongCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     if (!item.isUnnumbered) ...[
-                      Container(
-                        width: 48,
+                      SizedBox(
+                        width: 44,
                         height: 48,
-                        decoration: BoxDecoration(
-                          color: AppColors.primaryTint,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const Text(
-                              'NO.',
-                              style: TextStyle(
-                                fontSize: 9,
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.primary,
-                                letterSpacing: 0.5,
-                              ),
-                            ),
-                            Text(
+                        child: Center(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
                               '${item.hymnNumber}',
                               style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
+                                fontFamily: 'Space Grotesk',
+                                fontSize: 32,
+                                fontWeight: FontWeight.w700,
                                 color: AppColors.primary,
-                                height: 1.1,
+                                height: 1.0,
                               ),
                             ),
-                          ],
+                          ),
                         ),
                       ),
                       const SizedBox(width: 12),
