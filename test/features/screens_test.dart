@@ -209,8 +209,9 @@ void main() {
       expect(cards[1].title, equals('Tugunang Pagbasa'));
       expect(cards[2].title, equals('Westminster Shorter Catechism'));
 
-      // Unified Hymns card shows unique hymn count (3 hymns, not 4 hymn_texts rows)
-      expect(find.text('3 Hymns'), findsOneWidget);
+      // Unified Hymns card shows no count metadata row
+      expect(cards[0].count, isNull);
+      expect(find.text('3 Hymns'), findsNothing);
 
       // Tugunang Pagbasa card shows Tagalog button and no count
       expect(cards[1].count, isNull);

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:presby_hymns/core/theme/app_colors.dart';
 
-import 'providers/catalog_stats_provider.dart';
 import 'providers/home_search_provider.dart';
 import 'widgets/catalog_card.dart';
 import 'widgets/hero_banner.dart';
@@ -40,8 +39,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final searchState = ref.watch(homeSearchProvider);
-    final statsAsync = ref.watch(catalogStatsProvider);
-    final totalHymns = statsAsync.whenOrNull(data: (stats) => stats.totalHymns);
 
     return Scaffold(
       backgroundColor: AppColors.canvasEn,
@@ -111,8 +108,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             CatalogCard(
               title: 'Hymns',
               description: 'English and Tagalog liturgical hymns with lyrics and chords where available.',
-              count: totalHymns,
-              countLabel: 'Hymns',
               primaryColor: AppColors.primary,
               topBarColor: AppColors.primary,
               buttonLabel: 'Browse Hymns',
