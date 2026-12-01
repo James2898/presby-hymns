@@ -31,7 +31,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
 
-      expect(find.text('Presbyterian Hymns'), findsWidgets);
+      expect(find.text('PRESBYTERIAN HYMNS'), findsOneWidget);
       expect(find.byTooltip('Hymn Index'), findsNothing);
       expect(find.text('Hymns'), findsOneWidget);
       expect(find.text('Tugunang Pagbasa'), findsOneWidget);

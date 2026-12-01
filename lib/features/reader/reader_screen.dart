@@ -191,64 +191,67 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
                       ),
 
                       // Next and Previous Numbered Hymn Navigation Row
-                      if (!isUnnumbered) ...[
+                      if (!isUnnumbered && (prevHymn != null || nextHymn != null)) ...[
                         const SizedBox(height: 16),
                         Row(
                           children: [
-                            Expanded(
-                              child: OutlinedButton.icon(
-                                style: OutlinedButton.styleFrom(
-                                  padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
-                                  side: const BorderSide(color: AppColors.borderStrong),
-                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                                ),
-                                icon: Icon(
-                                  Icons.arrow_back,
-                                  size: 16,
-                                  color: prevHymn != null ? AppColors.primary : AppColors.textMuted,
-                                ),
-                                label: Text(
-                                  prevHymn != null ? 'Hymn #${prevHymn.hymnNumber}' : 'First Hymn',
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontFamily: 'Space Grotesk',
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w700,
-                                    color: prevHymn != null ? AppColors.primary : AppColors.textMuted,
+                            if (prevHymn != null)
+                              Expanded(
+                                child: OutlinedButton.icon(
+                                  style: OutlinedButton.styleFrom(
+                                    padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+                                    side: const BorderSide(color: AppColors.borderStrong),
+                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                   ),
-                                ),
-                                onPressed: prevHymn != null ? () => _navigateToHymn(prevHymn.id) : null,
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: OutlinedButton.icon(
-                                style: OutlinedButton.styleFrom(
-                                  padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
-                                  side: const BorderSide(color: AppColors.borderStrong),
-                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                                ),
-                                iconAlignment: IconAlignment.end,
-                                icon: Icon(
-                                  Icons.arrow_forward,
-                                  size: 16,
-                                  color: nextHymn != null ? AppColors.primary : AppColors.textMuted,
-                                ),
-                                label: Text(
-                                  nextHymn != null ? 'Hymn #${nextHymn.hymnNumber}' : 'Last Hymn',
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontFamily: 'Space Grotesk',
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w700,
-                                    color: nextHymn != null ? AppColors.primary : AppColors.textMuted,
+                                  icon: const Icon(
+                                    Icons.arrow_back,
+                                    size: 16,
+                                    color: AppColors.primary,
                                   ),
+                                  label: Text(
+                                    'Hymn #${prevHymn.hymnNumber}',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      fontFamily: 'Space Grotesk',
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w700,
+                                      color: AppColors.primary,
+                                    ),
+                                  ),
+                                  onPressed: () => _navigateToHymn(prevHymn.id),
                                 ),
-                                onPressed: nextHymn != null ? () => _navigateToHymn(nextHymn.id) : null,
                               ),
-                            ),
+                            if (prevHymn != null && nextHymn != null)
+                              const SizedBox(width: 12),
+                            if (nextHymn != null)
+                              Expanded(
+                                child: OutlinedButton.icon(
+                                  style: OutlinedButton.styleFrom(
+                                    padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+                                    side: const BorderSide(color: AppColors.borderStrong),
+                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                                  ),
+                                  iconAlignment: IconAlignment.end,
+                                  icon: const Icon(
+                                    Icons.arrow_forward,
+                                    size: 16,
+                                    color: AppColors.primary,
+                                  ),
+                                  label: Text(
+                                    'Hymn #${nextHymn.hymnNumber}',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      fontFamily: 'Space Grotesk',
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w700,
+                                      color: AppColors.primary,
+                                    ),
+                                  ),
+                                  onPressed: () => _navigateToHymn(nextHymn.id),
+                                ),
+                              ),
                           ],
                         ),
                       ],

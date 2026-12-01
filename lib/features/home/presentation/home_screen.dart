@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:presby_hymns/core/theme/app_colors.dart';
 
-import 'providers/catalog_stats_provider.dart';
 import 'providers/home_search_provider.dart';
 import 'widgets/catalog_card.dart';
 import 'widgets/hero_banner.dart';
@@ -40,47 +39,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final searchState = ref.watch(homeSearchProvider);
-    final statsAsync = ref.watch(catalogStatsProvider);
-    final totalHymns = statsAsync.whenOrNull(data: (stats) => stats.totalHymns);
 
     return Scaffold(
       backgroundColor: AppColors.canvasEn,
-      appBar: AppBar(
-        backgroundColor: AppColors.canvasEn,
-        elevation: 0,
-        surfaceTintColor: Colors.transparent,
-        title: Row(
-          children: [
-            Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                color: AppColors.primaryTint,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: const Icon(
-                Icons.church_rounded,
-                size: 20,
-                color: AppColors.primary,
-              ),
-            ),
-            const SizedBox(width: 10),
-            const Text(
-              'Presbyterian Hymns',
-              style: TextStyle(
-                fontFamily: 'Space Grotesk',
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.5,
-                color: AppColors.primary,
-              ),
-            ),
-          ],
-        ),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        child: Column(
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const HeroBanner(),
@@ -111,8 +76,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             CatalogCard(
               title: 'Hymns',
               description: 'English and Tagalog liturgical hymns with lyrics and chords where available.',
-              count: totalHymns,
-              countLabel: 'Hymns',
               primaryColor: AppColors.primary,
               topBarColor: AppColors.primary,
               buttonLabel: 'Browse Hymns',
@@ -144,6 +107,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ),
           ],
         ),
+      ),
       ),
     );
   }

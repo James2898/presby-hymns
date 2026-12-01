@@ -192,8 +192,9 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
 
-      // AppBar retains Presbyterian Hymns and removes Hymn Index icon (AC-2)
-      expect(find.text('Presbyterian Hymns'), findsWidgets);
+      // HomeScreen omits top AppBar and displays HeroBanner heading
+      expect(find.byType(AppBar), findsNothing);
+      expect(find.text('PRESBYTERIAN HYMNS'), findsOneWidget);
       expect(find.byTooltip('Hymn Index'), findsNothing);
 
       // Separate EN/TL cards removed (AC-1)
@@ -209,8 +210,9 @@ void main() {
       expect(cards[1].title, equals('Tugunang Pagbasa'));
       expect(cards[2].title, equals('Westminster Shorter Catechism'));
 
-      // Unified Hymns card shows unique hymn count (3 hymns, not 4 hymn_texts rows)
-      expect(find.text('3 Hymns'), findsOneWidget);
+      // Unified Hymns card shows no count metadata row
+      expect(cards[0].count, isNull);
+      expect(find.text('3 Hymns'), findsNothing);
 
       // Tugunang Pagbasa card shows Tagalog button and no count
       expect(cards[1].count, isNull);
