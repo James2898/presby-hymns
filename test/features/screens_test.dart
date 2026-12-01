@@ -192,8 +192,9 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
 
-      // AppBar retains Presbyterian Hymns and removes Hymn Index icon (AC-2)
-      expect(find.text('Presbyterian Hymns'), findsWidgets);
+      // HomeScreen omits top AppBar and displays HeroBanner heading
+      expect(find.byType(AppBar), findsNothing);
+      expect(find.text('PRESBYTERIAN HYMNS'), findsOneWidget);
       expect(find.byTooltip('Hymn Index'), findsNothing);
 
       // Separate EN/TL cards removed (AC-1)

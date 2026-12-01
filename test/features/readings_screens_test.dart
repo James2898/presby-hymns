@@ -323,10 +323,8 @@ void main() {
           ),
         );
         expect(prevAppBarBtn.onPressed, isNull);
-        final prevBottomBtn = tester.widget<OutlinedButton>(
-          find.widgetWithText(OutlinedButton, 'First Reading'),
-        );
-        expect(prevBottomBtn.onPressed, isNull);
+        expect(find.text('First Reading'), findsNothing);
+        expect(find.text('Reading #16'), findsOneWidget);
 
         // Text-size increase updates body font size (AC-23)
         final initialSize = leaderText.style!.fontSize!;
@@ -381,10 +379,8 @@ void main() {
           ),
         );
         expect(nextAppBarBtn.onPressed, isNull);
-        final nextBottomBtn = tester.widget<OutlinedButton>(
-          find.widgetWithText(OutlinedButton, 'Last Reading'),
-        );
-        expect(nextBottomBtn.onPressed, isNull);
+        expect(find.text('Last Reading'), findsNothing);
+        expect(find.text('Reading #16'), findsOneWidget);
       },
     );
 

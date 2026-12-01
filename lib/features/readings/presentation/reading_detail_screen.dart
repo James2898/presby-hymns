@@ -224,91 +224,86 @@ class _ReadingDetailScreenState extends ConsumerState<ReadingDetailScreen> {
                   fontSize: fontSize,
                   scriptureReference: reading.scriptureReference,
                 ),
-                const SizedBox(height: 16),
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(
-                            vertical: 12,
-                            horizontal: 8,
-                          ),
-                          side: const BorderSide(color: AppColors.borderStrong),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        ),
-                        icon: Icon(
-                          Icons.arrow_back,
-                          size: 16,
-                          color: prevReading != null
-                              ? AppColors.primary
-                              : AppColors.textMuted,
-                        ),
-                        label: Text(
-                          prevReading != null
-                              ? 'Reading #${prevReading.number}'
-                              : 'First Reading',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontFamily: 'Space Grotesk',
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: prevReading != null
-                                ? AppColors.primary
-                                : AppColors.textMuted,
-                          ),
-                        ),
-                        onPressed: prevReading != null
-                            ? () => _navigateToReading(prevReading.id)
-                            : null,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(
-                            vertical: 12,
-                            horizontal: 8,
-                          ),
-                          side: const BorderSide(color: AppColors.borderStrong),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
+                if (prevReading != null || nextReading != null) ...[
+                  const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      if (prevReading != null)
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            style: OutlinedButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 12,
+                                horizontal: 8,
+                              ),
+                              side: const BorderSide(
+                                color: AppColors.borderStrong,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
+                            icon: const Icon(
+                              Icons.arrow_back,
+                              size: 16,
+                              color: AppColors.primary,
+                            ),
+                            label: Text(
+                              'Reading #${prevReading.number}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontFamily: 'Space Grotesk',
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.primary,
+                              ),
+                            ),
+                            onPressed: () =>
+                                _navigateToReading(prevReading.id),
                           ),
                         ),
-                        iconAlignment: IconAlignment.end,
-                        icon: Icon(
-                          Icons.arrow_forward,
-                          size: 16,
-                          color: nextReading != null
-                              ? AppColors.primary
-                              : AppColors.textMuted,
-                        ),
-                        label: Text(
-                          nextReading != null
-                              ? 'Reading #${nextReading.number}'
-                              : 'Last Reading',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontFamily: 'Space Grotesk',
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: nextReading != null
-                                ? AppColors.primary
-                                : AppColors.textMuted,
+                      if (prevReading != null && nextReading != null)
+                        const SizedBox(width: 12),
+                      if (nextReading != null)
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            style: OutlinedButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 12,
+                                horizontal: 8,
+                              ),
+                              side: const BorderSide(
+                                color: AppColors.borderStrong,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
+                            iconAlignment: IconAlignment.end,
+                            icon: const Icon(
+                              Icons.arrow_forward,
+                              size: 16,
+                              color: AppColors.primary,
+                            ),
+                            label: Text(
+                              'Reading #${nextReading.number}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontFamily: 'Space Grotesk',
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.primary,
+                              ),
+                            ),
+                            onPressed: () =>
+                                _navigateToReading(nextReading.id),
                           ),
                         ),
-                        onPressed: nextReading != null
-                            ? () => _navigateToReading(nextReading.id)
-                            : null,
-                      ),
-                    ),
-                  ],
-                ),
+                    ],
+                  ),
+                ],
                 const SizedBox(height: 24),
               ],
             ),
