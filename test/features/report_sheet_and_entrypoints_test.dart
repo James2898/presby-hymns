@@ -572,6 +572,8 @@ void main() {
 
         expect(find.byType(AppBar), findsNothing);
         expect(find.byType(CatalogCard), findsNWidgets(3));
+        expect(find.text('© 2026 Presbyterian Hymns'), findsOneWidget);
+        expect(find.text('v0.3.0+3'), findsOneWidget);
 
         final reportButton = find.text('Report an Issue / Feedback');
         await tester.ensureVisible(reportButton);

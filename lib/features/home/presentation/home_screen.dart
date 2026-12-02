@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:presby_hymns/core/theme/app_colors.dart';
 import 'package:presby_hymns/features/report/models/report_models.dart';
+import 'package:presby_hymns/features/report/providers/report_providers.dart';
 import 'package:presby_hymns/features/report/widgets/report_issue_sheet.dart';
 
 import 'providers/home_search_provider.dart';
@@ -9,6 +10,10 @@ import 'widgets/catalog_card.dart';
 import 'widgets/hero_banner.dart';
 import 'widgets/search_bar_widget.dart';
 import 'widgets/search_results_dropdown.dart';
+
+final homeAppVersionProvider = FutureProvider<String>((ref) {
+  return ref.watch(reportServiceProvider).loadAppVersion();
+});
 
 class HomeScreen extends ConsumerStatefulWidget {
   final void Function(int hymnId, int? hymnNumber, String language)?
@@ -41,6 +46,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final searchState = ref.watch(homeSearchProvider);
+    final rawVersion = ref.watch(homeAppVersionProvider).value;
+    final versionLabel =
+        rawVersion != null && rawVersion.isNotEmpty && rawVersion != 'unknown'
+        ? 'v$rawVersion'
+        : null;
 
     return Scaffold(
       backgroundColor: AppColors.canvasEn,
@@ -138,6 +148,35 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ),
                 ),
               ),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Flexible(
+                  child: Text(
+                    '© 2026 Presbyterian Hymns',
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: 'Inter',
+                      fontSize: 11.5,
+                      color: AppColors.textMuted,
+                    ),
+                  ),
+                ),
+                if (versionLabel != null) ...[
+                  const SizedBox(width: 12),
+                  Text(
+                    versionLabel,
+                    style: const TextStyle(
+                      fontFamily: 'Space Grotesk',
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.textMuted,
+                    ),
+                  ),
+                ],
+              ],
             ),
           ],
         ),

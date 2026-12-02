@@ -13,7 +13,7 @@
   - `flutter analyze --no-fatal-infos`
   - `flutter test`
   - `flutter build web`
-- **Web preview vs. automated live verification:** Use `flutter run -d web-server --web-hostname 0.0.0.0 --web-port 8080` for interactive local/LAN preview. For automated browser verification (`@live-verifier`), serve `build/web` statically on a dedicated port (e.g. `python3 -m http.server 8081 --directory build/web --bind 0.0.0.0`) so Playwright avoids DWDS multi-client stalls and run-mode `/manifest.json` stubs.
+- **Web preview & automated live verification:** Prefer serving compiled `build/web` statically (`python3 -m http.server 8080 --directory build/web --bind 0.0.0.0`, or `:8081` for `@live-verifier`) for both multi-device LAN preview and Playwright so clients avoid `flutter run -d web-server` (DWDS) single-client stalls and 1,800+ DDC module loads. Always restart `http.server` after re-running `flutter build web` (which recreates the `build/web` directory inode), and reserve `flutter run -d web-server` for single-browser hot-reload sessions.
 
 ## Android APK & Release Tag Gate
 - Do not assume a local Android SDK is installed (`flutter build apk` / `flutter doctor`); standard Android verification uses the `presby-hymns-apk` artifact built on PRs by `.github/workflows/release.yml`.
@@ -21,6 +21,6 @@
 
 ## UI Consistency Conventions
 - **List card numbers:** Render plain bold `Space Grotesk` `32px` (`w700`) numbers inside `SizedBox(width: 44, height: 48)` with `FittedBox(fit: BoxFit.scaleDown)` — no background fill, border, or `NO.`/`Q` prefix.
-- **Bilingual detail viewers:** Reuse the segmented `English | Tagalog` pill inside `AppBar.title` (`AppColors.surfaceSubtle` track, `AppColors.primary` active pill) rather than a compact `EN`/`TL` action chip.
+- **Bilingual viewers & sheets:** Reuse the segmented `English | Tagalog` pill (`AppColors.surfaceSubtle` track, `AppColors.primary` active pill) inside `AppBar.title` for bilingual detail viewers and inline in the top header row (opposite the close button, keeping vertical height compact) for user-facing modals/sheets, auto-defaulting to Tagalog when launched from Tagalog contexts.
 - **Boundary navigation buttons:** At the first or last item of a sequential viewer, keep the top AppBar `<`/`>` chevron disabled (`onPressed: null`) and omit the invalid bottom `OutlinedButton` (no disabled `"First ..."` / `"Last ..."` placeholders).
 - **Home screen & web branding:** `HomeScreen` omits the top `AppBar` (wrap body in `SafeArea`, since `HeroBanner` already displays `PRESBYTERIAN HYMNS`) and renders uniform `CatalogCard`s with no count metadata rows. Keep `web/favicon.png`, `web/icons/*`, and `web/manifest.json` branded from `assets/images/app_logo.png` using Nordic Chapel colors (`#F5F6F4` / `#2C3E50`).
