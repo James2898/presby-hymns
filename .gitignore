@@ -52,3 +52,9 @@ app.*.map.json
 # AI workflow memory & scratchpad
 MEMORY.md
 .qa/
+
+# Local environment secrets (used with --dart-define-from-file=.env.local)
+.env
+.env.local
+.env.*.local
+!.env.example

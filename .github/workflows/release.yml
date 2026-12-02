@@ -43,7 +43,13 @@ jobs:
         run: flutter test
 
       - name: Build Android Release APK
-        run: flutter build apk --release
+        env:
+          REPORT_ENDPOINT: ${{ secrets.REPORT_ENDPOINT }}
+          REPORT_CLIENT_KEY: ${{ secrets.REPORT_CLIENT_KEY }}
+        run: >-
+          flutter build apk --release
+          --dart-define=REPORT_ENDPOINT="$REPORT_ENDPOINT"
+          --dart-define=REPORT_CLIENT_KEY="$REPORT_CLIENT_KEY"
 
       - name: Prepare APK artifact
         run: cp build/app/outputs/flutter-apk/app-release.apk presby-hymns.apk

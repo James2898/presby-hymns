@@ -12,8 +12,8 @@ v1 is a **lyric reader and musician's chord workbench**:
 - **Instant search** by hymn number (exact) or lyric/title keywords, grouped into English and Tagalog results.
 - **Chord workbench** — ChordPro chords over syllables, transposition (remembered per hymn), capo 0–7 with shape display, CAGED shortcuts, hide chords, font scaling.
 - **Key CUE** — a short tonic pitch-pipe tone in the hymn's current key.
-- **Report a song** — one tap opens a pre-filled email to the maintainer.
-- **100% offline**, no login, no analytics.
+- **Report a problem / feedback** — anonymous, one-way in-app report sheet (Hymn Reader, Tugunang Pagbasa, Shorter Catechism, and Home) delivered via a private Vercel + Resend relay with Copy Report fallback.
+- **Offline-first**, no login, no analytics, zero user PII collected.
 
 **Not in v1:** MIDI accompaniment / music player drawer (next phase), iOS build, dark mode, favorites, recents, setlists, themes.
 
@@ -106,15 +106,17 @@ Visual source of truth: Stitch project **"Bilingual Presbyterian Hymnal App"** +
 - **Cue bar** (slim, docked bottom): `[♪ Eb Cue]` plays a ~2 s tonic note (octave 4) in the **current key**. A key picker lets the user cue a different key; if it differs from the chord key, a confirmation dialog appears. Cue key is not saved.
 - Screen stays awake while the reader is open. No auto-scroll.
 
-### 6.4 Report a Problem
-- Opens the device mail app (`mailto:`) to the maintainer, pre-filled with hymn number, language, title, current key/capo, app version and content version.
-- If no mail app is available: copy the report to clipboard and show the address.
+### 6.4 Report a Problem / Feedback
+- Available from four entry points: Hymn Reader, Tugunang Pagbasa Detail, Westminster Shorter Catechism Detail (overflow menu -> `Report a problem`), and Home (`Report an Issue / Feedback`).
+- Opens an in-app bottom sheet (`ReportIssueSheet`) pre-filled with screen/item context (hymn number/language/title/key/capo, reading number/title/scripture, catechism question number/text/language, or `General / App-wide`), category chips, and a multiline description box.
+- **100% anonymous and one-way:** collects no email, name, account, or device ID. Submits over HTTPS to a standalone Vercel Serverless Function (`report-api/api/report.ts`) backed by Resend, keeping maintainer email addresses and API keys completely out of Git and client builds (with optional `X-Report-Key` verification).
+- **Offline / unconfigured fallback:** preserves entered text on failure with in-sheet **Retry** and an always-available **Copy Report** button that copies a structured plain-text summary to the clipboard.
 
 ## 7. Non-Functional Requirements
 
 | Dimension | Requirement |
 | :--- | :--- |
-| Offline | All features work in airplane mode. No network calls except user-initiated `mailto:`. |
+| Offline | All reading/worship features work in airplane mode. The only network call is user-initiated anonymous report submission (`POST /api/report`), with in-sheet Copy Report fallback when offline. |
 | Cold start | < 1.5 s to interactive Home on reference device (excludes first-ever launch DB copy). |
 | Search | < 50 ms per query (p95) on reference device. |
 | Package size | APK < 25 MB per ABI. |
@@ -153,7 +155,7 @@ Visual source of truth: Stitch project **"Bilingual Presbyterian Hymnal App"** +
 | D13 | Transposer supports slash chords and minor keys. |
 | D14 | No dark mode in v1. |
 | D15 | Key + capo per hymn; font size + hide-chords global. |
-| D16 | Report-a-song via `mailto:`, clipboard fallback. |
+| D16 | Anonymous, one-way in-app reporting via Vercel Serverless Function + Resend relay (`--dart-define=REPORT_ENDPOINT` + optional `REPORT_CLIENT_KEY`), with Copy Report clipboard fallback and zero secrets in Git. |
 | D17 | Least-config targets: Android first, Flutter default SDK minimums. |
 | D18 | No auto-scroll in v1. |
 | D19 | Android-only v1 via GitHub Actions CI APK artifacts (`presby-hymns-apk`) on PRs and GitHub Releases (`v*`). |

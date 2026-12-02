@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:presby_hymns/core/theme/app_colors.dart';
+import 'package:presby_hymns/features/report/models/report_models.dart';
+import 'package:presby_hymns/features/report/widgets/report_issue_sheet.dart';
 
 import 'providers/home_search_provider.dart';
 import 'widgets/catalog_card.dart';
@@ -104,6 +106,38 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               onTap: () {
                 widget.onBrowseCatechism?.call();
               },
+            ),
+            const SizedBox(height: 20),
+            Center(
+              child: TextButton.icon(
+                onPressed: () {
+                  showReportIssueSheet(
+                    context,
+                    reportContext: const ReportContext.general(),
+                  );
+                },
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.textMuted,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 10,
+                  ),
+                ),
+                icon: const Icon(
+                  Icons.flag_outlined,
+                  size: 16,
+                  color: AppColors.primary,
+                ),
+                label: const Text(
+                  'Report an Issue / Feedback',
+                  style: TextStyle(
+                    fontFamily: 'Inter',
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.primary,
+                  ),
+                ),
+              ),
             ),
           ],
         ),

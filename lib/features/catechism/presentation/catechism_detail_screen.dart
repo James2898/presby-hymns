@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:presby_hymns/core/theme/app_colors.dart';
 import 'package:presby_hymns/data/database/app_database.dart';
+import 'package:presby_hymns/features/report/models/report_models.dart';
+import 'package:presby_hymns/features/report/widgets/report_overflow_menu.dart';
 
 import '../providers/catechism_providers.dart';
 
@@ -235,6 +237,13 @@ class _CatechismDetailScreenState extends ConsumerState<CatechismDetailScreen> {
                 onPressed: nextQuestion != null
                     ? () => _navigateToQuestion(nextQuestion.number)
                     : null,
+              ),
+              ReportOverflowMenu(
+                reportContext: ReportContext.catechism(
+                  number: question.number,
+                  questionText: question.question,
+                  language: language,
+                ),
               ),
             ],
           ),

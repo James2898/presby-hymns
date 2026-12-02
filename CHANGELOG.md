@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-12-02
+
+### Added
+- **Anonymous In-App Error Reporting & Private Email Relay (`TASK-20261202-y34`)**:
+  - Added `lib/features/report/` (`report_models.dart`, `report_service.dart`, Riverpod 3.x `report_providers.dart`, `ReportIssueSheet`, and `ReportOverflowMenu`) implementing 100% anonymous, one-way issue reporting with context summary card, 6 `ChoiceChip` categories, trimmed `5–2000` character validation, `15s` request timeout, in-flight submission lock, post-dismissal floating `SnackBar`, failure preservation with in-sheet **Retry**, unconfigured-build (`REPORT_ENDPOINT` empty) disabled-**Submit** hint fallback, and **Copy Report** clipboard summary with inline confirmation.
+  - Added standalone zero-dependency Vercel Node.js Fluid Compute serverless relay (`report-api/api/report.ts`, `package.json`, `vercel.json`, `.env.example`, `README.md`) supporting `POST`, `OPTIONS` CORS (`ALLOWED_ORIGINS` or `*`), `405` rejection on unsupported methods, optional constant-time `X-Report-Key` verification (`REPORT_CLIENT_KEY`), `16 KB` body limit (`413`), strict payload validation (`400`), silent honeypot (`website`) drop, per-instance burst rate limiting (`429`), CRLF/HTML sanitization, and Resend REST API email delivery with zero secret or upstream body leaks.
+  - Added unit and widget tests in `test/features/report_service_test.dart`, `test/features/report_sheet_and_entrypoints_test.dart`, and `report-api/tests/report.test.ts` (`node:test`).
+  - Affected files: `lib/features/report/`, `report-api/`, `test/features/report_service_test.dart`, `test/features/report_sheet_and_entrypoints_test.dart`
+
+### Changed
+- **Report Entry Points, Dependencies, Android Permissions, CI & Docs (`TASK-20261202-y34`)**:
+  - Wired `ReportOverflowMenu` (`⋮` -> `Report a problem`) into `ReaderHeader` (replacing legacy `mailto:` / `url_launcher` handler and handling unnumbered hymns cleanly), `ReadingDetailScreen`, and `CatechismDetailScreen` (using `question.question` inside the `data:` branch), and added a subtle `"Report an Issue / Feedback"` action below the 3rd `CatalogCard` on `HomeScreen` (preserving no `AppBar` and 3 `CatalogCard`s).
+  - Swapped `url_launcher` for `http: ^1.6.0` in `pubspec.yaml` / `pubspec.lock`, declared `android.permission.INTERNET` in `android/app/src/main/AndroidManifest.xml`, passed `--dart-define=REPORT_ENDPOINT` and `--dart-define=REPORT_CLIENT_KEY` into `.github/workflows/release.yml`, and updated `docs/01-project-overview.md` and `docs/02-technical-architecture.md` to document the Vercel + Resend relay.
+  - Affected files: `lib/features/reader/widgets/reader_header.dart`, `lib/features/readings/presentation/reading_detail_screen.dart`, `lib/features/catechism/presentation/catechism_detail_screen.dart`, `lib/features/home/presentation/home_screen.dart`, `pubspec.yaml`, `pubspec.lock`, `macos/Flutter/GeneratedPluginRegistrant.swift`, `android/app/src/main/AndroidManifest.xml`, `.github/workflows/release.yml`, `docs/01-project-overview.md`, `docs/02-technical-architecture.md`
+
 ## [Unreleased] — 2026-11-30
 
 ### Added
