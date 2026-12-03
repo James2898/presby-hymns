@@ -587,6 +587,37 @@ void main() {
     );
 
     testWidgets(
+      'HomeScreen fits cleanly without scrolling on a compact 360x640 phone screen',
+      (tester) async {
+        tester.view.physicalSize = const Size(360, 640);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+
+        final fakeService = _FakeReportService(
+          onSubmit: (_) async => const ReportSuccess(),
+        );
+
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              appDatabaseProvider.overrideWithValue(db),
+              reportServiceProvider.overrideWithValue(fakeService),
+            ],
+            child: const MaterialApp(home: HomeScreen()),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.byType(SingleChildScrollView), findsNothing);
+        expect(find.byType(CatalogCard), findsNWidgets(3));
+        expect(find.text('Report an Issue / Feedback'), findsOneWidget);
+        expect(find.text('© 2026 Presbyterian Hymns'), findsOneWidget);
+        expect(find.text('v0.3.0+3'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
       'ReportIssueSheet English | Tagalog toggle switches labels while preserving input and defaults to Tagalog on ReadingDetailScreen',
       (tester) async {
         final fakeService = _FakeReportService(
