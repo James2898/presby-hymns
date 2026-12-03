@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:presby_hymns/core/theme/app_colors.dart';
+import 'package:presby_hymns/core/utils/wakelock_helper.dart';
 import 'package:presby_hymns/features/reader/providers/reader_providers.dart';
 import 'package:presby_hymns/features/reader/widgets/cue_bar.dart';
 import 'package:presby_hymns/features/reader/widgets/empty_counterpart_view.dart';
@@ -36,13 +36,13 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
     _currentLanguage = widget.initialLanguage;
 
     // AC-16: Screen wake lock active during reading
-    WakelockPlus.enable();
+    safeSetWakelock(true);
   }
 
   @override
   void dispose() {
     // Release wake lock when exiting reader
-    WakelockPlus.disable();
+    safeSetWakelock(false);
     _scrollController.dispose();
     super.dispose();
   }
