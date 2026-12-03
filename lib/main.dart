@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'core/theme/app_colors.dart';
+import 'features/catechism/presentation/catechism_detail_screen.dart';
+import 'features/catechism/presentation/catechism_list_screen.dart';
 import 'features/home/presentation/home_screen.dart';
 import 'features/index/index_screen.dart';
 import 'features/index/providers/index_provider.dart';
 import 'features/reader/reader_screen.dart';
+import 'features/readings/presentation/reading_detail_screen.dart';
+import 'features/readings/presentation/readings_list_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,13 +27,14 @@ class PresbyHymnsApp extends StatelessWidget {
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF004AAD),
-          primary: const Color(0xFF004AAD),
-          surface: const Color(0xFFF9F9FC),
+          seedColor: AppColors.primary,
+          primary: AppColors.primary,
+          secondary: AppColors.accent,
+          surface: AppColors.canvasEn,
         ),
-        scaffoldBackgroundColor: const Color(0xFFF9F9FC),
+        scaffoldBackgroundColor: AppColors.canvasEn,
         appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFF00357F),
+          backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
           elevation: 0,
         ),
@@ -43,10 +50,7 @@ class HomeNavigationHost extends ConsumerWidget {
   void _openReader(BuildContext context, int hymnId, String language) {
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => ReaderScreen(
-          hymnId: hymnId,
-          initialLanguage: language,
-        ),
+        builder: (_) => ReaderScreen(hymnId: hymnId, initialLanguage: language),
       ),
     );
   }
@@ -71,6 +75,46 @@ class HomeNavigationHost extends ConsumerWidget {
     );
   }
 
+  void _openReadingsList(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => ReadingsListScreen(
+          onReadingSelected: (readingId) {
+            _openReadingDetail(context, readingId);
+          },
+        ),
+      ),
+    );
+  }
+
+  void _openReadingDetail(BuildContext context, int readingId) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => ReadingDetailScreen(readingId: readingId),
+      ),
+    );
+  }
+
+  void _openCatechismList(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => CatechismListScreen(
+          onQuestionSelected: (questionNumber) {
+            _openCatechismDetail(context, questionNumber);
+          },
+        ),
+      ),
+    );
+  }
+
+  void _openCatechismDetail(BuildContext context, int questionNumber) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => CatechismDetailScreen(questionNumber: questionNumber),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return HomeScreen(
@@ -79,6 +123,12 @@ class HomeNavigationHost extends ConsumerWidget {
       },
       onBrowseCatalog: (language) {
         _openIndex(context, ref, language);
+      },
+      onBrowseReadings: () {
+        _openReadingsList(context);
+      },
+      onBrowseCatechism: () {
+        _openCatechismList(context);
       },
     );
   }

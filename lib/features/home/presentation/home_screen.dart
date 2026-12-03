@@ -1,20 +1,33 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'providers/catalog_stats_provider.dart';
+import 'package:presby_hymns/core/theme/app_colors.dart';
+import 'package:presby_hymns/features/report/models/report_models.dart';
+import 'package:presby_hymns/features/report/providers/report_providers.dart';
+import 'package:presby_hymns/features/report/widgets/report_issue_sheet.dart';
+
 import 'providers/home_search_provider.dart';
 import 'widgets/catalog_card.dart';
 import 'widgets/hero_banner.dart';
 import 'widgets/search_bar_widget.dart';
 import 'widgets/search_results_dropdown.dart';
 
+final homeAppVersionProvider = FutureProvider<String>((ref) {
+  return ref.watch(reportServiceProvider).loadAppVersion();
+});
+
 class HomeScreen extends ConsumerStatefulWidget {
-  final void Function(int hymnId, int? hymnNumber, String language)? onHymnSelected;
+  final void Function(int hymnId, int? hymnNumber, String language)?
+  onHymnSelected;
   final void Function(String language)? onBrowseCatalog;
+  final VoidCallback? onBrowseReadings;
+  final VoidCallback? onBrowseCatechism;
 
   const HomeScreen({
     super.key,
     this.onHymnSelected,
     this.onBrowseCatalog,
+    this.onBrowseReadings,
+    this.onBrowseCatechism,
   });
 
   @override
@@ -30,66 +43,152 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     super.dispose();
   }
 
+  Widget _buildCatalogCards({required bool compact}) {
+    final cardGap = compact ? 8.0 : 12.0;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        CatalogCard(
+          compact: compact,
+          title: 'Hymns',
+          description:
+              'English and Tagalog liturgical hymns with lyrics and chords where available.',
+          primaryColor: AppColors.primary,
+          topBarColor: AppColors.primary,
+          buttonLabel: 'Browse Hymns',
+          onTap: () {
+            widget.onBrowseCatalog?.call('ALL');
+          },
+        ),
+        SizedBox(height: cardGap),
+        CatalogCard(
+          compact: compact,
+          title: 'Tugunang Pagbasa',
+          description:
+              'Mga tugunang pagbasa mula sa Banal na Kasulatan para sa pagsamba.',
+          primaryColor: AppColors.accentText,
+          topBarColor: AppColors.accent,
+          buttonLabel: 'Tingnan ang mga Pagbasa',
+          onTap: () {
+            widget.onBrowseReadings?.call();
+          },
+        ),
+        SizedBox(height: cardGap),
+        CatalogCard(
+          compact: compact,
+          title: 'Westminster Shorter Catechism',
+          description:
+              'Foundational Reformed questions and answers on Christian faith and duty.',
+          primaryColor: AppColors.primary,
+          topBarColor: AppColors.primary,
+          buttonLabel: 'Browse Catechism',
+          onTap: () {
+            widget.onBrowseCatechism?.call();
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _buildFooter({required bool compact, required String? versionLabel}) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Center(
+          child: TextButton.icon(
+            onPressed: () {
+              showReportIssueSheet(
+                context,
+                reportContext: const ReportContext.general(),
+              );
+            },
+            style: TextButton.styleFrom(
+              foregroundColor: AppColors.textMuted,
+              minimumSize: Size.zero,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              padding: EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: compact ? 4 : 6,
+              ),
+            ),
+            icon: Icon(
+              Icons.flag_outlined,
+              size: compact ? 14 : 15,
+              color: AppColors.primary,
+            ),
+            label: Text(
+              'Report an Issue / Feedback',
+              style: TextStyle(
+                fontFamily: 'Inter',
+                fontSize: compact ? 12 : 12.5,
+                fontWeight: FontWeight.w500,
+                color: AppColors.primary,
+              ),
+            ),
+          ),
+        ),
+        SizedBox(height: compact ? 4 : 8),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            const Flexible(
+              child: Text(
+                '© 2026 Presbyterian Hymns',
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontFamily: 'Inter',
+                  fontSize: 11,
+                  color: AppColors.textMuted,
+                ),
+              ),
+            ),
+            if (versionLabel != null) ...[
+              const SizedBox(width: 12),
+              Text(
+                versionLabel,
+                style: const TextStyle(
+                  fontFamily: 'Space Grotesk',
+                  fontSize: 11,
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.textMuted,
+                ),
+              ),
+            ],
+          ],
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final searchState = ref.watch(homeSearchProvider);
-    final statsAsync = ref.watch(catalogStatsProvider);
+    final rawVersion = ref.watch(homeAppVersionProvider).value;
+    final versionLabel =
+        rawVersion != null && rawVersion.isNotEmpty && rawVersion != 'unknown'
+        ? 'v$rawVersion'
+        : null;
+    final isSearching = searchState.query.trim().isNotEmpty;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F9FC),
-      appBar: AppBar(
-        backgroundColor: const Color(0xFFF9F9FC),
-        elevation: 0,
-        surfaceTintColor: Colors.transparent,
-        title: Row(
-          children: [
-            Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                color: const Color(0xFFD9E2FF),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: const Icon(
-                Icons.church_rounded,
-                size: 20,
-                color: Color(0xFF00357F),
-              ),
-            ),
-            const SizedBox(width: 10),
-            const Text(
-              'Presbyterian Hymns',
-              style: TextStyle(
-                fontFamily: 'Space Grotesk',
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.5,
-                color: Color(0xFF00357F),
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.menu_book_rounded, color: Color(0xFF00357F)),
-            tooltip: 'Hymn Index',
-            onPressed: () {
-              if (widget.onBrowseCatalog != null) {
-                widget.onBrowseCatalog!('ALL');
-              }
-            },
-          ),
-          const SizedBox(width: 8),
-        ],
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const HeroBanner(),
-            const SizedBox(height: 16),
-            SearchBarWidget(
+      backgroundColor: AppColors.canvasEn,
+      resizeToAvoidBottomInset: false,
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final compact = constraints.maxHeight < 700;
+            final allowLandscapeScroll = constraints.maxHeight < 520;
+            final outerPadding = EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: compact ? 8 : 12,
+            );
+            final sectionGap = compact ? 8.0 : 12.0;
+
+            final searchBar = SearchBarWidget(
+              compact: compact,
               controller: _searchController,
               isLoading: searchState.isLoading,
               onChanged: (val) {
@@ -99,64 +198,80 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 _searchController.clear();
                 ref.read(homeSearchProvider.notifier).clearQuery();
               },
-            ),
-            if (searchState.query.trim().isNotEmpty) ...[
-               const SizedBox(height: 8),
-              SearchResultsDropdown(
-                results: searchState.results,
-                onHymnSelected: (hymnId, number, language) {
-                  if (widget.onHymnSelected != null) {
-                    widget.onHymnSelected!(hymnId, number, language);
-                  }
-                },
-              ),
-            ],
-            const SizedBox(height: 20),
-            statsAsync.when(
-              data: (stats) => Column(
+            );
+
+            final searchDropdown = SearchResultsDropdown(
+              results: searchState.results,
+              onHymnSelected: (hymnId, number, language) {
+                widget.onHymnSelected?.call(hymnId, number, language);
+              },
+            );
+
+            // Fallback scroll only on ultra-short viewports (e.g. phone landscape).
+            if (allowLandscapeScroll) {
+              return SingleChildScrollView(
+                padding: outerPadding,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    HeroBanner(compact: true),
+                    SizedBox(height: sectionGap),
+                    searchBar,
+                    if (isSearching) ...[
+                      const SizedBox(height: 8),
+                      searchDropdown,
+                    ],
+                    SizedBox(height: sectionGap),
+                    _buildCatalogCards(compact: true),
+                    SizedBox(height: sectionGap),
+                    _buildFooter(compact: true, versionLabel: versionLabel),
+                  ],
+                ),
+              );
+            }
+
+            return Padding(
+              padding: outerPadding,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  CatalogCard(
-                    title: 'English Hymnal',
-                    description:
-                        'Liturgical psalmody & carols with lyrics and chords where available.',
-                    count: stats.english.total,
-                    countLabel: 'Hymns',
-                    primaryColor: const Color(0xFF00357F),
-                    topBarColor: const Color(0xFF004AAD),
-                    buttonLabel: 'Browse English Hymns',
-                    onTap: () {
-                      if (widget.onBrowseCatalog != null) {
-                        widget.onBrowseCatalog!('EN');
-                      }
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  CatalogCard(
-                    title: 'Tagalog Himnaryo',
-                    description:
-                        'Banal na awitin at pagsambang may akmang tono ng gitara at titik sa Tagalog.',
-                    count: stats.tagalog.total,
-                    countLabel: 'Hymns',
-                    primaryColor: const Color(0xFF735C00),
-                    topBarColor: const Color(0xFFFED65B),
-                    buttonLabel: 'Tingnan sa Tagalog',
-                    onTap: () {
-                      if (widget.onBrowseCatalog != null) {
-                        widget.onBrowseCatalog!('TL');
-                      }
-                    },
+                  HeroBanner(compact: compact),
+                  SizedBox(height: sectionGap),
+                  searchBar,
+                  SizedBox(height: compact ? 8 : 14),
+                  Expanded(
+                    child: Stack(
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            _buildCatalogCards(compact: compact),
+                            const Spacer(),
+                            _buildFooter(
+                              compact: compact,
+                              versionLabel: versionLabel,
+                            ),
+                          ],
+                        ),
+                        if (isSearching)
+                          Positioned.fill(
+                            child: ColoredBox(
+                              color: AppColors.canvasEn,
+                              child: SingleChildScrollView(
+                                padding: EdgeInsets.only(
+                                  bottom: MediaQuery.viewInsetsOf(context).bottom,
+                                ),
+                                child: searchDropdown,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
                 ],
               ),
-              loading: () => const Center(
-                child: Padding(
-                  padding: EdgeInsets.all(24),
-                  child: CircularProgressIndicator(),
-                ),
-              ),
-              error: (err, _) => const SizedBox.shrink(),
-            ),
-          ],
+            );
+          },
         ),
       ),
     );

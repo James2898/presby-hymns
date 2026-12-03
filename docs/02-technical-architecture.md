@@ -4,7 +4,7 @@
 
 ## 1. Principles
 
-1. **Offline autonomy** — all content and assets bundled; no runtime network except user-initiated `mailto:`.
+1. **Offline autonomy** — all content and assets bundled; the only runtime network call is user-initiated anonymous issue reporting (`POST /api/report`), which falls back cleanly to in-sheet Copy Report when offline or unconfigured.
 2. **Content is data, built at compile time** — hymns are authored as ChordPro files in git and compiled into a read-only SQLite asset by a build tool. The app never writes to the content DB.
 3. **User state is separate** — per-hymn key/capo and global settings live outside the content DB so content updates never wipe them (D25).
 4. **Chords are visual only** — transposition and capo change displayed chords; the Key CUE follows the current key (D7). (MIDI playback, when added, stays at original key unless decided otherwise.)
@@ -20,7 +20,7 @@
 | Paths | `path_provider` | Copy content DB to app support dir |
 | User state | `shared_preferences` | Small key-value; ≤ ~1,000 per-hymn entries |
 | Wake lock | `wakelock_plus` | Reader only |
-| Email | `url_launcher` (`mailto:`) | Clipboard fallback via `services.Clipboard` |
+| Issue reporting | `http` + Vercel Function (`report-api/`) + Resend REST API | Anonymous one-way HTTPS POST (`--dart-define=REPORT_ENDPOINT` + optional `REPORT_CLIENT_KEY` via `X-Report-Key`); Clipboard fallback via `services.Clipboard` |
 | App version | `package_info_plus` | For report payload |
 | Cue audio | `audioplayers` (low-latency mode) | Plays 12 bundled tone assets |
 | Fonts | Space Grotesk, Source Serif 4, Inter — **bundled TTF assets** | No runtime Google Fonts fetch (offline) |
@@ -76,7 +76,8 @@ assets/fonts/…
 lib/app/            # app shell, theme (from DESIGN.md tokens), routing
 lib/core/           # domain: chordpro/, music/, search/
 lib/data/           # drift db, repositories, prefs
-lib/features/home|index|reader/
+lib/features/home|index|reader|readings|catechism|report/
+report-api/         # standalone Vercel Node.js serverless relay (zero runtime npm deps)
 ```
 
 ## 4. Content Authoring Format
@@ -287,18 +288,12 @@ Tapping an enabled shape sets `capo = capoFor(shape)`. For minor keys the same r
 - `cueKey` is ephemeral (reader-scoped provider; reset when the reader closes).
 - Tap while playing → restart. Leaving the reader → stop + dispose player.
 
-## 11. Report a Problem (D16)
+## 11. Anonymous Report a Problem Relay (D16)
 
-```
-mailto:<REPORT_EMAIL>?subject=[Hymns] EN #1 – Holy, Holy, Holy&body=
-Hymn: EN #1 – Holy, Holy, Holy! Lord God Almighty
-Key: D (original Eb) · Capo: 0
-App: 1.0.0+12 · Content: 2026.10.17-3
----
-Describe the problem:
-```
-- `REPORT_EMAIL` via `--dart-define=REPORT_EMAIL=…` (not hard-coded in source).
-- Values URL-encoded. If `launchUrl` returns false → copy body to clipboard + snackbar showing address.
+- **Client (`lib/features/report/`):** Opens `ReportIssueSheet` from four entry points (Hymn Reader, Tugunang Pagbasa Detail, Westminster Shorter Catechism Detail, and Home). Collects only auto-filled screen/item context, category, description (`5..2000` chars), platform (`kIsWeb` / `defaultTargetPlatform`), and app version (`package_info_plus`) — **zero user PII** (no email, name, or device ID).
+- **Compile-time configuration:** `REPORT_ENDPOINT` and optional `REPORT_CLIENT_KEY` are injected via `--dart-define` (never committed in Git). When `REPORT_CLIENT_KEY` is set, `ReportService` sends it in the `X-Report-Key` header. When `REPORT_ENDPOINT` is empty (local/fork builds), `ReportIssueSheet` still opens with **Submit** disabled, an inline hint, and **Copy Report** enabled.
+- **Serverless Relay (`report-api/api/report.ts`):** Standalone Vercel Node.js Fluid Compute function with zero runtime npm dependencies (`POST` + `OPTIONS` CORS + `405` for other methods). Validates payload bounds (`<= 16 KB`), enforces optional constant-time `X-Report-Key` verification and per-instance burst rate limiting (`429`), strips CRLF from email subjects, HTML-escapes all client fields, and dispatches via native `fetch` to `https://api.resend.com/emails` using Vercel-only environment variables (`RESEND_API_KEY`, `REPORT_TO_EMAIL`, `REPORT_FROM_EMAIL`, optional `REPORT_CLIENT_KEY`, optional `ALLOWED_ORIGINS`).
+- **Error & Offline Fallback:** On network/timeout (`15s`)/HTTP errors, `ReportIssueSheet` preserves user input, shows a non-technical banner without exposing secrets or upstream errors, enables **Retry**, and keeps **Copy Report** active (`Clipboard.setData` + inline `"Report copied to clipboard"` confirmation).
 
 ## 12. State (Riverpod)
 
@@ -319,7 +314,7 @@ Rebuild isolation: `LyricsCanvas` watches only `SongDoc`, display offset, `shape
 - Android `applicationId`: `com.badzbordz.hymns` (personal/private project namespace). Default Flutter minSdk.
 - Source ingest: Google Docs exported as text / markdown / docx, ingested by `tool/import_gdoc.dart` into `.cho` files during M0.
 - Simulation: local Android Emulator with 2 GB RAM profile to benchmark cold start (<1.5s) and search (<50ms).
-- Build: `flutter build apk --release --split-per-abi --dart-define=REPORT_EMAIL=…`.
+- Build: `flutter build apk --release --dart-define=REPORT_ENDPOINT=… --dart-define=REPORT_CLIENT_KEY=…` (secrets injected by GitHub Actions; omitted/empty safely falls back to Copy Report mode).
 - Distribution: GitHub Actions CI workflow artifact (`presby-hymns-apk`) on Pull Requests for testing, and GitHub Releases (`v*` tags) for versioned releases (no Firebase SDK or Firebase CLI).
 - Signing: release keystore stored outside the repo; backed up.
 

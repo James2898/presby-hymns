@@ -1,0 +1,14 @@
+<Research — Westminster Shorter Catechism>
+## Open Questions
+
+### Blocking
+- None. All 10 design decisions from `/design-grill` (`Q1.1`–`Q1.5`, `Q2.1`–`Q2.5`) were explicitly approved by the user in `pbi-docs/PBI-20261130-westminster-shorter-catechism.md`.
+
+### Pending Reconciliation
+- **Pending Reconciliation** — `raw_content/Westminster Shorter Catechism.md` does not yet exist in `raw_content/` (only `English Hymns.md`, `Tagalog Hymns.md`, and `Tagalog Responsive Readings.md` are currently present). Confirm the parent orchestrator session retains and provides the full 107-question verbatim text for `@fullstack-developer` to write to `raw_content/Westminster Shorter Catechism.md`. (suggested resolution source: parent orchestrator session / `raw_content/`)
+- **Pending Reconciliation** — Confirm exact Drift table/column naming (`CatechismQuestions` / `catechism_questions` / `scripture_proofs`), PK definition, and `AppDatabase.migration` (`onCreate`/`onUpgrade` 2 → 3) pattern so `tool/build_content.dart` DDL matches `app_database.g.dart` exactly (per `MEMORY.md` BUG-004). (suggested resolution source: `lib/data/database/app_database.dart`, `tool/build_content.dart`, `context.md`)
+- **Pending Reconciliation** — Confirm exact `CatalogCard` parameter names (`enabled`, `badgeText`, `itemCount`, `primaryColor`, `topBarColor`, `onTap`) and `HomeNavigationHost` callback wiring. (suggested resolution source: `lib/features/home/presentation/home_screen.dart`, `lib/main.dart`, `context.md`)
+- **Pending Reconciliation** — Confirm `ReadingsListScreen` and `ReadingDetailScreen` conventions: default initial font size, `A-`/`A+` step size, boundary button disabling behavior, number-search matching semantics (`1` / `Q1` / `Q. 1` exact vs prefix/substring), AppBar/placeholder/empty/fallback copy patterns, and `WakelockPlus`/`SharedPreferences` provider usage. (suggested resolution source: `lib/features/readings/presentation/readings_list_screen.dart`, `reading_detail_screen.dart`, `readings_providers.dart`, `context.md`)
+- **Pending Reconciliation** — Confirm exact `AppColors` secondary surface/text/border token names (`primaryTint`, `surface`, `border`, `textPrimary`, `textMuted`) and whether `lib/core/search/search_normalizer.dart` already normalizes or should normalize typographic apostrophes (`’` → `'`). (suggested resolution source: `lib/core/theme/app_colors.dart`, `lib/core/search/search_normalizer.dart`, `test/core/search_normalizer_test.dart`, `context.md`)
+- **Pending Reconciliation** — Confirm which existing test files assert `"Coming soon"` on the Home WSC card and whether `tool/build_content.dart` updates `build/content-report.md` (referenced in `MEMORY.md` BUG-010). (suggested resolution source: `test/features/screens_test.dart`, `test/widget_test.dart`, `tool/build_content.dart`, `test/data/database_integrity_test.dart`, `context.md`)
+</Research — Westminster Shorter Catechism>

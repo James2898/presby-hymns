@@ -1,82 +1,74 @@
 import 'package:flutter/material.dart';
+import 'package:presby_hymns/core/theme/app_colors.dart';
 
 class HeroBanner extends StatelessWidget {
-  const HeroBanner({super.key});
+  final bool compact;
 
-  static const Color presbyterianBlue = Color(0xFF004AAD);
-  static const Color subtitleGold = Color(0xFFFFE088);
+  const HeroBanner({super.key, this.compact = false});
 
   @override
   Widget build(BuildContext context) {
+    final logoSize = compact ? 34.0 : 44.0;
+
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: presbyterianBlue,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x24000000),
-            blurRadius: 10,
-            offset: Offset(0, 4),
-          ),
-        ],
+        color: AppColors.primary,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.primaryDark),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+      padding: EdgeInsets.symmetric(
+        horizontal: compact ? 14 : 18,
+        vertical: compact ? 10 : 14,
+      ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: 52,
-            height: 52,
+            width: logoSize,
+            height: logoSize,
             decoration: BoxDecoration(
               color: Colors.white,
               shape: BoxShape.circle,
-              border: Border.all(color: subtitleGold, width: 1.5),
-              boxShadow: const [
-                BoxShadow(
-                  color: Color(0x33000000),
-                  blurRadius: 6,
-                  offset: Offset(0, 2),
-                ),
-              ],
+              border: Border.all(color: AppColors.accent, width: 1.5),
             ),
             child: ClipOval(
               child: Image.asset(
                 'assets/images/app_logo.png',
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) {
-                  return const Center(
+                  return Center(
                     child: Icon(
                       Icons.church_rounded,
-                      color: presbyterianBlue,
-                      size: 28,
+                      color: AppColors.primary,
+                      size: compact ? 20 : 24,
                     ),
                   );
                 },
               ),
             ),
           ),
-          const SizedBox(height: 12),
-          const Text(
+          SizedBox(height: compact ? 6 : 8),
+          Text(
             'PRESBYTERIAN HYMNS',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: 'Space Grotesk',
-              fontSize: 22,
+              fontSize: compact ? 18 : 20,
               fontWeight: FontWeight.w700,
-              letterSpacing: 1.2,
+              letterSpacing: 1.1,
               color: Colors.white,
             ),
           ),
-          const SizedBox(height: 4),
-          const Text(
+          const SizedBox(height: 2),
+          Text(
             'BILINGUAL HYMNAL & CHORDS',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontSize: 11,
+              fontSize: compact ? 9.5 : 10.5,
               fontWeight: FontWeight.w600,
               letterSpacing: 1.0,
-              color: subtitleGold,
+              color: AppColors.accentOnDark,
             ),
           ),
         ],

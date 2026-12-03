@@ -1,16 +1,10 @@
-import 'dart:io';
 import 'package:drift/drift.dart';
-import 'package:drift/native.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:path/path.dart' as p;
-import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+
+import 'connection/connection_native.dart'
+    if (dart.library.js_interop) 'connection/connection_web.dart';
 
 part 'app_database.g.dart';
-
-const int kAppDbVersion = 3;
-const String kDbVersionPrefKey = 'app_db_content_version';
 
 class Hymns extends Table {
   IntColumn get id => integer()();
@@ -39,38 +33,73 @@ class HymnTexts extends Table {
   TextColumn get firstLine => text()();
 }
 
-@DriftDatabase(tables: [Hymns, HymnTexts])
-class AppDatabase extends _$AppDatabase {
-  AppDatabase([QueryExecutor? e]) : super(e ?? _openConnection());
+class ResponsiveReadings extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get language => text()();
+  IntColumn get number => integer()();
+  TextColumn get title => text()();
+  TextColumn get sortTitle => text()();
+  TextColumn get scriptureReference => text()();
 
   @override
-  int get schemaVersion => 1;
+  List<Set<Column>> get uniqueKeys => [
+    {language, number},
+  ];
+}
 
-  static LazyDatabase _openConnection() {
-    return LazyDatabase(() async {
-      final dbFolder = await getApplicationDocumentsDirectory();
-      final file = File(p.join(dbFolder.path, 'hymns.db'));
+class ResponsiveReadingLines extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get readingId => integer().references(ResponsiveReadings, #id)();
+  IntColumn get lineOrder => integer()();
+  TextColumn get role => text()();
+  TextColumn get textContent => text().named('text')();
 
-      final prefs = await SharedPreferences.getInstance();
-      final storedVersion = prefs.getInt(kDbVersionPrefKey);
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {readingId, lineOrder},
+  ];
+}
 
-      final needsCopy = !await file.exists() ||
-          storedVersion == null ||
-          storedVersion < kAppDbVersion;
+class CatechismQuestions extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get language => text()();
+  IntColumn get number => integer()();
+  TextColumn get question => text()();
+  TextColumn get answer => text()();
+  TextColumn get scriptureProofs => text()();
 
-      // Copy from bundled asset if not exists or updating
-      if (needsCopy) {
-        final blob = await rootBundle.load('assets/db/hymns.db');
-        final buffer = blob.buffer;
-        await file.writeAsBytes(
-          buffer.asUint8List(blob.offsetInBytes, blob.lengthInBytes),
-          flush: true,
-        );
-        await prefs.setInt(kDbVersionPrefKey, kAppDbVersion);
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {language, number},
+  ];
+}
+
+@DriftDatabase(
+  tables: [
+    Hymns,
+    HymnTexts,
+    ResponsiveReadings,
+    ResponsiveReadingLines,
+    CatechismQuestions,
+  ],
+)
+class AppDatabase extends _$AppDatabase {
+  AppDatabase([QueryExecutor? e]) : super(e ?? openAppDatabaseConnection());
+
+  @override
+  int get schemaVersion => 3;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (m) async {
+      await m.createAll();
+    },
+    onUpgrade: (m, from, to) async {
+      if (from < 3) {
+        await m.createTable(catechismQuestions);
       }
-      return NativeDatabase.createInBackground(file);
-    });
-  }
+    },
+  );
 }
 
 final appDatabaseProvider = Provider<AppDatabase>((ref) {

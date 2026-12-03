@@ -1,0 +1,14 @@
+{
+  "name": "presby-hymns-report-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Standalone Vercel Serverless Function relay for anonymous Presby Hymns issue reports via Resend.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/report.test.ts"
+  },
+  "dependencies": {}
+}

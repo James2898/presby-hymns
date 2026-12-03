@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:package_info_plus/package_info_plus.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:presby_hymns/core/theme/app_colors.dart';
+import 'package:presby_hymns/features/report/models/report_models.dart';
+import 'package:presby_hymns/features/report/widgets/report_overflow_menu.dart';
 
 class ReaderHeader extends StatelessWidget implements PreferredSizeWidget {
   final String currentLang;
@@ -36,61 +36,9 @@ class ReaderHeader extends StatelessWidget implements PreferredSizeWidget {
   @override
   Size get preferredSize => const Size.fromHeight(60.0);
 
-  Future<void> _handleReport(BuildContext context) async {
-    const reportEmail = String.fromEnvironment('REPORT_EMAIL', defaultValue: 'maintainer@presbyhymns.local');
-    PackageInfo packageInfo;
-    try {
-      packageInfo = await PackageInfo.fromPlatform();
-    } catch (_) {
-      packageInfo = PackageInfo(appName: 'Presby Hymns', packageName: '', version: '1.0.0', buildNumber: '1');
-    }
-
-    final subject = '[Hymns] $currentLang #${hymnNumber ?? "Unnumbered"} – $hymnTitle';
-    final body = '''Hymn: $currentLang #${hymnNumber ?? "Unnumbered"} – $hymnTitle
-Key: $soundingKey (original $originalKey) · Capo: $capo
-App: ${packageInfo.version}+${packageInfo.buildNumber}
----
-Describe the problem:
-''';
-
-    final mailUri = Uri(
-      scheme: 'mailto',
-      path: reportEmail,
-      queryParameters: {
-        'subject': subject,
-        'body': body,
-      },
-    );
-
-    try {
-      final launched = await launchUrl(mailUri, mode: LaunchMode.externalApplication);
-      if (!launched) {
-        await Clipboard.setData(ClipboardData(text: '$reportEmail\n\n$subject\n\n$body'));
-        if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Copied report to clipboard ($reportEmail)'),
-              behavior: SnackBarBehavior.floating,
-            ),
-          );
-        }
-      }
-    } catch (_) {
-      await Clipboard.setData(ClipboardData(text: '$reportEmail\n\n$subject\n\n$body'));
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Copied report to clipboard ($reportEmail)'),
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
-      }
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
-    const primaryColor = Color(0xFF00357F);
+    const primaryColor = AppColors.primary;
 
     return AppBar(
       backgroundColor: Colors.transparent,
@@ -114,11 +62,11 @@ Describe the problem:
               ),
             )
           : Container(
-              height: 38,
+              height: 36,
               padding: const EdgeInsets.all(2),
               decoration: BoxDecoration(
-                color: const Color(0xFFEEEEEF),
-                borderRadius: BorderRadius.circular(20),
+                color: AppColors.surfaceSubtle,
+                borderRadius: BorderRadius.circular(10),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -140,36 +88,27 @@ Describe the problem:
         if (hymnNumber != null) ...[
           IconButton(
             icon: const Icon(Icons.arrow_back_ios_new, size: 16),
-            color: onPreviousHymn != null ? primaryColor : const Color(0xFFC3C6D5),
+            color: onPreviousHymn != null ? primaryColor : AppColors.borderStrong,
             tooltip: onPreviousHymn != null ? 'Previous Hymn (#$prevHymnNumber)' : 'No Previous Hymn',
             onPressed: onPreviousHymn,
           ),
           IconButton(
             icon: const Icon(Icons.arrow_forward_ios, size: 16),
-            color: onNextHymn != null ? primaryColor : const Color(0xFFC3C6D5),
+            color: onNextHymn != null ? primaryColor : AppColors.borderStrong,
             tooltip: onNextHymn != null ? 'Next Hymn (#$nextHymnNumber)' : 'No Next Hymn',
             onPressed: onNextHymn,
           ),
         ],
-        PopupMenuButton<String>(
-          icon: const Icon(Icons.more_vert, color: primaryColor),
-          onSelected: (value) {
-            if (value == 'report') {
-              _handleReport(context);
-            }
-          },
-          itemBuilder: (context) => [
-            const PopupMenuItem(
-              value: 'report',
-              child: Row(
-                children: [
-                  Icon(Icons.flag_outlined, size: 18, color: primaryColor),
-                  SizedBox(width: 8),
-                  Text('Report a problem', style: TextStyle(fontSize: 14)),
-                ],
-              ),
-            ),
-          ],
+        ReportOverflowMenu(
+          reportContext: ReportContext.hymn(
+            hymnNumber: hymnNumber,
+            isUnnumbered: isUnnumbered,
+            hymnTitle: hymnTitle,
+            language: currentLang,
+            soundingKey: soundingKey,
+            originalKey: originalKey,
+            capo: capo,
+          ),
         ),
       ],
     );
@@ -195,11 +134,8 @@ class _LangButton extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFF004AAD) : Colors.transparent,
-          borderRadius: BorderRadius.circular(18),
-          boxShadow: isSelected
-              ? [const BoxShadow(color: Colors.black12, blurRadius: 2, offset: Offset(0, 1))]
-              : null,
+          color: isSelected ? AppColors.primary : Colors.transparent,
+          borderRadius: BorderRadius.circular(8),
         ),
         child: Text(
           label,
@@ -207,7 +143,7 @@ class _LangButton extends StatelessWidget {
             fontFamily: 'Inter',
             fontSize: 13,
             fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-            color: isSelected ? Colors.white : const Color(0xFF434653),
+            color: isSelected ? Colors.white : AppColors.textMuted,
           ),
         ),
       ),

@@ -3,9 +3,6 @@ name: Deploy GitHub Pages
 on:
   push:
     branches: [main]
-    paths:
-      - 'site/**'
-      - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -27,13 +24,50 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Compile and validate content
+        run: dart run tool/build_content.dart
+
+      - name: Analyze Dart code
+        run: flutter analyze --no-fatal-infos
+
+      - name: Run automated test suite
+        run: flutter test
+
+      - name: Build Flutter Web (Release)
+        env:
+          REPORT_ENDPOINT: ${{ secrets.REPORT_ENDPOINT }}
+          REPORT_CLIENT_KEY: ${{ secrets.REPORT_CLIENT_KEY }}
+        run: >-
+          flutter build web --release
+          --base-href /presby-hymns/app/
+          --no-web-resources-cdn
+          --dart-define=REPORT_ENDPOINT="$REPORT_ENDPOINT"
+          --dart-define=REPORT_CLIENT_KEY="$REPORT_CLIENT_KEY"
+
+      - name: Stage GitHub Pages artifact
+        run: |
+          rm -rf _site
+          mkdir -p _site/app
+          cp -r site/. _site/
+          cp -r build/web/. _site/app/
+          touch _site/.nojekyll
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './site'
+          path: './_site'
 
       - name: Deploy to GitHub Pages
         id: deployment

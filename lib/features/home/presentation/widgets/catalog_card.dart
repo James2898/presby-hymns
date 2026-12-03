@@ -1,153 +1,214 @@
 import 'package:flutter/material.dart';
+import 'package:presby_hymns/core/theme/app_colors.dart';
 
 class CatalogCard extends StatelessWidget {
   final String title;
   final String description;
-  final int count;
-  final String countLabel;
+  final int? count;
+  final String? countLabel;
+  final IconData countIcon;
   final String? badgeText;
   final Color primaryColor;
   final Color topBarColor;
   final Color badgeBackgroundColor;
   final Color badgeTextColor;
   final String buttonLabel;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
+  final bool enabled;
+  final bool compact;
 
   const CatalogCard({
     super.key,
     required this.title,
     required this.description,
-    required this.count,
-    required this.countLabel,
+    this.count,
+    this.countLabel,
+    this.countIcon = Icons.library_music,
     this.badgeText,
     required this.primaryColor,
     required this.topBarColor,
-    this.badgeBackgroundColor = const Color(0xFFD9E2FF),
-    this.badgeTextColor = const Color(0xFF001945),
+    this.badgeBackgroundColor = AppColors.primaryTint,
+    this.badgeTextColor = AppColors.primary,
     required this.buttonLabel,
-    required this.onTap,
+    this.onTap,
+    this.enabled = true,
+    this.compact = false,
   });
+
+  bool get _isInteractive => enabled && onTap != null;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE2E2E5)),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x0A000000),
-            blurRadius: 6,
-            offset: Offset(0, 2),
+    final hasCount =
+        count != null && countLabel != null && countLabel!.isNotEmpty;
+    final hasBadge = badgeText != null && badgeText!.isNotEmpty;
+    final showTopMetaRow = hasCount || hasBadge;
+
+    final effectiveTopBarColor = _isInteractive
+        ? topBarColor
+        : AppColors.borderStrong;
+    final effectiveTitleColor = _isInteractive
+        ? primaryColor
+        : AppColors.textMuted;
+    final effectiveCardColor = _isInteractive
+        ? AppColors.surface
+        : AppColors.surface;
+
+    return Semantics(
+      enabled: _isInteractive,
+      container: true,
+      child: Container(
+        decoration: BoxDecoration(
+          color: effectiveCardColor,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: _isInteractive ? AppColors.border : AppColors.border,
           ),
-        ],
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Container(
-            height: 5,
-            color: topBarColor,
-          ),
-          Padding(
-            padding: const EdgeInsets.all(16),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: _isInteractive ? onTap : null,
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Row(
-                      children: [
-                        Icon(Icons.library_music, size: 14, color: primaryColor),
-                        const SizedBox(width: 4),
-                        Text(
-                          '$count $countLabel',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                            color: Color(0xFF434653),
-                          ),
+                Container(height: 3.5, color: effectiveTopBarColor),
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: compact ? 13 : 15,
+                    vertical: compact ? 9 : 12,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (showTopMetaRow) ...[
+                        Row(
+                          mainAxisAlignment: hasCount
+                              ? MainAxisAlignment.spaceBetween
+                              : MainAxisAlignment.end,
+                          children: [
+                            if (hasCount)
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    countIcon,
+                                    size: 14,
+                                    color: effectiveTitleColor,
+                                  ),
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    '$count $countLabel',
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w500,
+                                      color: AppColors.textMuted,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            if (hasBadge)
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: badgeBackgroundColor,
+                                  borderRadius: BorderRadius.circular(999),
+                                ),
+                                child: Text(
+                                  badgeText!,
+                                  style: TextStyle(
+                                    fontFamily: 'Inter',
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: 0.4,
+                                    color: badgeTextColor,
+                                  ),
+                                ),
+                              ),
+                          ],
                         ),
+                        SizedBox(height: compact ? 6 : 8),
                       ],
-                    ),
-                    if (badgeText != null)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 3,
+                      Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontFamily: 'Space Grotesk',
+                          fontSize: compact ? 15.5 : 17,
+                          fontWeight: FontWeight.w700,
+                          color: effectiveTitleColor,
                         ),
-                        decoration: BoxDecoration(
-                          color: badgeBackgroundColor,
-                          borderRadius: BorderRadius.circular(10),
+                      ),
+                      SizedBox(height: compact ? 2 : 3),
+                      Text(
+                        description,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: compact ? 11.5 : 12,
+                          height: compact ? 1.25 : 1.35,
+                          fontStyle: FontStyle.italic,
+                          color: AppColors.textMuted,
                         ),
-                        child: Text(
-                          badgeText!,
-                          style: TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.w700,
-                            color: badgeTextColor,
+                      ),
+                      SizedBox(height: compact ? 8 : 11),
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: primaryColor,
+                            foregroundColor: Colors.white,
+                            disabledBackgroundColor: AppColors.surfaceSubtle,
+                            disabledForegroundColor: AppColors.textMuted,
+                            minimumSize: Size.zero,
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: compact ? 8 : 10,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            elevation: 0,
+                          ),
+                          onPressed: _isInteractive ? onTap : null,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  buttonLabel,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: compact ? 12.5 : 13,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                              if (_isInteractive) ...[
+                                const SizedBox(width: 6),
+                                Icon(
+                                  Icons.arrow_forward_rounded,
+                                  size: compact ? 15 : 16,
+                                ),
+                              ],
+                            ],
                           ),
                         ),
                       ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  title,
-                  style: TextStyle(
-                    fontFamily: 'Space Grotesk',
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                    color: primaryColor,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  description,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    height: 1.4,
-                    fontStyle: FontStyle.italic,
-                    color: Color(0xFF737784),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: primaryColor,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      elevation: 0,
-                    ),
-                    onPressed: onTap,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          buttonLabel,
-                          style: const TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        const Icon(Icons.arrow_forward_rounded, size: 16),
-                      ],
-                    ),
+                    ],
                   ),
                 ),
               ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }
