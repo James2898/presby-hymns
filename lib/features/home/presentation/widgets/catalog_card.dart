@@ -15,6 +15,7 @@ class CatalogCard extends StatelessWidget {
   final String buttonLabel;
   final VoidCallback? onTap;
   final bool enabled;
+  final bool compact;
 
   const CatalogCard({
     super.key,
@@ -31,6 +32,7 @@ class CatalogCard extends StatelessWidget {
     required this.buttonLabel,
     this.onTap,
     this.enabled = true,
+    this.compact = false,
   });
 
   bool get _isInteractive => enabled && onTap != null;
@@ -71,9 +73,12 @@ class CatalogCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Container(height: 4, color: effectiveTopBarColor),
+                Container(height: 3.5, color: effectiveTopBarColor),
                 Padding(
-                  padding: const EdgeInsets.all(16),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: compact ? 13 : 15,
+                    vertical: compact ? 9 : 12,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -126,28 +131,32 @@ class CatalogCard extends StatelessWidget {
                               ),
                           ],
                         ),
-                        const SizedBox(height: 10),
+                        SizedBox(height: compact ? 6 : 8),
                       ],
                       Text(
                         title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontFamily: 'Space Grotesk',
-                          fontSize: 18,
+                          fontSize: compact ? 15.5 : 17,
                           fontWeight: FontWeight.w700,
                           color: effectiveTitleColor,
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      SizedBox(height: compact ? 2 : 3),
                       Text(
                         description,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          height: 1.4,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: compact ? 11.5 : 12,
+                          height: compact ? 1.25 : 1.35,
                           fontStyle: FontStyle.italic,
                           color: AppColors.textMuted,
                         ),
                       ),
-                      const SizedBox(height: 16),
+                      SizedBox(height: compact ? 8 : 11),
                       SizedBox(
                         width: double.infinity,
                         child: ElevatedButton(
@@ -156,7 +165,12 @@ class CatalogCard extends StatelessWidget {
                             foregroundColor: Colors.white,
                             disabledBackgroundColor: AppColors.surfaceSubtle,
                             disabledForegroundColor: AppColors.textMuted,
-                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            minimumSize: Size.zero,
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: compact ? 8 : 10,
+                            ),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
                             ),
@@ -166,18 +180,22 @@ class CatalogCard extends StatelessWidget {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Text(
-                                buttonLabel,
-                                style: const TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w600,
+                              Flexible(
+                                child: Text(
+                                  buttonLabel,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: compact ? 12.5 : 13,
+                                    fontWeight: FontWeight.w600,
+                                  ),
                                 ),
                               ),
                               if (_isInteractive) ...[
                                 const SizedBox(width: 6),
-                                const Icon(
+                                Icon(
                                   Icons.arrow_forward_rounded,
-                                  size: 16,
+                                  size: compact ? 15 : 16,
                                 ),
                               ],
                             ],

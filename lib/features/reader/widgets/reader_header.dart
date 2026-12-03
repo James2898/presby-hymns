@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 import 'package:presby_hymns/core/theme/app_colors.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:presby_hymns/features/report/models/report_models.dart';
+import 'package:presby_hymns/features/report/widgets/report_overflow_menu.dart';
 
 class ReaderHeader extends StatelessWidget implements PreferredSizeWidget {
   final String currentLang;
@@ -36,58 +35,6 @@ class ReaderHeader extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Size get preferredSize => const Size.fromHeight(60.0);
-
-  Future<void> _handleReport(BuildContext context) async {
-    const reportEmail = String.fromEnvironment('REPORT_EMAIL', defaultValue: 'maintainer@presbyhymns.local');
-    PackageInfo packageInfo;
-    try {
-      packageInfo = await PackageInfo.fromPlatform();
-    } catch (_) {
-      packageInfo = PackageInfo(appName: 'Presby Hymns', packageName: '', version: '1.0.0', buildNumber: '1');
-    }
-
-    final subject = '[Hymns] $currentLang #${hymnNumber ?? "Unnumbered"} – $hymnTitle';
-    final body = '''Hymn: $currentLang #${hymnNumber ?? "Unnumbered"} – $hymnTitle
-Key: $soundingKey (original $originalKey) · Capo: $capo
-App: ${packageInfo.version}+${packageInfo.buildNumber}
----
-Describe the problem:
-''';
-
-    final mailUri = Uri(
-      scheme: 'mailto',
-      path: reportEmail,
-      queryParameters: {
-        'subject': subject,
-        'body': body,
-      },
-    );
-
-    try {
-      final launched = await launchUrl(mailUri, mode: LaunchMode.externalApplication);
-      if (!launched) {
-        await Clipboard.setData(ClipboardData(text: '$reportEmail\n\n$subject\n\n$body'));
-        if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Copied report to clipboard ($reportEmail)'),
-              behavior: SnackBarBehavior.floating,
-            ),
-          );
-        }
-      }
-    } catch (_) {
-      await Clipboard.setData(ClipboardData(text: '$reportEmail\n\n$subject\n\n$body'));
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Copied report to clipboard ($reportEmail)'),
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
-      }
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -152,25 +99,16 @@ Describe the problem:
             onPressed: onNextHymn,
           ),
         ],
-        PopupMenuButton<String>(
-          icon: const Icon(Icons.more_vert, color: primaryColor),
-          onSelected: (value) {
-            if (value == 'report') {
-              _handleReport(context);
-            }
-          },
-          itemBuilder: (context) => [
-            const PopupMenuItem(
-              value: 'report',
-              child: Row(
-                children: [
-                  Icon(Icons.flag_outlined, size: 18, color: primaryColor),
-                  SizedBox(width: 8),
-                  Text('Report a problem', style: TextStyle(fontSize: 14)),
-                ],
-              ),
-            ),
-          ],
+        ReportOverflowMenu(
+          reportContext: ReportContext.hymn(
+            hymnNumber: hymnNumber,
+            isUnnumbered: isUnnumbered,
+            hymnTitle: hymnTitle,
+            language: currentLang,
+            soundingKey: soundingKey,
+            originalKey: originalKey,
+            capo: capo,
+          ),
         ),
       ],
     );

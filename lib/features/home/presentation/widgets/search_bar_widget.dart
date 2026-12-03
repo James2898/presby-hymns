@@ -6,6 +6,7 @@ class SearchBarWidget extends StatelessWidget {
   final ValueChanged<String> onChanged;
   final VoidCallback onClear;
   final bool isLoading;
+  final bool compact;
 
   const SearchBarWidget({
     super.key,
@@ -13,6 +14,7 @@ class SearchBarWidget extends StatelessWidget {
     required this.onChanged,
     required this.onClear,
     this.isLoading = false,
+    this.compact = false,
   });
 
   @override
@@ -33,6 +35,7 @@ class SearchBarWidget extends StatelessWidget {
           color: AppColors.textPrimary,
         ),
         decoration: InputDecoration(
+          isDense: true,
           hintText: 'Search by hymn #, title, or lyrics...',
           hintStyle: const TextStyle(
             fontSize: 13,
@@ -41,28 +44,33 @@ class SearchBarWidget extends StatelessWidget {
           prefixIcon: const Icon(
             Icons.search,
             color: AppColors.textMuted,
-            size: 20,
+            size: 18,
+          ),
+          prefixIconConstraints: BoxConstraints(
+            minWidth: compact ? 38 : 42,
+            minHeight: compact ? 38 : 42,
           ),
           suffixIcon: isLoading
               ? const SizedBox(
                   width: 20,
                   height: 20,
                   child: Padding(
-                    padding: EdgeInsets.all(12),
+                    padding: EdgeInsets.all(10),
                     child: CircularProgressIndicator(strokeWidth: 2),
                   ),
                 )
               : controller.text.isNotEmpty
                   ? IconButton(
+                      visualDensity: VisualDensity.compact,
                       icon: const Icon(Icons.close, size: 18),
                       color: AppColors.textMuted,
                       onPressed: onClear,
                     )
                   : null,
           border: InputBorder.none,
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 14,
-            vertical: 12,
+          contentPadding: EdgeInsets.symmetric(
+            horizontal: 12,
+            vertical: compact ? 9 : 11,
           ),
         ),
       ),
