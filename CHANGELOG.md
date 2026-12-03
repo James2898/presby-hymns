@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-12-03
+
+### Added
+- **Shared Wake-Lock Error Resilience Helper & Tests (`TASK-20261203-9g6`)**:
+  - Added `safeSetWakelock(bool enable)` in `lib/core/utils/wakelock_helper.dart` to swallow both synchronous exceptions and rejected async futures when toggling screen wake lock on unsupported browsers or contexts (e.g., iOS Safari, non-HTTPS previews, headless tests).
+  - Added unit and widget tests in `test/core/wakelock_helper_test.dart` covering normal toggling, synchronous throws, and rejected async futures across `safeSetWakelock`, `ReaderScreen`, and `ReadingDetailScreen`.
+  - Affected files: `lib/core/utils/wakelock_helper.dart`, `test/core/wakelock_helper_test.dart`
+
+### Changed
+- **Deployed Flutter Web Version & GitHub Pages Pipeline (`TASK-20261203-9g6`)**:
+  - Updated `.github/workflows/deploy-pages.yml` to trigger on all pushes to `main` and `workflow_dispatch`, run `flutter pub get`, `dart run tool/build_content.dart`, `flutter analyze --no-fatal-infos`, and `flutter test`, build single-origin Flutter Web (`--release --base-href /presby-hymns/app/ --no-web-resources-cdn`) with `env:`-bound `REPORT_ENDPOINT` / `REPORT_CLIENT_KEY` secrets, and stage `site/` at `/` alongside `build/web/` at `/app/` and `.nojekyll`.
+  - Enabled `viewport-fit=cover` and added a Nordic Chapel (`#F5F6F4` / `#2C3E50`, `prefers-reduced-motion`-aware) HTML/CSS `#app-loader` in `web/index.html` that removes itself on `flutter-first-frame`.
+  - Updated `site/index.html` with **"Open Web App"** (`./app/`) CTAs in the hero and download sections, iOS Safari **Share → Add to Home Screen** hints, and `v0.3.0` static fallback version text while preserving `fetchLatestRelease()`.
+  - Hardened `WakelockPlus` lifecycle calls in `lib/features/reader/reader_screen.dart` and `lib/features/readings/presentation/reading_detail_screen.dart`, and refactored `lib/features/catechism/presentation/catechism_detail_screen.dart` to reuse `safeSetWakelock`.
+  - Affected files: `.github/workflows/deploy-pages.yml`, `web/index.html`, `site/index.html`, `lib/features/reader/reader_screen.dart`, `lib/features/readings/presentation/reading_detail_screen.dart`, `lib/features/catechism/presentation/catechism_detail_screen.dart`
+
 ## [Unreleased] — 2026-12-02
 
 ### Added

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:presby_hymns/core/theme/app_colors.dart';
+import 'package:presby_hymns/core/utils/wakelock_helper.dart';
 import 'package:presby_hymns/data/database/app_database.dart';
 import 'package:presby_hymns/features/report/models/report_models.dart';
 import 'package:presby_hymns/features/report/widgets/report_overflow_menu.dart';
@@ -27,23 +27,14 @@ class _CatechismDetailScreenState extends ConsumerState<CatechismDetailScreen> {
   void initState() {
     super.initState();
     _currentQuestionNumber = widget.questionNumber;
-    _setWakelock(true);
+    safeSetWakelock(true);
   }
 
   @override
   void dispose() {
-    _setWakelock(false);
+    safeSetWakelock(false);
     _scrollController.dispose();
     super.dispose();
-  }
-
-  void _setWakelock(bool enable) {
-    try {
-      final future = enable ? WakelockPlus.enable() : WakelockPlus.disable();
-      future.catchError((_) {});
-    } catch (_) {
-      // Ignore platform channel unavailability in headless widget tests.
-    }
   }
 
   void _navigateToQuestion(int targetNumber) {

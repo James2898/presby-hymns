@@ -1,0 +1,10 @@
+# Research — Deployed Web Version (GitHub Pages)
+
+## Open Questions
+- **Pending Reconciliation** — Does `web/index.html` currently bootstrap Flutter via `flutter_bootstrap.js` or inline `flutter.js` / `onEntrypointLoaded`, and is listening for `flutter-first-frame` sufficient to remove/hide the Nordic Chapel loader cleanly? (suggested resolution source: `web/index.html` in `context.md`)
+- **Pending Reconciliation** — Are there any `WakelockPlus` call sites in `lib/` beyond `reader_screen.dart`, `reading_detail_screen.dart`, and `catechism_detail_screen.dart`, and should a tiny shared helper be extracted or local `_setWakelock` wrappers mirrored? (suggested resolution source: `WakelockPlus` grep and `catechism_detail_screen.dart` in `context.md`)
+- **Pending Reconciliation** — What exact disabled state and explanatory hint text does the Report Issue UI render when `REPORT_ENDPOINT` / `REPORT_CLIENT_KEY` are empty at compile time? (suggested resolution source: `lib/features/report/services/report_service.dart` and its caller sheet in `context.md`)
+- **Pending Reconciliation** — Are all app fonts bundled locally (or could any font package issue runtime requests to `fonts.gstatic.com` despite `--no-web-resources-cdn`)? (suggested resolution source: `pubspec.yaml` and app theme configuration in `context.md`)
+- **Pending Reconciliation** — What exact `actions/*` versions, `permissions`, `concurrency`, and check steps (`flutter analyze --no-fatal-infos`) exist in `.github/workflows/deploy-pages.yml` and `.github/workflows/release.yml`? (suggested resolution source: `.github/workflows/deploy-pages.yml` and `.github/workflows/release.yml` in `context.md`)
+- **Pending Reconciliation** — Where are all static `v0.1.0` fallback references and CTA button classes located in `site/index.html`? (suggested resolution source: `site/index.html` in `context.md`)
+- **Blocking** — None. All 10 product and architectural decisions were settled by the user in `pbi-docs/PBI-20261203-deploy-web-version.md`.

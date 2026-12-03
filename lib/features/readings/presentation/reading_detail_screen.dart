@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:presby_hymns/core/theme/app_colors.dart';
+import 'package:presby_hymns/core/utils/wakelock_helper.dart';
 import 'package:presby_hymns/data/database/app_database.dart';
 import 'package:presby_hymns/features/report/models/report_models.dart';
 import 'package:presby_hymns/features/report/widgets/report_overflow_menu.dart';
@@ -26,12 +26,12 @@ class _ReadingDetailScreenState extends ConsumerState<ReadingDetailScreen> {
   void initState() {
     super.initState();
     _currentReadingId = widget.readingId;
-    WakelockPlus.enable();
+    safeSetWakelock(true);
   }
 
   @override
   void dispose() {
-    WakelockPlus.disable();
+    safeSetWakelock(false);
     _scrollController.dispose();
     super.dispose();
   }
