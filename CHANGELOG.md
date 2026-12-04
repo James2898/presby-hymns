@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-12-04
+
+### Added
+- **Modular Landing Page Showcases & Branded Favicon (`TASK-20261204-ta9`)**:
+  - Added dedicated non-tabbed showcase sections in `site/index.html` for **Tagalog Responsive Readings (`#readings`)** (`57` readings, `571` lines, verbatim Reading #1 *Ang Daan Ng Buhay* with leader/people/all formatting) and the **Westminster Shorter Catechism (`#catechism`)** (`107` EN & `107` TL Q&As with interactive `English | Tagalog` segmented pill, Q1 verbatim text, collapsible Scripture Proofs, and Tagalog review notice), plus an on-page `#sources-license` attribution section linking to `README.md#license--ministry-use`.
+  - Copied verified 64×64 Nordic Chapel branded icon (`web/favicon.png`) to `site/favicon.png` and added `<title>`, `<meta name="description">`, and `<link rel="icon" type="image/png" href="./favicon.png">`.
+  - Affected files: `site/index.html`, `site/favicon.png`
+- **Landing Page Growth & Maintenance Guide (`TASK-20261204-ta9`)**:
+  - Created `docs/05-landing-page-guide.md` documenting the Draft Growth Checklist for upcoming unshipped modules/improvements, Repeatable Module Showcase Pattern (`GUARD-009`-compliant skeleton), Manual Stats Sync Checklist, and GitHub Pages subpath deployment safety notes.
+  - Affected files: `docs/05-landing-page-guide.md`
+
+### Changed
+- **Worship Companion Positioning, Hymn #1 Mockup & Inline SVG QR Code (`TASK-20261204-ta9`)**:
+  - Refreshed `site/index.html` hero, quick stats strip, features, specifications, and FAQ copy to reflect shipped v0.4.0 capabilities (`173` EN & `115` TL hymns with 100% ChordPro markup across all `288` texts, `57` Tagalog Responsive Readings, `107` EN & `107` TL Shorter Catechism Q&As, and optional anonymous in-app issue reporting with zero dangerous Android permissions).
+  - Replaced the Hymn #1 preview mockup with verified `content/en/001.cho` (*Doxology*) and `content/tl/001.cho` (*Ang Ama ay Papurihan*) in Key `G` alongside a mathematically accurate `CAGED G-shape` (`3-2-0-0-0-3`, Capo `0`) inline SVG diagram and `GUARD-009` plain bold `32px` Space Grotesk numbering; updated the Interactive Workbench Demo Score to Hymn #6 (*Praise to the Lord, the Almighty*) in Key `F` (`F C Dm Bb C F`).
+  - Replaced the external `api.qrserver.com` QR `<img>` with an ISO/IEC 18004 Version 5-M inline static `<svg>` QR code for `https://github.com/James2898/presby-hymns/releases/latest/download/presby-hymns.apk` alongside co-primary **Download APK** and **Open Web App** (`./app/`) CTAs and intact `.release-tag`/`.release-size`/`.apk-download-btn` release fetcher hooks.
+  - Affected files: `site/index.html`
+
+### Fixed
+- **Stale Facts, Broken Anchors & Metadata Cleanup (`TASK-20261204-ta9`)**:
+  - Removed stale `520`/`380` hymn counts, `"chords where available"`, `"TG ONLY"`, `"ENG | TGL"`, unnumbered canticles copy, invented `Meter`/`NICAEA` mockup metadata, hardcoded `Target SDK: Android 34`, duplicate `Material+Symbols+Outlined` stylesheet request, `14px–26px` font range (corrected to `12px–28px`), wrong package ID (`com.badzbordz.hymns` corrected to `com.badzbordz.presby_hymns`), broken `#download` header href (fixed to `#download-box`), fake `mailto:maintainer@presbyhymns.local` link (replaced with `./app/` and GitHub Issues feedback links), and stale `© 2025` copyright year (updated to `2026`).
+  - Affected files: `site/index.html`
+
 ## [0.4.0] — 2026-12-04
 
 ### Added
