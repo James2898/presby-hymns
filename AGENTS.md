@@ -17,6 +17,7 @@
 
 ## Android APK & Release Tag Gate
 - Do not assume a local Android SDK is installed (`flutter build apk` / `flutter doctor`); standard Android verification uses the `presby-hymns-apk` artifact built on PRs by `.github/workflows/release.yml`.
+- **Version bumps:** When bumping a release version (typically after physical Android APK verification, before merging `develop` → `main` and tagging `v*`), update `pubspec.yaml` (`version: X.Y.Z+N`), consolidate `[Unreleased]` entries in `CHANGELOG.md`, and update static fallback `vX.Y.Z` strings in `site/index.html` (leaving mock version strings in `test/` and `report-api/tests/` untouched).
 - **Release tags:** Never create or push a `v*` release tag without separate, explicit user confirmation after the candidate APK is verified on a physical Android device and the PR is merged.
 
 ## UI Consistency Conventions
