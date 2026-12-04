@@ -6,6 +6,7 @@ import 'package:presby_hymns/features/reader/models/reader_models.dart';
 
 class LyricsCanvas extends StatelessWidget {
   final SongDoc songDoc;
+  final String originalKey;
   final String soundingKey;
   final int capo;
   final double fontSize;
@@ -17,6 +18,7 @@ class LyricsCanvas extends StatelessWidget {
   const LyricsCanvas({
     super.key,
     required this.songDoc,
+    required this.originalKey,
     required this.soundingKey,
     required this.capo,
     required this.fontSize,
@@ -224,6 +226,12 @@ class LyricsCanvas extends StatelessWidget {
       ReaderTextAlign.justify || ReaderTextAlign.left => WrapAlignment.start,
     };
 
+    final originalPitch = KeySpeller.pitchOf(originalKey.replaceAll('m', '').trim());
+    final soundingPitch = KeySpeller.pitchOf(soundingKey.replaceAll('m', '').trim());
+    final semitoneOffset = (originalPitch != -1 && soundingPitch != -1)
+        ? (soundingPitch - originalPitch + 12) % 12
+        : 0;
+
     // Synchronized Chord-over-syllable layout
     return Padding(
       padding: EdgeInsets.only(bottom: 10 * spacingRatio),
@@ -233,9 +241,13 @@ class LyricsCanvas extends StatelessWidget {
           alignment: wrapAlign,
           crossAxisAlignment: WrapCrossAlignment.end,
           children: pairs.map((pair) {
-          final displayedChord = pair.chord != null && pair.chord!.isNotEmpty
-              ? CapoResolver.fingeredChord(pair.chord!, capo, soundingKey)
-              : null;
+          String? displayedChord;
+          if (pair.chord != null && pair.chord!.isNotEmpty) {
+            final soundingChord = semitoneOffset == 0
+                ? pair.chord!
+                : ChordTransposer.transpose(pair.chord!, semitoneOffset, soundingKey);
+            displayedChord = CapoResolver.fingeredChord(soundingChord, capo, soundingKey);
+          }
 
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,

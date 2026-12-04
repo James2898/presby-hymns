@@ -4,6 +4,12 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:presby_hymns/core/theme/app_colors.dart';
 
+/// Maps a musical key to its URL-safe cue audio asset path (avoiding `#` fragments on web).
+String cueAssetPathForKey(String key) {
+  final keyRoot = key.replaceAll('m', '').trim().replaceAll('#', 'Sharp');
+  return 'audio/cue/${keyRoot}4.ogg';
+}
+
 class CueBar extends StatefulWidget {
   final String soundingKey;
   final String? cueKey;
@@ -46,9 +52,7 @@ class _CueBarState extends State<CueBar> {
   String get _effectiveCueKey => widget.cueKey ?? widget.soundingKey;
 
   Future<void> _playTonicCue() async {
-    final keyRoot = _effectiveCueKey.replaceAll('m', '').trim();
-    // Sanitize key name for asset (e.g. Eb -> Eb4, F# -> F#4)
-    final assetPath = 'audio/cue/${keyRoot}4.ogg';
+    final assetPath = cueAssetPathForKey(_effectiveCueKey);
 
     setState(() => _isPlaying = true);
     try {
