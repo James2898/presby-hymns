@@ -116,7 +116,7 @@ When a new worship module ships in the app, add it to `site/index.html` using th
 | `#features` Card A | Catalog counts, paired vs `EN ONLY` hymn counts (`115` paired, `58` `EN ONLY`), validated chord total (`11,225`) | `build/content-report.md` |
 | `#specifications` Card 2 | Offline bundled catalog summary counts | `build/content-report.md`, `tool/build_content.dart` |
 | FAQ Card 2 & Footer Explore Links | Summary counts in FAQ answer and footer anchor labels | `build/content-report.md` |
-| Release Fallback Tags (`.release-tag`, `.release-size`) | Update fallback `v0.4.0` / `~20 MB` only after a new release tag is published (the inline script auto-fetches latest release at runtime) | `pubspec.yaml`, GitHub Releases |
+| Release Fallback Tags (`.release-tag`, `.release-size`) & `#specifications` APK Size Card | Update fallback `v0.4.0` / `~59 MB` and verify the static `#specifications` APK size card matches the actual release APK size (the inline script auto-fetches latest release at runtime) | `pubspec.yaml`, GitHub Releases |
 
 ---
 
