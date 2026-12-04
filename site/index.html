@@ -1,839 +1,1421 @@
-<!DOCTYPE html><html class="scroll-smooth" lang="en" style=""><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-secondary":"#ffffff","on-error":"#ffffff","on-tertiary-fixed-variant":"#7a5e1b","surface-container-high":"#dce0da","primary-fixed":"#e6ecf1","on-secondary-container":"#7a5e1b","surface-container-lowest":"#ffffff","secondary-fixed-dim":"#a88437","outline":"#646e78","primary-container":"#1f2d3a","surface-variant":"#e0e2dc","on-tertiary-container":"#f6eed9","on-secondary-fixed-variant":"#5c4616","inverse-on-surface":"#f5f6f4","on-tertiary":"#ffffff","surface-bright":"#fafbf9","on-background":"#1e2429","tertiary-fixed":"#f6eed9","on-error-container":"#93000a","surface-container-low":"#eef0ec","on-primary-container":"#e6ecf1","on-tertiary-fixed":"#3a2c0c","surface-dim":"#d4d8d2","background":"#f5f6f4","tertiary":"#7a5e1b","secondary":"#7a5e1b","error":"#ba1a1a","primary":"#2c3e50","inverse-surface":"#1e2429","outline-variant":"#e0e2dc","tertiary-fixed-dim":"#d9bc75","secondary-container":"#f6eed9","surface":"#f5f6f4","on-surface":"#1e2429","on-secondary-fixed":"#1e2429","surface-container":"#e4e7e3","on-primary-fixed-variant":"#2c3e50","surface-container-highest":"#d4d8d2","error-container":"#ffdad6","primary-fixed-dim":"#c2ced8","inverse-primary":"#c2ced8","on-primary":"#ffffff","tertiary-container":"#c29b48","surface-tint":"#2c3e50","secondary-fixed":"#c29b48","on-primary-fixed":"#1e2429","on-surface-variant":"#646e78"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"margin":"1rem","gutter":"1rem","space-lg":"1.5rem","space-sm":"0.5rem","space-xs":"0.25rem","space-md":"1rem","margin-tablet":"2rem","space-xl":"2.25rem","gutter-tablet":"1.5rem","space-2xl":"3.5rem"},fontFamily:{"label-badge":["Inter"],"caption-meta":["Inter"],"body-stanza":["\"Source Serif 4\""],"subheading-meter":["Inter"],"body-reading":["\"Source Serif 4\""],"headline-title-mobile":["Space Grotesk"],"headline-title":["Space Grotesk"],"headline-hymn-num":["Space Grotesk"],"display-lg-mobile":["Space Grotesk"],"body-refrain":["\"Source Serif 4\""],"label-ui":["Inter"],"display-lg":["Space Grotesk"],"body-stanza-bold":["\"Source Serif 4\""]},fontSize:{"label-badge":["11px",{"lineHeight":"14px","letterSpacing":"0.06em","fontWeight":"700"}],"caption-meta":["12px",{"lineHeight":"16px","fontWeight":"400"}],"body-stanza":["19px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"400"}],"subheading-meter":["13px",{"lineHeight":"18px","letterSpacing":"0.08em","fontWeight":"500"}],"body-reading":["16px",{"lineHeight":"26px","fontWeight":"400"}],"headline-title-mobile":["20px",{"lineHeight":"28px","letterSpacing":"0.01em","fontWeight":"600"}],"headline-title":["24px",{"lineHeight":"32px","letterSpacing":"0.01em","fontWeight":"600"}],"headline-hymn-num":["22px",{"lineHeight":"28px","letterSpacing":"0.05em","fontWeight":"700"}],"display-lg-mobile":["28px",{"lineHeight":"36px","letterSpacing":"0.01em","fontWeight":"700"}],"body-refrain":["19px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"400"}],"label-ui":["14px",{"lineHeight":"20px","fontWeight":"500"}],"display-lg":["36px",{"lineHeight":"44px","letterSpacing":"0.02em","fontWeight":"700"}],"body-stanza-bold":["19px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}]}}}};</script></head><body class="bg-background font-body-reading text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-6"><a class="flex items-center gap-3.5 group text-left" data-path="overview" href="#"><div class="w-11 h-11 rounded-lg bg-primary flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[24px]">menu_book</span></div><div class="flex flex-col"><span class="font-headline-title text-headline-title text-primary tracking-tight group-hover:text-primary-container transition-colors">Presbyterian Hymns</span></div></a><nav class="hidden xl:flex items-center gap-1.5 p-1 bg-surface-container-low rounded-xl" data-active-classes="bg-primary-container text-on-primary font-semibold"><a class="px-3.5 py-2 rounded-lg font-label-ui text-label-ui text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="features" href="#features">Features</a><a class="px-3.5 py-2 rounded-lg font-label-ui text-label-ui text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="app-preview" href="#app-preview">App Preview</a><a class="px-3.5 py-2 rounded-lg font-label-ui text-label-ui text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="installation-guide" href="#installation-guide">Installation Guide</a><a class="px-3.5 py-2 rounded-lg font-label-ui text-label-ui text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="specifications" href="#specifications">Specifications</a></nav><div class="flex items-center gap-3"><a class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container font-label-ui text-label-ui transition-colors" href="https://github.com/James2898/presby-hymns" rel="noopener noreferrer" target="_blank" title="View on GitHub"><span class="material-symbols-outlined text-[18px] text-primary">code</span><span class="">GitHub</span></a><a class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-ui text-label-ui transition-all shadow-sm active:translate-y-0.5" data-path="download-apk" href="#download"><span class="material-symbols-outlined text-[18px]">download</span><span class="">Download APK (v0.4.0)</span></a></div></div></header><main class="w-full pt-20 bg-background"><div class="flex flex-col w-full">
-<!-- Top Subtle Liturgical Accent Banner -->
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presbyterian Hymns — Bilingual Hymnal, Responsive Readings &amp; Shorter Catechism</title>
+  <meta name="description" content="Offline-first bilingual Presbyterian &amp; Reformed worship companion: 173 English &amp; 115 Tagalog hymns (288 ChordPro texts), 57 Tagalog Responsive Readings (571 lines), and 107 English &amp; Tagalog Westminster Shorter Catechism Q&amp;As. Available as Android APK &amp; Web App.">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; overflow-x: hidden; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-secondary": "#ffffff",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed-variant": "#7a5e1b",
+            "surface-container-high": "#dce0da",
+            "primary-fixed": "#e6ecf1",
+            "on-secondary-container": "#7a5e1b",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed-dim": "#a88437",
+            "outline": "#646e78",
+            "primary-container": "#1f2d3a",
+            "surface-variant": "#e0e2dc",
+            "on-tertiary-container": "#f6eed9",
+            "on-secondary-fixed-variant": "#5c4616",
+            "inverse-on-surface": "#f5f6f4",
+            "on-tertiary": "#ffffff",
+            "surface-bright": "#fafbf9",
+            "on-background": "#1e2429",
+            "tertiary-fixed": "#f6eed9",
+            "on-error-container": "#93000a",
+            "surface-container-low": "#eef0ec",
+            "on-primary-container": "#e6ecf1",
+            "on-tertiary-fixed": "#3a2c0c",
+            "surface-dim": "#d4d8d2",
+            "background": "#f5f6f4",
+            "tertiary": "#7a5e1b",
+            "secondary": "#7a5e1b",
+            "error": "#ba1a1a",
+            "primary": "#2c3e50",
+            "inverse-surface": "#1e2429",
+            "outline-variant": "#e0e2dc",
+            "tertiary-fixed-dim": "#d9bc75",
+            "secondary-container": "#f6eed9",
+            "surface": "#f5f6f4",
+            "on-surface": "#1e2429",
+            "on-secondary-fixed": "#1e2429",
+            "surface-container": "#e4e7e3",
+            "on-primary-fixed-variant": "#2c3e50",
+            "surface-container-highest": "#d4d8d2",
+            "error-container": "#ffdad6",
+            "primary-fixed-dim": "#c2ced8",
+            "inverse-primary": "#c2ced8",
+            "on-primary": "#ffffff",
+            "tertiary-container": "#c29b48",
+            "surface-tint": "#2c3e50",
+            "secondary-fixed": "#c29b48",
+            "on-primary-fixed": "#1e2429",
+            "on-surface-variant": "#646e78"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          spacing: {
+            "margin": "1rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "margin-tablet": "2rem",
+            "space-xl": "2.25rem",
+            "gutter-tablet": "1.5rem",
+            "space-2xl": "3.5rem"
+          },
+          fontFamily: {
+            "label-badge": ["Inter"],
+            "caption-meta": ["Inter"],
+            "body-stanza": ["\"Source Serif 4\""],
+            "subheading-meter": ["Inter"],
+            "body-reading": ["\"Source Serif 4\""],
+            "headline-title-mobile": ["Space Grotesk"],
+            "headline-title": ["Space Grotesk"],
+            "headline-hymn-num": ["Space Grotesk"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "body-refrain": ["\"Source Serif 4\""],
+            "label-ui": ["Inter"],
+            "display-lg": ["Space Grotesk"],
+            "body-stanza-bold": ["\"Source Serif 4\""]
+          },
+          fontSize: {
+            "label-badge": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "700" }],
+            "caption-meta": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-stanza": ["19px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "subheading-meter": ["13px", { "lineHeight": "18px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+            "body-reading": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-title-mobile": ["20px", { "lineHeight": "28px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-title": ["24px", { "lineHeight": "32px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-hymn-num": ["22px", { "lineHeight": "28px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "0.01em", "fontWeight": "700" }],
+            "body-refrain": ["19px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "label-ui": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "0.02em", "fontWeight": "700" }],
+            "body-stanza-bold": ["19px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body id="top" class="bg-background font-body-reading text-on-surface antialiased">
 
-<!-- HERO SECTION -->
-<section class="relative w-full overflow-hidden px-6 lg:px-12 pt-12 pb-20 bg-surface">
-<div class="max-w-7xl mx-auto flex flex-col items-center text-center relative z-10">
-<!-- Release Badge -->
-<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary-container/60 text-on-secondary-container mb-6 shadow-sm hover:scale-[1.02] transition-transform">
-<span class="material-symbols-outlined text-[16px] text-secondary">star</span>
-<span class="font-label-badge text-label-badge tracking-widest uppercase">Latest Release v0.4.0 • Android APK &amp; Web App</span>
-</div>
-<!-- Main Headline -->
-<h1 class="font-display-lg text-display-lg text-primary max-w-4xl tracking-tight leading-tight">
-        The Bilingual Hymnal for Congregation &amp; Musicians
-      </h1>
-<!-- Subtitle -->
-<p class="font-body-reading text-body-reading text-on-surface-variant max-w-2xl mt-5 leading-relaxed">
-        English and Tagalog hymnal catalogs (173 English & 115 Tagalog hymns in current build) with interactive guitar chords where available, transposition, and tonic pitch cue.
-      </p>
-<!-- Call to Action Buttons -->
-<div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 mt-8 w-full max-w-3xl">
-<a class="apk-download-btn w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-primary text-on-primary hover:bg-primary-container shadow-md hover:shadow-xl transition-all duration-200 group active:scale-95" href="https://github.com/James2898/presby-hymns/releases/latest/download/presby-hymns.apk">
-<svg class="w-6 h-6 fill-current group-hover:-translate-y-0.5 transition-transform" viewBox="0 0 24 24">
-<path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9996.4482.9996.9993 0 .5511-.4486.9997-.9996.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9997.4482.9997.9993 0 .5511-.4486.9997-.9997.9997m11.4045-6.02l1.996-3.4566c.1054-.1824.043-.4155-.1394-.5208-.1828-.1054-.4159-.0434-.5212.139l-2.0238 3.5048c-1.4727-.6724-3.1118-1.0474-4.8931-1.0474-1.7812 0-3.4204.375-4.893 1.0474l-2.024-3.5048c-.1053-.1824-.3384-.2444-.5212-.139-.1824.1053-.2448.3384-.1394.5208l1.996 3.4566C3.0456 10.8354 1 13.921 1 17.502h22c0-3.581-2.0456-6.6666-5.1185-8.1806"></path>
-</svg>
-<div class="flex flex-col text-left">
-<span class="font-headline-title-mobile text-headline-title-mobile font-bold tracking-tight leading-none text-on-primary">Download APK for Android</span>
-<span class="font-caption-meta text-caption-meta text-primary-fixed opacity-90 mt-0.5"><span class="release-tag">v0.4.0</span> • <span class="release-size">~20 MB</span> • Android 7.0+</span>
-</div>
-<span class="material-symbols-outlined text-[20px] text-secondary-fixed ml-1">arrow_downward</span>
-</a>
-<a class="w-full sm:w-auto flex items-center justify-center gap-3 px-7 py-4 rounded-xl bg-secondary text-on-secondary hover:bg-secondary-fixed hover:text-on-secondary-fixed shadow-md hover:shadow-xl transition-all duration-200 active:scale-95" href="./app/">
-<span class="material-symbols-outlined text-[22px]">open_in_browser</span>
-<div class="flex flex-col text-left">
-<span class="font-headline-title-mobile text-headline-title-mobile font-bold tracking-tight leading-none">Open Web App</span>
-<span class="font-caption-meta text-caption-meta opacity-90 mt-0.5">iOS, Desktop &amp; No-Install</span>
-</div>
-</a>
-<a class="w-full sm:w-auto flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors shadow-sm" href="https://github.com/James2898/presby-hymns" rel="noopener noreferrer" target="_blank">
-<svg class="w-5 h-5 fill-current text-primary" viewBox="0 0 24 24">
-<path clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill-rule="evenodd"></path>
-</svg>
-<span class="font-label-ui text-label-ui font-semibold">GitHub Releases</span>
-</a>
-</div>
-<!-- iOS & No-Install Hint -->
-<p class="mt-4 font-caption-meta text-caption-meta text-on-surface-variant max-w-xl">
-  Using iPhone, iPad, or prefer not to install? Open the <a class="text-primary font-semibold underline hover:text-primary-container" href="./app/">Web App</a> in Safari and tap <strong>Share → Add to Home Screen</strong>.
-</p>
-<!-- Trust Micro-Copy -->
-<div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mt-6 text-on-surface-variant font-caption-meta text-caption-meta">
-<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span> Free &amp; Open Source</span>
-<span class="hidden sm:inline text-outline-variant">•</span>
-<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-secondary">visibility_off</span> Zero Ads or Data Tracking</span>
-<span class="hidden sm:inline text-outline-variant">•</span>
-<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-secondary">lock</span> SHA-256 Verified Release</span>
-</div>
-<!-- APP PREVIEW SECTION (Dual Mockup Representation) -->
-<div id="app-preview" class="w-full mt-14 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start max-w-6xl text-left">
-<!-- CARD 1: English Hymn Mockup -->
-<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant relative flex flex-col justify-between">
-<div class="flex items-center justify-between pb-4">
-<div class="flex items-center gap-3">
-<span class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-on-primary font-headline-hymn-num text-headline-hymn-num">1</span>
-<div>
-<span class="font-subheading-meter text-subheading-meter text-secondary uppercase font-semibold">Hymn of Adoration • NICAEA</span>
-<h3 class="font-headline-title text-headline-title text-primary">Holy, Holy, Holy!</h3>
-</div>
-</div>
-<span class="font-label-badge text-label-badge uppercase tracking-widest text-primary">EN</span>
-</div>
-<!-- Metadata & Musical Key Pill -->
-<div class="flex flex-wrap items-center gap-2 py-3">
-<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-badge text-label-badge">
-<span class="material-symbols-outlined text-[13px]">music_note</span> Key of G Major
-            </span>
-<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-badge text-label-badge">Capo 0</span>
-<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-badge text-label-badge">CAGED E-shape</span>
-<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-badge text-label-badge">Meter 11.12.12.10</span>
-</div>
-<!-- Musician Song Controls Bar Representation -->
-<div class="my-3 p-3 rounded-lg bg-surface-container-low flex flex-wrap items-center justify-between gap-3">
-<div class="flex items-center gap-1.5">
-<span class="font-label-badge text-label-badge text-on-surface-variant uppercase mr-1">Key:</span>
-<button class="w-7 h-7 rounded bg-surface-container-high hover:bg-surface-variant flex items-center justify-center text-on-surface font-label-ui text-label-ui font-bold">-1</button>
-<span class="px-2 py-0.5 rounded bg-primary text-on-primary font-label-badge text-label-badge">G</span>
-<button class="w-7 h-7 rounded bg-surface-container-high hover:bg-surface-variant flex items-center justify-center text-on-surface font-label-ui text-label-ui font-bold">+1</button>
-<button class="px-2 py-1 rounded text-caption-meta font-caption-meta text-on-surface-variant hover:text-primary underline ml-1">Reset</button>
-</div>
-<div class="flex items-center gap-2">
-<span class="px-2 py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-label-badge text-label-badge flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]">visibility</span> Chords
-              </span>
-<span class="px-2 py-1 rounded bg-surface-container font-label-badge text-label-badge text-on-surface-variant">19px</span>
-</div>
-</div>
-<!-- ChordPro Hymn Lyrics Render (Stacked chord-over-syllable) -->
-<div class="py-4 space-y-4 font-body-stanza text-body-stanza">
-<div class="flex items-start gap-3">
-<span class="font-headline-hymn-num text-headline-hymn-num text-secondary pt-3">1</span>
-<div class="flex flex-col space-y-2">
-  <div class="flex flex-wrap items-end gap-x-2.5 gap-y-1 leading-none">
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">G</span><span class="text-[18px] leading-tight">Holy,</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">Em</span><span class="text-[18px] leading-tight">Holy,</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">C</span><span class="text-[18px] leading-tight">Ho-</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">D</span><span class="text-[18px] leading-tight">ly!</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">G</span><span class="text-[18px] leading-tight">Lord God</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">D</span><span class="text-[18px] leading-tight">Al-</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">D7</span><span class="text-[18px] leading-tight">mighty!</span></div>
-  </div>
-  <div class="flex flex-wrap items-end gap-x-2.5 gap-y-1 leading-none pt-1">
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">G</span><span class="text-[18px] leading-tight">Early in the</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">Em</span><span class="text-[18px] leading-tight">morning our</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">C</span><span class="text-[18px] leading-tight">song shall</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">D</span><span class="text-[18px] leading-tight">rise to</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">G</span><span class="text-[18px] leading-tight">Thee;</span></div>
-  </div>
-  <div class="flex flex-wrap items-end gap-x-2.5 gap-y-1 leading-none pt-1">
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">G</span><span class="text-[18px] leading-tight">Holy, Holy,</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">Em</span><span class="text-[18px] leading-tight">Holy!</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">C</span><span class="text-[18px] leading-tight">Merci-</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">D</span><span class="text-[18px] leading-tight">ful and</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">G</span><span class="text-[18px] leading-tight">migh-</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">Em</span><span class="text-[18px] leading-tight">ty!</span></div>
-  </div>
-  <div class="flex flex-wrap items-end gap-x-2.5 gap-y-1 leading-none pt-1">
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">C</span><span class="text-[18px] leading-tight">God in</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">D</span><span class="text-[18px] leading-tight">Three</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">G</span><span class="text-[18px] leading-tight">Persons,</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">C</span><span class="text-[18px] leading-tight">blessed</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">D</span><span class="text-[18px] leading-tight">Trini-</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">G</span><span class="text-[18px] leading-tight">ty!</span></div>
-  </div>
-</div>
-</div>
-</div>
-<!-- Bottom Audio Cue Bar Representation -->
-<div class="mt-4 pt-3 flex items-center justify-between bg-surface-container-high/50 p-3 rounded-lg">
-<div class="flex items-center gap-2">
-<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label-badge text-label-badge flex items-center gap-1.5 hover:bg-primary-container shadow-sm">
-<span class="material-symbols-outlined text-[16px]">volume_up</span>
-<span class="">♪ G Cue (Tonic Pitch)</span>
-</button>
-<span class="font-caption-meta text-caption-meta text-on-surface-variant">Tonic pitch audio cue</span>
-</div>
-<span class="font-label-badge text-label-badge text-secondary font-bold uppercase tracking-wider">Hymn 1 of 173</span>
-</div>
-</div>
-<!-- CARD 2: Tagalog Counterpart Mockup -->
-<div class="bg-[#efece4] rounded-xl p-6 border border-outline-variant relative flex flex-col justify-between">
-<div class="flex items-center justify-between pb-4">
-<div class="flex items-center gap-3">
-<span class="w-10 h-10 rounded-lg bg-secondary-fixed text-on-secondary flex items-center justify-center font-headline-hymn-num text-headline-hymn-num">1</span>
-<div>
-<span class="font-subheading-meter text-subheading-meter text-secondary uppercase font-semibold">Himno ng Pagsamba • NICAEA</span>
-<h3 class="font-headline-title text-headline-title text-primary">Banal, Banal, Banal!</h3>
-</div>
-</div>
-<span class="font-label-badge text-label-badge uppercase tracking-widest text-secondary">TL</span>
-</div>
-<!-- Bilingual Status Tag -->
-<div class="flex flex-wrap items-center gap-2 py-3">
-<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary text-on-secondary font-label-badge text-label-badge">
-<span class="material-symbols-outlined text-[13px]">translate</span> Katugmang Himno sa Ingles
-            </span>
-<span class="px-2.5 py-1 rounded-full bg-[#e5e0d5] text-on-secondary-container font-label-badge text-label-badge">Key of G</span>
-<span class="px-2.5 py-1 rounded-full bg-[#e5e0d5] text-on-secondary-container font-label-badge text-label-badge">Gitara: Bukas</span>
-</div>
-<!-- Instant Switch Indicator -->
-<div class="my-3 p-3 rounded-lg bg-[#e5e0d5] flex items-center justify-between">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[18px] text-secondary">sync_alt</span>
-<span class="font-label-ui text-label-ui font-medium text-on-surface">1-Tap Paglipat ng Wika (EN ⇄ TL)</span>
-</div>
-<span class="font-label-badge text-label-badge text-secondary font-bold uppercase tracking-wider">Aktibo</span>
-</div>
-<!-- Tagalog Lyrics Render with stacked chords -->
-<div class="py-4 space-y-4 font-body-stanza text-body-stanza text-on-surface">
-<div class="flex items-start gap-3">
-<span class="font-headline-hymn-num text-headline-hymn-num text-secondary pt-3">1</span>
-<div class="flex flex-col space-y-2">
-  <div class="flex flex-wrap items-end gap-x-2.5 gap-y-1 leading-none">
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">G</span><span class="text-[18px] leading-tight">Banal,</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">Em</span><span class="text-[18px] leading-tight">Banal,</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">C</span><span class="text-[18px] leading-tight">Ba-</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">D</span><span class="text-[18px] leading-tight">nal!</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">G</span><span class="text-[18px] leading-tight">Panginoong</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">D</span><span class="text-[18px] leading-tight">Di-</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">D7</span><span class="text-[18px] leading-tight">yos!</span></div>
-  </div>
-  <div class="flex flex-wrap items-end gap-x-2.5 gap-y-1 leading-none pt-1">
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">G</span><span class="text-[18px] leading-tight">Sa aming pag-</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">Em</span><span class="text-[18px] leading-tight">awit sa</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">C</span><span class="text-[18px] leading-tight">Iyo'y</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">D</span><span class="text-[18px] leading-tight">magpu-</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">G</span><span class="text-[18px] leading-tight">puri;</span></div>
-  </div>
-  <div class="flex flex-wrap items-end gap-x-2.5 gap-y-1 leading-none pt-1">
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">G</span><span class="text-[18px] leading-tight">Banal, Banal,</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">Em</span><span class="text-[18px] leading-tight">Banal!</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">C</span><span class="text-[18px] leading-tight">Maawa-</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">D</span><span class="text-[18px] leading-tight">in at</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">G</span><span class="text-[18px] leading-tight">pala-</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">Em</span><span class="text-[18px] leading-tight">ban,</span></div>
-  </div>
-  <div class="flex flex-wrap items-end gap-x-2.5 gap-y-1 leading-none pt-1">
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">C</span><span class="text-[18px] leading-tight">Diyos na may</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">D</span><span class="text-[18px] leading-tight">Tatlong</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">G</span><span class="text-[18px] leading-tight">Persona,</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">C</span><span class="text-[18px] leading-tight">Purihin</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">D</span><span class="text-[18px] leading-tight">S'yang</span></div>
-    <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">G</span><span class="text-[18px] leading-tight">walang hanggan!</span></div>
-  </div>
-</div>
-</div>
-</div>
-<!-- Bottom liturgical indicator -->
-<div class="mt-4 pt-3 flex items-center justify-between bg-[#e5e0d5] p-3 rounded-lg">
-<span class="font-caption-meta text-caption-meta text-on-surface-variant flex items-center gap-1">
-
-              Katugmang Himno sa Tagalog (Himno 1)
-            </span>
-<span class="font-label-badge text-label-badge text-secondary font-bold uppercase tracking-wider">Himno 1 ng 115</span>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- KEY FEATURES SECTION (2x2 Grid with Elegant Sanctuary Cards) -->
-<section class="w-full px-6 lg:px-12 py-20 bg-surface" id="features">
-<div class="max-w-7xl mx-auto">
-<div class="flex flex-col items-center text-center max-w-3xl mx-auto mb-16">
-<span class="font-subheading-meter text-subheading-meter text-secondary uppercase font-semibold tracking-widest">Thoughtful Liturgical Architecture</span>
-<h2 class="font-display-lg text-display-lg text-primary mt-2">Crafted for Sanctuary Solemnity &amp; Platform Readiness</h2>
-<p class="font-body-reading text-body-reading text-on-surface-variant mt-4">
-          Every screen, toggle, and musical notation has been tailored directly for Reformed and Presbyterian services—combining rigorous lyric preservation with practical tools for organists and worship bands.
-        </p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-<!-- CARD A: Unified Bilingual Catalog -->
-<div class="bg-surface-container-lowest rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
-<div>
-
-<div class="flex items-center gap-3">
-<h3 class="font-headline-title text-headline-title text-primary">Unified Bilingual Catalog</h3>
-<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-badge text-label-badge font-bold uppercase">Dual Corpus</span>
-</div>
-<p class="font-body-reading text-body-reading text-on-surface-variant mt-4">
-              Seamless 1-tap switching between the beloved English Presbyterian Hymnal (520 hymns) and the Tagalog Himnaryo (380 hymns).
-            </p>
-<ul class="mt-6 space-y-3 font-label-ui text-label-ui text-on-surface">
-<li class="flex items-center gap-2.5">
-<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
-<span class="">Exact matching numbering system where parallel translations exist.</span>
-</li>
-<li class="flex items-center gap-2.5">
-<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
-<span class="">Complete unnumbered liturgical canticles, Gloria Patri, &amp; Doxologies.</span>
-</li>
-<li class="flex items-center gap-2.5">
-<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
-<span class="">Clear <strong class="text-primary font-semibold">ENG | TGL</strong> paired badges or standalone <strong class="text-tertiary font-semibold">EN ONLY</strong> / <strong class="text-secondary font-semibold">TG ONLY</strong> stamps.</span>
-</li>
-</ul>
-</div>
-<div class="mt-8 pt-4 bg-surface-container-low p-4 rounded-lg flex items-center justify-between">
-<span class="font-caption-meta text-caption-meta text-on-surface-variant">Tagalog and English stored in structured SQLite on device</span>
-<span class="font-label-badge text-label-badge font-bold text-primary">173 English • 115 Tagalog Hymns</span>
-</div>
-</div>
-<!-- CARD B: 100% Offline & Instant Search -->
-<div class="bg-surface-container-lowest rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
-<div>
-
-<div class="flex items-center gap-3">
-<h3 class="font-headline-title text-headline-title text-primary">100% Offline &amp; Instant Search</h3>
-<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-badge text-label-badge font-bold uppercase">Zero Latency</span>
-</div>
-<p class="font-body-reading text-body-reading text-on-surface-variant mt-4">
-              Sanctuaries often have weak cellular signals. The entire hymnal operates with absolute independence from the internet or cloud servers.
-            </p>
-<ul class="mt-6 space-y-3 font-label-ui text-label-ui text-on-surface">
-<li class="flex items-center gap-2.5">
-<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
-<span class="">Debounced exact-number jumping: typing '1' jumps immediately to Hymn #1.</span>
-</li>
-<li class="flex items-center gap-2.5">
-<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
-<span class="">Diacritic-insensitive full-text lyric and first-line incipit lookup.</span>
-</li>
-<li class="flex items-center gap-2.5">
-<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
-<span class="">Dual-catalog search: filter instantly across All Hymns, English Hymnal, or Tagalog Himnaryo.</span>
-</li>
-</ul>
-</div>
-<div class="mt-8 pt-4 bg-surface-container-low p-4 rounded-lg flex items-center justify-between">
-<span class="font-caption-meta text-caption-meta text-on-surface-variant">Cold search response</span>
-<span class="font-label-badge text-label-badge font-bold text-secondary">&lt; 15 milliseconds</span>
-</div>
-</div>
-<!-- CARD C: Musician's Chord Workbench -->
-<div class="bg-surface-container-lowest rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
-<div>
-
-<div class="flex items-center gap-3">
-<h3 class="font-headline-title text-headline-title text-primary">Musician's Chord Workbench</h3>
-<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-badge text-label-badge font-bold uppercase">Guitar &amp; Keys</span>
-</div>
-<p class="font-body-reading text-body-reading text-on-surface-variant mt-4">
-              Equip worship leaders, guitarists, and pianists with adaptive lead-sheet tools built right on top of liturgical hymnody.
-            </p>
-<ul class="mt-6 space-y-3 font-label-ui text-label-ui text-on-surface">
-<li class="flex items-center gap-2.5">
-<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
-<span class="">Dynamic real-time transposition with single-tap semitone steppers (-1 / +1).</span>
-</li>
-<li class="flex items-center gap-2.5">
-<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
-<span class="">Intelligent Capo 0-7 calculator matching CAGED open fretboard fingerings.</span>
-</li>
-<li class="flex items-center gap-2.5">
-<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
-<span class="">Instant font scaling (14px–26px) &amp; 1-tap chord hide mode for congregation.</span>
-</li>
-</ul>
-</div>
-<div class="mt-8 pt-4 bg-surface-container-low p-4 rounded-lg flex items-center justify-between">
-<span class="font-caption-meta text-caption-meta text-on-surface-variant">Chord standard format</span>
-<span class="font-label-badge text-label-badge font-bold text-primary">Standard ChordPro Embedded</span>
-</div>
-</div>
-<!-- CARD D: Tonic Key Pitch Cue -->
-<div class="bg-surface-container-lowest rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
-<div>
-
-<div class="flex items-center gap-3">
-<h3 class="font-headline-title text-headline-title text-primary">Tonic Key Pitch Cue</h3>
-<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-badge text-label-badge font-bold uppercase">A Cappella</span>
-</div>
-<p class="font-body-reading text-body-reading text-on-surface-variant mt-4">
-              Never start congregational praise on an uncomfortably high or muddy octave. An integrated digital pitch pipe gives a pure reference tone.
-            </p>
-<ul class="mt-6 space-y-3 font-label-ui text-label-ui text-on-surface">
-<li class="flex items-center gap-2.5">
-<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
-<span class="">Tap "[♪ G Cue]" for a crisp 2-second reference tone before singing.</span>
-</li>
-<li class="flex items-center gap-2.5">
-<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
-<span class="">Acoustic tonic reference tone to start congregational singing on key.</span>
-</li>
-<li class="flex items-center gap-2.5">
-<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
-<span class="">Ideal for choristers, church choirs, and rural chapels without an organist.</span>
-</li>
-</ul>
-</div>
-<div class="mt-8 pt-4 bg-surface-container-low p-4 rounded-lg flex items-center justify-between">
-<span class="font-caption-meta text-caption-meta text-on-surface-variant">Pitch generation</span>
-<span class="font-label-badge text-label-badge font-bold text-secondary">Discrete Tone Generator</span>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- MUSICIAN'S INTERACTIVE WORKBENCH FEATURE SPOTLIGHT -->
-<section class="w-full px-6 lg:px-12 py-20 bg-surface-container-low">
-<div class="max-w-7xl mx-auto">
-<div class="bg-surface-container-lowest rounded-2xl p-8 lg:p-12 shadow-md">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-<div class="lg:col-span-5 flex flex-col">
-<span class="font-subheading-meter text-subheading-meter text-secondary uppercase font-semibold">Musician Interactive Preview</span>
-<h2 class="font-display-lg text-display-lg text-primary mt-2">Live Transposition &amp; Pitch Bench</h2>
-<p class="font-body-reading text-body-reading text-on-surface-variant mt-4">
-              Test how the chord engine behaves inside the app. Try shifting the key from G to A, adjusting the capo offset, or playing the starting organ pitch.
-            </p>
-<div class="mt-8 p-4 rounded-xl bg-surface-container flex items-start gap-3">
-<span class="material-symbols-outlined text-primary text-[24px] mt-0.5">tips_and_updates</span>
-<div>
-<span class="font-label-ui text-label-ui font-bold text-on-surface">Organist &amp; Guitarist Alignment</span>
-<p class="font-caption-meta text-caption-meta text-on-surface-variant mt-1">
-                  When a capo is selected, chords display both the sounded concert pitch and guitarist fingering positions simultaneously.
-                </p>
-</div>
-</div>
-<!-- Pitch Waveform Demonstration -->
-<div class="mt-6 flex flex-col gap-2">
-<span class="font-caption-meta text-caption-meta text-on-surface-variant uppercase font-medium">Acoustic Reference Tone Synthesizer</span>
-<div class="h-10 bg-surface-container rounded-lg px-4 flex items-center justify-between">
-<div class="flex items-center gap-1.5 h-6">
-<div class="w-1 bg-secondary rounded-full animate-pulse h-4"></div>
-<div class="w-1 bg-secondary rounded-full animate-pulse h-6"></div>
-<div class="w-1 bg-secondary rounded-full animate-pulse h-3"></div>
-<div class="w-1 bg-secondary rounded-full animate-pulse h-5"></div>
-<div class="w-1 bg-secondary rounded-full animate-pulse h-2"></div>
-<div class="w-1 bg-secondary rounded-full animate-pulse h-6"></div>
-<div class="w-1 bg-secondary rounded-full animate-pulse h-4"></div>
-</div>
-<button class="px-3 py-1 rounded bg-secondary text-on-secondary font-label-badge text-label-badge flex items-center gap-1 hover:bg-secondary-fixed-dim transition-colors" id="pitchPipeBtn" onclick="simulatePitchCue()">
-<span class="material-symbols-outlined text-[14px]">volume_up</span>
-<span id="pitchBtnText" class="">Sound Tone: G4</span>
-</button>
-</div>
-</div>
-</div>
-<!-- Interactive Mockup Screen Component -->
-<div class="lg:col-span-7 bg-surface rounded-xl p-6 shadow-sm">
-<!-- Real Interactive Workbench Toolbar -->
-<div class="p-4 rounded-xl bg-surface-container-high/60 flex flex-wrap items-center justify-between gap-4">
-<div class="flex items-center gap-2">
-<span class="font-label-ui text-label-ui font-semibold text-primary">Pitch Key:</span>
-<button class="w-8 h-8 rounded-lg bg-surface hover:bg-surface-container-lowest flex items-center justify-center font-bold text-primary shadow-sm active:scale-95 transition-all" onclick="transposeDown()">-1</button>
-<span class="w-9 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center font-headline-title-mobile text-headline-title-mobile font-bold" id="activeKeyDisplay">G</span>
-<button class="w-8 h-8 rounded-lg bg-surface hover:bg-surface-container-lowest flex items-center justify-center font-bold text-primary shadow-sm active:scale-95 transition-all" onclick="transposeUp()">+1</button>
-<button class="text-caption-meta font-caption-meta text-on-surface-variant hover:text-primary underline ml-1" onclick="resetKey()">Reset</button>
-</div>
-<!-- Capo & CAGED Controls Group -->
-<div class="flex items-center gap-1.5 flex-wrap">
-  <span class="font-caption-meta text-caption-meta text-on-surface-variant font-medium mr-1">Capo:</span>
-  <div id="capoButtonGroup" class="flex items-center gap-1">
-    <button class="capo-btn px-2 py-0.5 rounded font-label-badge text-label-badge bg-primary text-on-primary" onclick="setCapo(0)">0</button>
-    <button class="capo-btn px-2 py-0.5 rounded font-label-badge text-label-badge bg-surface text-on-surface hover:bg-surface-container" onclick="setCapo(1)">1</button>
-    <button class="capo-btn px-2 py-0.5 rounded font-label-badge text-label-badge bg-surface text-on-surface hover:bg-surface-container" onclick="setCapo(2)">2</button>
-    <button class="capo-btn px-2 py-0.5 rounded font-label-badge text-label-badge bg-surface text-on-surface hover:bg-surface-container" onclick="setCapo(3)">3</button>
-    <button class="capo-btn px-2 py-0.5 rounded font-label-badge text-label-badge bg-surface text-on-surface hover:bg-surface-container" onclick="setCapo(4)">4</button>
-    <button class="capo-btn px-2 py-0.5 rounded font-label-badge text-label-badge bg-surface text-on-surface hover:bg-surface-container" onclick="setCapo(5)">5</button>
-    <button class="capo-btn px-2 py-0.5 rounded font-label-badge text-label-badge bg-surface text-on-surface hover:bg-surface-container" onclick="setCapo(6)">6</button>
-    <button class="capo-btn px-2 py-0.5 rounded font-label-badge text-label-badge bg-surface text-on-surface hover:bg-surface-container" onclick="setCapo(7)">7</button>
-  </div>
-  <span class="font-caption-meta text-caption-meta text-on-surface-variant font-medium mx-1">| CAGED:</span>
-  <div id="cagedButtonGroup" class="flex items-center gap-1">
-    <button class="caged-btn px-2 py-0.5 rounded font-label-badge text-[11px] font-bold transition-all" data-shape="C" onclick="setCagedShape('C')">C</button>
-    <button class="caged-btn px-2 py-0.5 rounded font-label-badge text-[11px] font-bold transition-all" data-shape="A" onclick="setCagedShape('A')">A</button>
-    <button class="caged-btn px-2 py-0.5 rounded font-label-badge text-[11px] font-bold transition-all" data-shape="G" onclick="setCagedShape('G')">G</button>
-    <button class="caged-btn px-2 py-0.5 rounded font-label-badge text-[11px] font-bold transition-all" data-shape="E" onclick="setCagedShape('E')">E</button>
-    <button class="caged-btn px-2 py-0.5 rounded font-label-badge text-[11px] font-bold transition-all" data-shape="D" onclick="setCagedShape('D')">D</button>
-  </div>
-</div>
-<div class="flex items-center gap-2">
-<button class="px-3 py-1.5 rounded-lg bg-secondary-container text-on-secondary-container font-label-badge text-label-badge font-bold flex items-center gap-1" id="toggleChordsBtn" onclick="toggleChords()">
-<span class="material-symbols-outlined text-[14px]">visibility</span>
-<span id="chordToggleText" class="">Chords: ON</span>
-</button>
-</div>
-</div>
-<!-- Dynamic Lyrics Canvas -->
-<div class="mt-6 p-6 rounded-xl bg-surface-container-lowest transition-all" id="interactiveScoreCanvas">
-<div class="flex items-center justify-between pb-3">
-<span class="font-subheading-meter text-subheading-meter text-secondary uppercase font-semibold">Demo Score: Praise to the Lord, the Almighty</span>
-<span class="font-caption-meta text-caption-meta text-primary font-medium" id="currentTuningBadge">Standard Tuning • 3/4 Time</span>
-</div>
-<div class="mt-4 font-body-stanza text-body-stanza text-on-surface space-y-4">
-  <!-- Stanza Line 1: Stacked Chords over syllables -->
-  <div class="flex flex-wrap items-end gap-x-2 gap-y-2 leading-none">
-    <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] font-bold text-primary leading-tight" id="c1">G</span><span class="text-[19px] leading-tight">Praise</span></div>
-    <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] leading-tight select-none opacity-0">-</span><span class="text-[19px] leading-tight">to the</span></div>
-    <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] font-bold text-primary leading-tight" id="c2">Em</span><span class="text-[19px] leading-tight">Lord,</span></div>
-    <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] leading-tight select-none opacity-0">-</span><span class="text-[19px] leading-tight">the Al-</span></div>
-    <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] font-bold text-primary leading-tight" id="c3">C</span><span class="text-[19px] leading-tight">migh-</span></div>
-    <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] leading-tight select-none opacity-0">-</span><span class="text-[19px] leading-tight">ty, the</span></div>
-    <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] font-bold text-primary leading-tight" id="c4">D</span><span class="text-[19px] leading-tight">King</span></div>
-    <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] leading-tight select-none opacity-0">-</span><span class="text-[19px] leading-tight">of cre-</span></div>
-    <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] font-bold text-primary leading-tight" id="c5">G</span><span class="text-[19px] leading-tight">a-tion!</span></div>
-  </div>
-  <!-- Stanza Line 2: Stacked Chords over syllables -->
-  <div class="flex flex-wrap items-end gap-x-2 gap-y-2 leading-none pt-2">
-    <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] font-bold text-primary leading-tight" id="c6">G</span><span class="text-[19px] leading-tight">O</span></div>
-    <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] leading-tight select-none opacity-0">-</span><span class="text-[19px] leading-tight">my soul,</span></div>
-    <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] font-bold text-primary leading-tight" id="c7">Em</span><span class="text-[19px] leading-tight">praise</span></div>
-    <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] leading-tight select-none opacity-0">-</span><span class="text-[19px] leading-tight">Him, for</span></div>
-    <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] font-bold text-primary leading-tight" id="c8">C</span><span class="text-[19px] leading-tight">He</span></div>
-    <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] leading-tight select-none opacity-0">-</span><span class="text-[19px] leading-tight">is thy</span></div>
-    <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] font-bold text-primary leading-tight" id="c9">D</span><span class="text-[19px] leading-tight">health</span></div>
-    <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] leading-tight select-none opacity-0">-</span><span class="text-[19px] leading-tight">and sal-</span></div>
-    <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] font-bold text-primary leading-tight" id="c10">G</span><span class="text-[19px] leading-tight">va-tion!</span></div>
-  </div>
-</div>
-<div class="mt-6 pt-3 flex items-center justify-between text-on-surface-variant font-caption-meta text-caption-meta">
-<span id="liveStatusNotice" class="">Ready to lead congregational singing</span>
-<span class="text-secondary font-semibold">Tonic Starting Note</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- HOW TO INSTALL ON ANDROID (3-STEP VISUAL PROCESS) -->
-<section class="w-full px-6 lg:px-12 py-20 bg-surface" id="installation-guide">
-<div class="max-w-7xl mx-auto">
-<div class="flex flex-col items-center text-center max-w-3xl mx-auto mb-16">
-<span class="font-subheading-meter text-subheading-meter text-secondary uppercase font-semibold tracking-widest">Straightforward Direct Sideload</span>
-<h2 class="font-display-lg text-display-lg text-primary mt-2">How to Install on Android in 3 Steps</h2>
-<p class="font-body-reading text-body-reading text-on-surface-variant mt-4">
-          Because Presbyterian Hymns is an open-source church project distributed directly via GitHub Pages, you can install the pure APK with no third-party app store account required.
-        </p>
-</div>
-<!-- 3 Steps Grid -->
-<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-<!-- Step 1 -->
-<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col justify-between relative overflow-hidden">
-<div class="absolute -top-3 -right-3 w-16 h-16 rounded-full bg-primary-fixed/30 flex items-center justify-center font-display-lg text-display-lg text-primary opacity-40">1</div>
-<div>
-<div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center text-on-primary mb-6 shadow-sm">
-<span class="material-symbols-outlined text-[26px]">download</span>
-</div>
-<span class="font-label-badge text-label-badge text-secondary font-bold uppercase tracking-wider">Step 01</span>
-<h3 class="font-headline-title text-headline-title text-primary mt-1">Download the APK</h3>
-<p class="font-body-reading text-body-reading text-on-surface-variant mt-3">
-              Tap the <strong class="text-primary font-medium">Download APK</strong> button directly on your Android phone or tablet. The download package is compact (~20 MB) and takes only seconds on any standard mobile connection.
-            </p>
-</div>
-<div class="mt-6 pt-4 bg-surface-container-low p-3 rounded-lg flex items-center gap-2">
-<span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
-<span class="font-caption-meta text-caption-meta text-on-surface">File: <code class="font-mono text-primary font-bold">presby-hymns.apk</code></span>
-</div>
-</div>
-<!-- Step 2 -->
-<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col justify-between relative overflow-hidden">
-<div class="absolute -top-3 -right-3 w-16 h-16 rounded-full bg-secondary-fixed/40 flex items-center justify-center font-display-lg text-display-lg text-secondary opacity-40">2</div>
-<div>
-<div class="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center text-on-secondary mb-6 shadow-sm">
-<span class="material-symbols-outlined text-[26px]">security</span>
-</div>
-<span class="font-label-badge text-label-badge text-secondary font-bold uppercase tracking-wider">Step 02</span>
-<h3 class="font-headline-title text-headline-title text-primary mt-1">Allow Installation</h3>
-<p class="font-body-reading text-body-reading text-on-surface-variant mt-3">
-              When prompted by Chrome or your Files app with the standard Android security banner ("File might be harmful"), tap <strong class="text-on-surface font-semibold">Settings</strong> and toggle on <strong class="text-primary font-semibold">"Allow from this source"</strong>.
-            </p>
-</div>
-<div class="mt-6 pt-4 bg-surface-container-low p-3 rounded-lg flex items-center gap-2">
-<span class="material-symbols-outlined text-secondary text-[18px]">lock_open</span>
-<span class="font-caption-meta text-caption-meta text-on-surface">Standard Android security confirmation</span>
-</div>
-</div>
-<!-- Step 3 -->
-<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col justify-between relative overflow-hidden">
-<div class="absolute -top-3 -right-3 w-16 h-16 rounded-full bg-tertiary-fixed/40 flex items-center justify-center font-display-lg text-display-lg text-tertiary opacity-40">3</div>
-<div>
-<div class="w-12 h-12 rounded-xl bg-tertiary flex items-center justify-center text-on-tertiary mb-6 shadow-sm">
-<span class="material-symbols-outlined text-[26px]">church</span>
-</div>
-<span class="font-label-badge text-label-badge text-secondary font-bold uppercase tracking-wider">Step 03</span>
-<h3 class="font-headline-title text-headline-title text-primary mt-1">Install &amp; Sing</h3>
-<p class="font-body-reading text-body-reading text-on-surface-variant mt-3">
-              Tap <strong class="text-primary font-semibold">Install</strong>. Once completed, tap Open. Presbyterian Hymns is now permanently ready on your phone—zero login, no phone verification, and no periodic license checks.
-            </p>
-</div>
-<div class="mt-6 pt-4 bg-surface-container-low p-3 rounded-lg flex items-center gap-2">
-<span class="material-symbols-outlined text-secondary text-[18px]">favorite</span>
-<span class="font-caption-meta text-caption-meta text-on-surface">Offline forever in every sanctuary service</span>
-</div>
-</div>
-</div>
-<!-- Compatibility Subtext Card -->
-<div class="mt-10 p-5 rounded-xl bg-surface-container flex flex-col sm:flex-row items-center justify-between gap-4">
-<div class="flex items-center gap-3">
-<span class="material-symbols-outlined text-secondary text-[24px]">android</span>
-<span class="font-body-reading text-body-reading text-on-surface">
-            Compatible with <strong>Android 7.0 (Nougat)</strong> all the way up to <strong>Android 15</strong>. Requires absolutely <em>no</em> dangerous device permissions (no location, no contacts, no microphone).
-          </span>
-</div>
-<a class="whitespace-nowrap px-4 py-2 rounded-lg bg-primary text-on-primary font-label-ui text-label-ui hover:bg-primary-container transition-colors shadow-sm" href="#download-box">
-          Get APK Now
+  <!-- FIXED NAVIGATION HEADER -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <div class="h-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-3 sm:gap-6">
+      <a class="flex items-center gap-3 group text-left min-w-0" href="#top">
+        <img src="./favicon.png" alt="Presbyterian Hymns" width="40" height="40" class="w-10 h-10 rounded-lg shadow-sm shrink-0">
+        <span class="font-headline-title-mobile sm:font-headline-title sm:text-headline-title text-primary tracking-tight group-hover:text-primary-container transition-colors truncate">Presbyterian Hymns</span>
+      </a>
+      <nav aria-label="Primary" class="hidden xl:flex items-center gap-1 p-1 bg-surface-container-low rounded-xl">
+        <a class="px-3.5 py-2 rounded-lg font-label-ui text-label-ui text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#hymns">Hymns</a>
+        <a class="px-3.5 py-2 rounded-lg font-label-ui text-label-ui text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#readings">Readings</a>
+        <a class="px-3.5 py-2 rounded-lg font-label-ui text-label-ui text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#catechism">Catechism</a>
+        <a class="px-3.5 py-2 rounded-lg font-label-ui text-label-ui text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#features">Features</a>
+        <a class="px-3.5 py-2 rounded-lg font-label-ui text-label-ui text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#download-box">Download</a>
+      </nav>
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a class="hidden md:flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container font-label-ui text-label-ui transition-colors" href="./app/">
+          <span class="material-symbols-outlined text-[18px] text-secondary">open_in_browser</span>
+          <span>Web App</span>
         </a>
-</div>
-</div>
-</section>
-<!-- TECHNICAL SPECIFICATIONS / HIGH DENSITY SPECS BAR -->
-<section class="w-full px-6 lg:px-12 py-16 bg-surface-container-high/40" id="specifications">
-<div class="max-w-7xl mx-auto">
-<div class="text-center mb-10">
-<span class="font-subheading-meter text-subheading-meter text-secondary uppercase font-semibold">Engineered For Sanctuary Endurance</span>
-<h2 class="font-headline-title text-headline-title text-primary mt-1">Non-Functional &amp; Architecture Specifications</h2>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-<div class="p-5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col items-center text-center">
-<span class="material-symbols-outlined text-[32px] text-primary mb-2">package_2</span>
-<span class="font-headline-title-mobile text-headline-title-mobile text-primary font-bold">Under 25MB APK</span>
-<p class="font-caption-meta text-caption-meta text-on-surface-variant mt-2">
-            Ultra-lightweight native build. Leaves plenty of room on budget phones with minimal storage.
-          </p>
-</div>
-<div class="p-5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col items-center text-center">
-<span class="material-symbols-outlined text-[32px] text-secondary mb-2">wifi_off</span>
-<span class="font-headline-title-mobile text-headline-title-mobile text-primary font-bold">100% Offline</span>
-<p class="font-caption-meta text-caption-meta text-on-surface-variant mt-2">
-            173 English and 115 Tagalog hymns bundled directly in the offline database, with chords transcribed where available.
-          </p>
-</div>
-<div class="p-5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col items-center text-center">
-<span class="material-symbols-outlined text-[32px] text-tertiary mb-2">shield</span>
-<span class="font-headline-title-mobile text-headline-title-mobile text-primary font-bold">Zero Tracking or Ads</span>
-<p class="font-caption-meta text-caption-meta text-on-surface-variant mt-2">
-            No analytics, no ad SDKs, no behavioral tracking, no account login required. Pure sanctuary tool.
-          </p>
-</div>
-<div class="p-5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col items-center text-center">
-<span class="material-symbols-outlined text-[32px] text-primary mb-2">speed</span>
-<span class="font-headline-title-mobile text-headline-title-mobile text-primary font-bold">Instant Startup</span>
-<p class="font-caption-meta text-caption-meta text-on-surface-variant mt-2">
-            Cold-starts in under 500ms with steady 60fps scrolling and instantaneous text searches.
-          </p>
-</div>
-</div>
-</div>
-</section>
-<!-- DOWNLOAD BOX CALL-TO-ACTION (ANCHOR TARGET) -->
-<section class="w-full px-6 lg:px-12 py-20 bg-surface" id="download-box">
-<div class="max-w-4xl mx-auto rounded-2xl bg-primary text-on-primary p-8 lg:p-12 border border-primary-container relative overflow-hidden text-center">
-<!-- Decorative background icon -->
-<span class="material-symbols-outlined absolute -bottom-10 -right-10 text-[220px] text-on-primary/5 select-none pointer-events-none">menu_book</span>
-<span class="px-3.5 py-1 rounded-full bg-secondary text-on-secondary font-label-badge text-label-badge uppercase tracking-wider inline-block">Official Release</span>
-<h2 class="font-display-lg text-display-lg text-on-primary mt-4 tracking-tight">Begin Singing in Your Fellowship Today</h2>
-<p class="font-body-reading text-body-reading text-primary-fixed mt-3 max-w-xl mx-auto">
-        Download Presbyterian Hymns <span class="release-tag">v0.4.0</span> for Android or open the Web App in any browser. Safe, open-source, and verified by SHA-256 checksums on GitHub.
-      </p>
-<!-- Download, Web App & Releases Buttons -->
-<div class="mt-8 max-w-3xl mx-auto w-full">
-  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full">
-    <!-- Download Button -->
-    <a id="primary-download-btn" class="apk-download-btn w-full h-16 px-6 rounded-xl bg-secondary text-on-secondary hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-all shadow-md font-headline-title-mobile text-[16px] font-bold flex items-center justify-center gap-3 active:scale-95" href="https://github.com/James2898/presby-hymns/releases/latest/download/presby-hymns.apk">
-      <span class="material-symbols-outlined text-[24px]">download</span>
-      <span class="download-label flex flex-col items-start text-left leading-tight">
-        <span>Download APK</span>
-        <span class="text-[12px] font-normal opacity-90 font-caption-meta"><span class="release-tag">v0.4.0</span> • <span class="release-size">~20 MB</span></span>
-      </span>
-    </a>
-    <!-- Open Web App Button -->
-    <a class="w-full h-16 px-6 rounded-xl bg-surface-container-lowest text-primary hover:bg-primary-fixed transition-all shadow-md font-headline-title-mobile text-[16px] font-bold flex items-center justify-center gap-3 active:scale-95" href="./app/">
-      <span class="material-symbols-outlined text-[24px]">open_in_browser</span>
-      <span class="flex flex-col items-start text-left leading-tight">
-        <span>Open Web App</span>
-        <span class="text-[12px] font-normal text-on-surface-variant font-caption-meta">iOS &amp; Any Browser</span>
-      </span>
-    </a>
-    <!-- All Releases Button -->
-    <a class="w-full h-16 px-6 rounded-xl bg-on-primary/10 hover:bg-on-primary/20 text-on-primary border border-on-primary/20 font-headline-title-mobile text-[16px] font-semibold flex items-center justify-center gap-3 transition-colors active:scale-95" href="https://github.com/James2898/presby-hymns/releases" rel="noopener noreferrer" target="_blank">
-      <span class="material-symbols-outlined text-[24px]">history</span>
-      <span class="flex flex-col items-start text-left leading-tight">
-        <span>All Releases</span>
-        <span class="text-[12px] font-normal text-primary-fixed opacity-80 font-caption-meta">Changelogs & Tagged APKs</span>
-      </span>
-    </a>
-  </div>
-  <p class="mt-4 font-caption-meta text-caption-meta text-primary-fixed/90">
-    On iPhone or iPad? Open the Web App in Safari and use <strong>Share → Add to Home Screen</strong> for an app-like shortcut.
-  </p>
-
-  <!-- QR Code Section (Placed Below Buttons, Centered) -->
-  <div class="mt-6 flex items-center justify-center">
-    <div class="p-3.5 bg-white text-on-surface rounded-xl shadow-md flex items-center gap-4 text-left border border-white/20">
-      <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://github.com/James2898/presby-hymns/releases/latest/download/presby-hymns.apk" alt="Scan to Download APK" width="76" height="76" class="rounded">
-      <div class="flex flex-col">
-        <span class="font-label-ui text-[13px] font-bold text-primary uppercase tracking-wide">Scan with Phone</span>
-        <span class="font-caption-meta text-[12px] text-on-surface-variant max-w-[170px] leading-snug mt-0.5">Scan with your camera to download APK directly to Android</span>
+        <a class="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-ui text-label-ui transition-all shadow-sm active:translate-y-0.5" href="#download-box">
+          <span class="material-symbols-outlined text-[18px]">download</span>
+          <span class="hidden sm:inline">Download APK (<span class="release-tag">v0.4.0</span>)</span>
+          <span class="sm:hidden">Download</span>
+        </a>
       </div>
     </div>
-  </div>
-</div>
-<div class="mt-8 pt-6 border-t border-on-primary/10 flex flex-wrap items-center justify-center gap-6 text-caption-meta font-caption-meta text-primary-fixed/80">
-<span class="">Package: <code class="font-mono text-on-primary">com.badzbordz.hymns</code></span>
-<span class="">•</span>
-<span class="">Target SDK: Android 34</span>
-<span class="">•</span>
-<span class="">Distribution: Internal Church Fellowship</span>
-</div>
-</div>
-</section>
-<!-- FAQ & COMMUNITY / OPEN SOURCE NOTE -->
-<section class="w-full px-6 lg:px-12 py-20 bg-surface-container-low">
-<div class="max-w-5xl mx-auto">
-<div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-16">
-<span class="font-subheading-meter text-subheading-meter text-secondary uppercase font-semibold">Sanctuary Stewardship</span>
-<h2 class="font-display-lg text-display-lg text-primary mt-2">Frequently Asked Questions</h2>
-<p class="font-body-reading text-body-reading text-on-surface-variant mt-3">
-          Presbyterian Hymns is maintained for churches, choirs, youth fellowships, and presbyteries.
-        </p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-<div class="p-6 rounded-xl bg-surface-container-lowest shadow-sm">
-<h3 class="font-headline-title-mobile text-headline-title-mobile text-primary font-bold">Why is this distributed as an APK rather than the Play Store?</h3>
-<p class="font-body-reading text-body-reading text-on-surface-variant mt-2.5">
-            Hosting directly via GitHub Releases allows our community to deliver free, immediate updates without commercial platform developer fees, arbitrary policy removals, or mandatory Google Account logins.
+  </header>
+
+  <main class="w-full pt-20 bg-background">
+    <div class="flex flex-col w-full">
+
+      <!-- HERO SECTION -->
+      <section class="relative w-full overflow-hidden px-4 sm:px-6 lg:px-12 pt-12 pb-20 bg-surface">
+        <div class="max-w-7xl mx-auto flex flex-col items-center text-center relative z-10">
+          <!-- Release Badge -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary-container/70 text-on-secondary-container mb-6 shadow-sm">
+            <span class="material-symbols-outlined text-[16px] text-secondary">star</span>
+            <span class="font-label-badge text-label-badge tracking-widest uppercase">Latest Release <span class="release-tag">v0.4.0</span> • Android APK &amp; Web App</span>
+          </div>
+
+          <!-- Main Headline -->
+          <h1 class="font-display-lg-mobile sm:font-display-lg sm:text-display-lg text-primary max-w-4xl tracking-tight leading-tight">
+            The Bilingual Presbyterian &amp; Reformed Worship Companion
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="font-body-reading text-body-reading text-on-surface-variant max-w-3xl mt-5 leading-relaxed">
+            An offline-first sanctuary companion uniting <strong class="text-on-surface font-semibold">173 English &amp; 115 Tagalog hymns</strong> (100% ChordPro markup across all 288 texts), <strong class="text-on-surface font-semibold">57 Tagalog Responsive Readings</strong> (571 lines), and the <strong class="text-on-surface font-semibold">107 English &amp; 107 Tagalog Westminster Shorter Catechism Q&amp;As</strong>.
           </p>
-</div>
-<div class="p-6 rounded-xl bg-surface-container-lowest shadow-sm">
-<h3 class="font-headline-title-mobile text-headline-title-mobile text-primary font-bold">Are the Tagalog hymns matched verse-for-verse?</h3>
-<p class="font-body-reading text-body-reading text-on-surface-variant mt-2.5">
-            Yes. Where standard historical Tagalog versions exist (such as from the classical Evangelical Presbyterian Himnaryo traditions), stanzas and refrains follow corresponding liturgical meters.
+
+          <!-- Shipped Modules Quick Stats Strip -->
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-4xl text-left">
+            <a href="#hymns" class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant hover:border-primary/40 shadow-sm transition-colors flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label-badge text-label-badge uppercase tracking-wider text-secondary">Hymns</span>
+                <span class="material-symbols-outlined text-[18px] text-primary">music_note</span>
+              </div>
+              <div class="mt-2 font-headline-title-mobile text-headline-title-mobile text-primary font-bold">173 EN &bull; 115 TL</div>
+              <span class="font-caption-meta text-caption-meta text-on-surface-variant mt-1">100% ChordPro across all 288 texts</span>
+            </a>
+            <a href="#readings" class="p-4 rounded-xl bg-[#efece4] border border-outline-variant hover:border-secondary/60 shadow-sm transition-colors flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label-badge text-label-badge uppercase tracking-wider text-secondary">Tugunang Pagbasa</span>
+                <span class="material-symbols-outlined text-[18px] text-secondary">menu_book</span>
+              </div>
+              <div class="mt-2 font-headline-title-mobile text-headline-title-mobile text-primary font-bold">57 Readings</div>
+              <span class="font-caption-meta text-caption-meta text-on-surface-variant mt-1">571 responsive Tagalog Scripture lines</span>
+            </a>
+            <a href="#catechism" class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant hover:border-primary/40 shadow-sm transition-colors flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label-badge text-label-badge uppercase tracking-wider text-secondary">Shorter Catechism</span>
+                <span class="material-symbols-outlined text-[18px] text-primary">auto_stories</span>
+              </div>
+              <div class="mt-2 font-headline-title-mobile text-headline-title-mobile text-primary font-bold">107 EN &bull; 107 TL</div>
+              <span class="font-caption-meta text-caption-meta text-on-surface-variant mt-1">Westminster Q&amp;As with Scripture proofs</span>
+            </a>
+          </div>
+
+          <!-- Co-Primary Call to Action Buttons -->
+          <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 mt-8 w-full max-w-3xl">
+            <a class="apk-download-btn w-full sm:w-auto flex items-center justify-center gap-3 px-7 py-4 rounded-xl bg-primary text-on-primary hover:bg-primary-container shadow-md hover:shadow-xl transition-all duration-200 group active:scale-95" href="https://github.com/James2898/presby-hymns/releases/latest/download/presby-hymns.apk">
+              <svg class="w-6 h-6 fill-current shrink-0 group-hover:-translate-y-0.5 transition-transform" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9996.4482.9996.9993 0 .5511-.4486.9997-.9996.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9997.4482.9997.9993 0 .5511-.4486.9997-.9997.9997m11.4045-6.02l1.996-3.4566c.1054-.1824.043-.4155-.1394-.5208-.1828-.1054-.4159-.0434-.5212.139l-2.0238 3.5048c-1.4727-.6724-3.1118-1.0474-4.8931-1.0474-1.7812 0-3.4204.375-4.893 1.0474l-2.024-3.5048c-.1053-.1824-.3384-.2444-.5212-.139-.1824.1053-.2448.3384-.1394.5208l1.996 3.4566C3.0456 10.8354 1 13.921 1 17.502h22c0-3.581-2.0456-6.6666-5.1185-8.1806"></path>
+              </svg>
+              <div class="flex flex-col text-left">
+                <span class="font-headline-title-mobile text-headline-title-mobile font-bold tracking-tight leading-none text-on-primary">Download APK</span>
+                <span class="font-caption-meta text-caption-meta text-primary-fixed opacity-90 mt-1"><span class="release-tag">v0.4.0</span> &bull; <span class="release-size">~20 MB</span> &bull; Android 7.0+</span>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-secondary-fixed ml-1">arrow_downward</span>
+            </a>
+
+            <a class="w-full sm:w-auto flex items-center justify-center gap-3 px-7 py-4 rounded-xl bg-secondary text-on-secondary hover:bg-secondary-fixed hover:text-on-secondary-fixed shadow-md hover:shadow-xl transition-all duration-200 active:scale-95" href="./app/">
+              <span class="material-symbols-outlined text-[24px]">open_in_browser</span>
+              <div class="flex flex-col text-left">
+                <span class="font-headline-title-mobile text-headline-title-mobile font-bold tracking-tight leading-none">Open Web App</span>
+                <span class="font-caption-meta text-caption-meta opacity-90 mt-1">iOS, Desktop &amp; No-Install</span>
+              </div>
+            </a>
+
+            <a class="w-full sm:w-auto flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors shadow-sm" href="https://github.com/James2898/presby-hymns/releases" rel="noopener noreferrer" target="_blank">
+              <svg class="w-5 h-5 fill-current text-primary shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill-rule="evenodd"></path>
+              </svg>
+              <span class="font-label-ui text-label-ui font-semibold">GitHub Releases</span>
+            </a>
+          </div>
+
+          <!-- iOS & No-Install Hint -->
+          <p class="mt-4 font-caption-meta text-caption-meta text-on-surface-variant max-w-xl">
+            Using iPhone, iPad, or prefer not to install? Open the <a class="text-primary font-semibold underline hover:text-primary-container" href="./app/">Web App</a> in Safari and tap <strong>Share &rarr; Add to Home Screen</strong>.
           </p>
-</div>
-<div class="p-6 rounded-xl bg-surface-container-lowest shadow-sm">
-<h3 class="font-headline-title-mobile text-headline-title-mobile text-primary font-bold">Can church guitarists customize chord voicings?</h3>
-<p class="font-body-reading text-body-reading text-on-surface-variant mt-2.5">
-            Yes. The app incorporates interactive transpose buttons (-1 / +1), Capo selectors from fret 0 through 7, and a one-touch toggle to hide chords completely for reading congregants.
-          </p>
-</div>
-<div class="p-6 rounded-xl bg-surface-container-lowest shadow-sm">
-<h3 class="font-headline-title-mobile text-headline-title-mobile text-primary font-bold">How can I submit a typo or suggest a hymn?</h3>
-<p class="font-body-reading text-body-reading text-on-surface-variant mt-2.5">
-            Our repository is completely public on GitHub. Anyone can open an Issue to request lyrical revisions, submit chord corrections, or contribute pull requests for unlisted Tagalog canticles.
-          </p>
-</div>
-</div>
-<!-- Open Source Community Banner -->
-<div class="mt-12 p-8 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
-<div class="flex items-center gap-4">
-<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-on-secondary-container shrink-0">
-<span class="material-symbols-outlined text-[26px]">groups</span>
-</div>
-<div>
-<h4 class="font-headline-title-mobile text-headline-title-mobile text-primary font-bold">Report Corrections & Suggestions</h4>
-<p class="font-body-reading text-body-reading text-on-surface-variant mt-1">
-              Notice a typo, missing stanza, or chord misalignment in the app?
+
+          <!-- Trust Micro-Copy -->
+          <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mt-6 text-on-surface-variant font-caption-meta text-caption-meta">
+            <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span> Free &amp; Open Source</span>
+            <span class="hidden sm:inline text-outline-variant">&bull;</span>
+            <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-secondary">wifi_off</span> 100% Offline Core Catalog</span>
+            <span class="hidden sm:inline text-outline-variant">&bull;</span>
+            <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-secondary">visibility_off</span> Zero Ads or Data Tracking</span>
+          </div>
+
+          <!-- MODULE 1: HYMNS SHOWCASE (Bilingual Hymn #1 Preview) -->
+          <div id="hymns" class="w-full mt-16 scroll-mt-24">
+            <div class="flex flex-col items-center text-center max-w-3xl mx-auto mb-10">
+              <span class="font-subheading-meter text-subheading-meter text-secondary uppercase font-semibold tracking-widest">Module 01 &bull; Bilingual Hymnal</span>
+              <h2 class="font-display-lg-mobile sm:font-display-lg sm:text-display-lg text-primary mt-2">173 English &amp; 115 Tagalog Hymns</h2>
+              <p class="font-body-reading text-body-reading text-on-surface-variant mt-3">
+                All 288 hymn texts carry verified ChordPro chords (100% coverage), paired English/Tagalog numbering, real-time transposition, Capo 0&ndash;7 CAGED shapes, and tonic pitch cueing.
+              </p>
+            </div>
+
+            <div id="app-preview" class="w-full grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch max-w-6xl mx-auto text-left">
+              <!-- CARD 1: English Hymn #1 (Doxology) -->
+              <div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex flex-col justify-between shadow-sm">
+                <div class="h-1 bg-primary w-full"></div>
+                <div class="p-5 sm:p-6 flex flex-col justify-between flex-1">
+                  <div>
+                    <!-- Header with GUARD-009 plain bold 32px Space Grotesk number (no box, no border, no NO.) -->
+                    <div class="flex items-center justify-between gap-3 pb-4 border-b border-outline-variant/60">
+                      <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-11 h-12 flex items-center justify-center shrink-0">
+                          <span class="font-display-lg font-bold text-[32px] leading-none text-primary">1</span>
+                        </div>
+                        <div class="min-w-0">
+                          <span class="font-subheading-meter text-subheading-meter text-secondary uppercase font-semibold block">English Hymnal</span>
+                          <h3 class="font-headline-title-mobile sm:font-headline-title sm:text-headline-title text-primary truncate">Doxology</h3>
+                        </div>
+                      </div>
+                      <div class="inline-flex items-center p-0.5 rounded-full bg-surface-container shrink-0" aria-label="Language switcher preview">
+                        <span class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-label-badge text-label-badge">English</span>
+                        <span class="px-2.5 py-1 rounded-full text-on-surface-variant font-label-badge text-label-badge">Tagalog</span>
+                      </div>
+                    </div>
+
+                    <!-- Musical Key & Accurate CAGED G-shape Pills -->
+                    <div class="flex flex-wrap items-center gap-2 py-3">
+                      <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-badge text-label-badge">
+                        <span class="material-symbols-outlined text-[13px]">music_note</span> Key of G
+                      </span>
+                      <span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-badge text-label-badge">Capo 0</span>
+                      <span class="px-2.5 py-1 rounded-full bg-secondary-container/70 text-on-secondary-container font-label-badge text-label-badge">CAGED G-shape</span>
+                    </div>
+
+                    <!-- Musician Controls + Mathematically Accurate CAGED G-shape Diagram -->
+                    <div class="my-2 p-3 rounded-lg bg-surface-container-low flex flex-wrap items-center justify-between gap-3">
+                      <div class="flex flex-col gap-2">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <span class="font-label-badge text-label-badge text-on-surface-variant uppercase mr-1">Key:</span>
+                          <span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-badge text-label-badge">-1</span>
+                          <span class="px-2.5 py-0.5 rounded bg-primary text-on-primary font-label-badge text-label-badge">G</span>
+                          <span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-badge text-label-badge">+1</span>
+                          <span class="px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-label-badge text-label-badge ml-1">Chords</span>
+                          <span class="px-2 py-0.5 rounded bg-surface-container font-label-badge text-label-badge text-on-surface-variant">19px</span>
+                        </div>
+                        <span class="font-caption-meta text-caption-meta text-on-surface-variant">G Major open shape <code class="font-mono text-primary font-semibold">3-2-0-0-0-3</code> (root on 6th string, fret 3)</span>
+                      </div>
+                      <!-- Inline SVG Fretboard Diagram: Open G Major (CAGED G-shape, Capo 0) -->
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 78" width="92" height="78" role="img" aria-label="G Major chord fretboard diagram in CAGED G-shape at Capo 0: 3-2-0-0-0-3" class="shrink-0 bg-surface-container-lowest rounded-lg border border-outline-variant p-1">
+                        <!-- Open string markers (strings 4, 3, 2 = D, G, B) -->
+                        <circle cx="40" cy="10" r="3" fill="none" stroke="#646e78" stroke-width="1.3"/>
+                        <circle cx="52" cy="10" r="3" fill="none" stroke="#646e78" stroke-width="1.3"/>
+                        <circle cx="64" cy="10" r="3" fill="none" stroke="#646e78" stroke-width="1.3"/>
+                        <!-- Nut (Capo 0) -->
+                        <rect x="16" y="17" width="60" height="3.5" fill="#2c3e50"/>
+                        <!-- Frets 1..4 -->
+                        <line x1="16" y1="31" x2="76" y2="31" stroke="#dce0da" stroke-width="1.2"/>
+                        <line x1="16" y1="44" x2="76" y2="44" stroke="#dce0da" stroke-width="1.2"/>
+                        <line x1="16" y1="57" x2="76" y2="57" stroke="#dce0da" stroke-width="1.2"/>
+                        <line x1="16" y1="70" x2="76" y2="70" stroke="#dce0da" stroke-width="1.2"/>
+                        <!-- Strings 6..1 (E A D G B E) -->
+                        <line x1="16" y1="18" x2="16" y2="70" stroke="#646e78" stroke-width="1.2"/>
+                        <line x1="28" y1="18" x2="28" y2="70" stroke="#646e78" stroke-width="1.2"/>
+                        <line x1="40" y1="18" x2="40" y2="70" stroke="#646e78" stroke-width="1.2"/>
+                        <line x1="52" y1="18" x2="52" y2="70" stroke="#646e78" stroke-width="1.2"/>
+                        <line x1="64" y1="18" x2="64" y2="70" stroke="#646e78" stroke-width="1.2"/>
+                        <line x1="76" y1="18" x2="76" y2="70" stroke="#646e78" stroke-width="1.2"/>
+                        <!-- Fingered notes: 6th str fret 3 (Root G), 5th str fret 2 (B), 1st str fret 3 (Root G) -->
+                        <circle cx="16" cy="50.5" r="5" fill="#c29b48"/>
+                        <text x="16" y="53.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" font-weight="700" fill="#ffffff">R</text>
+                        <circle cx="28" cy="37.5" r="4.5" fill="#2c3e50"/>
+                        <circle cx="76" cy="50.5" r="5" fill="#c29b48"/>
+                        <text x="76" y="53.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" font-weight="700" fill="#ffffff">R</text>
+                      </svg>
+                    </div>
+
+                    <!-- Verbatim EN Hymn #1 Lyrics & Chords (content/en/001.cho) -->
+                    <div class="py-4 font-body-stanza text-body-stanza">
+                      <div class="flex items-start gap-3">
+                        <span class="font-headline-hymn-num text-headline-hymn-num text-secondary pt-3">1</span>
+                        <div class="flex flex-col space-y-2 min-w-0">
+                          <div class="flex flex-wrap items-end gap-x-2 gap-y-1 leading-none">
+                            <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">G</span><span class="text-[18px] leading-tight">Praise God,</span></div>
+                            <div class="inline-flex flex-col"><span class="text-[13px] leading-tight opacity-0 select-none">-</span><span class="text-[18px] leading-tight">From whom all blessings flow</span></div>
+                          </div>
+                          <div class="flex flex-wrap items-end gap-x-2 gap-y-1 leading-none pt-1">
+                            <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">G</span><span class="text-[18px] leading-tight">Praise Him,</span></div>
+                            <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">C D</span><span class="text-[18px] leading-tight">All creatures here below</span></div>
+                          </div>
+                          <div class="flex flex-wrap items-end gap-x-2 gap-y-1 leading-none pt-1">
+                            <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">E D</span><span class="text-[18px] leading-tight">Praise Him above,</span></div>
+                            <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">C D Em</span><span class="text-[18px] leading-tight">Ye heav&rsquo;nly host</span></div>
+                          </div>
+                          <div class="flex flex-wrap items-end gap-x-2 gap-y-1 leading-none pt-1">
+                            <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">G</span><span class="text-[18px] leading-tight">Praise Father,</span></div>
+                            <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">D C D G</span><span class="text-[18px] leading-tight">Son and Holy Ghost.</span></div>
+                          </div>
+                          <div class="pt-1 text-[18px] leading-tight italic text-on-surface-variant">Amen.</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Bottom Audio Cue Bar -->
+                  <div class="mt-4 pt-3 flex flex-wrap items-center justify-between gap-2 bg-surface-container-high/50 p-3 rounded-lg">
+                    <div class="flex items-center gap-2">
+                      <span class="px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label-badge text-label-badge flex items-center gap-1.5 shadow-sm">
+                        <span class="material-symbols-outlined text-[16px]">volume_up</span>
+                        <span>&sung; G Cue</span>
+                      </span>
+                      <span class="font-caption-meta text-caption-meta text-on-surface-variant">Tonic pitch audio cue</span>
+                    </div>
+                    <span class="font-label-badge text-label-badge text-secondary font-bold uppercase tracking-wider">Hymn 1 of 173</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CARD 2: Tagalog Hymn #1 (Ang Ama ay Papurihan) -->
+              <div class="bg-[#efece4] rounded-xl border border-outline-variant overflow-hidden flex flex-col justify-between shadow-sm">
+                <div class="h-1 bg-secondary-fixed w-full"></div>
+                <div class="p-5 sm:p-6 flex flex-col justify-between flex-1">
+                  <div>
+                    <!-- Header with GUARD-009 plain bold 32px Space Grotesk number (no box, no border, no NO.) -->
+                    <div class="flex items-center justify-between gap-3 pb-4 border-b border-outline-variant/60">
+                      <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-11 h-12 flex items-center justify-center shrink-0">
+                          <span class="font-display-lg font-bold text-[32px] leading-none text-primary">1</span>
+                        </div>
+                        <div class="min-w-0">
+                          <span class="font-subheading-meter text-subheading-meter text-secondary uppercase font-semibold block">Tagalog Himnaryo</span>
+                          <h3 class="font-headline-title-mobile sm:font-headline-title sm:text-headline-title text-primary truncate">Ang Ama ay Papurihan</h3>
+                        </div>
+                      </div>
+                      <div class="inline-flex items-center p-0.5 rounded-full bg-[#e5e0d5] shrink-0" aria-label="Language switcher preview Tagalog active">
+                        <span class="px-2.5 py-1 rounded-full text-on-surface-variant font-label-badge text-label-badge">English</span>
+                        <span class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-label-badge text-label-badge">Tagalog</span>
+                      </div>
+                    </div>
+
+                    <!-- Bilingual Status Tags -->
+                    <div class="flex flex-wrap items-center gap-2 py-3">
+                      <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary text-on-secondary font-label-badge text-label-badge">
+                        <span class="material-symbols-outlined text-[13px]">translate</span> Katugmang Himno sa Ingles
+                      </span>
+                      <span class="px-2.5 py-1 rounded-full bg-[#e5e0d5] text-on-secondary-container font-label-badge text-label-badge">Key of G</span>
+                      <span class="px-2.5 py-1 rounded-full bg-[#e5e0d5] text-on-secondary-container font-label-badge text-label-badge">Capo 0 &bull; G-shape</span>
+                    </div>
+
+                    <!-- Instant Switch Indicator -->
+                    <div class="my-2 p-3 rounded-lg bg-[#e5e0d5] flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[18px] text-secondary">sync_alt</span>
+                        <span class="font-label-ui text-label-ui font-medium text-on-surface">1-Tap Paglipat ng Wika (EN &#8644; TL)</span>
+                      </div>
+                      <span class="font-label-badge text-label-badge text-secondary font-bold uppercase tracking-wider">115 Paired Hymns</span>
+                    </div>
+
+                    <!-- Verbatim TL Hymn #1 Lyrics & Chords (content/tl/001.cho) -->
+                    <div class="py-4 font-body-stanza text-body-stanza text-on-surface">
+                      <div class="flex items-start gap-3">
+                        <span class="font-headline-hymn-num text-headline-hymn-num text-secondary pt-3">1</span>
+                        <div class="flex flex-col space-y-2 min-w-0">
+                          <div class="flex flex-wrap items-end gap-x-2 gap-y-1 leading-none">
+                            <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">G</span><span class="text-[18px] leading-tight">Ang Ama ay papurihan,</span></div>
+                          </div>
+                          <div class="flex flex-wrap items-end gap-x-2 gap-y-1 leading-none pt-1">
+                            <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">C</span><span class="text-[18px] leading-tight">Anak,</span></div>
+                            <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">D</span><span class="text-[18px] leading-tight">espiritung</span></div>
+                            <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">G</span><span class="text-[18px] leading-tight">banal;</span></div>
+                          </div>
+                          <div class="flex flex-wrap items-end gap-x-2 gap-y-1 leading-none pt-1">
+                            <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">G</span><span class="text-[18px] leading-tight">Ng mga taong nilalang,</span></div>
+                          </div>
+                          <div class="flex flex-wrap items-end gap-x-2 gap-y-1 leading-none pt-1">
+                            <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">C</span><span class="text-[18px] leading-tight">At ng</span></div>
+                            <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">D</span><span class="text-[18px] leading-tight">tanang</span></div>
+                            <div class="inline-flex flex-col"><span class="text-[13px] font-bold text-primary leading-tight">G</span><span class="text-[18px] leading-tight">kalangitan.</span></div>
+                          </div>
+                          <div class="pt-1 text-[18px] leading-tight italic text-on-surface-variant">Amen</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Bottom Liturgical Indicator -->
+                  <div class="mt-4 pt-3 flex flex-wrap items-center justify-between gap-2 bg-[#e5e0d5] p-3 rounded-lg">
+                    <span class="font-caption-meta text-caption-meta text-on-surface-variant">
+                      Katugmang Himno sa Tagalog (Himno 1)
+                    </span>
+                    <span class="font-label-badge text-label-badge text-secondary font-bold uppercase tracking-wider">Himno 1 ng 115</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 2: TAGALOG RESPONSIVE READINGS SHOWCASE -->
+      <section class="w-full px-4 sm:px-6 lg:px-12 py-20 bg-surface-container-low scroll-mt-20" id="readings">
+        <div class="max-w-7xl mx-auto">
+          <div class="flex flex-col items-center text-center max-w-3xl mx-auto mb-14">
+            <span class="font-subheading-meter text-subheading-meter text-secondary uppercase font-semibold tracking-widest">Module 02 &bull; Tugunang Pagbasa</span>
+            <h2 class="font-display-lg-mobile sm:font-display-lg sm:text-display-lg text-primary mt-2">Tagalog Responsive Readings</h2>
+            <p class="font-body-reading text-body-reading text-on-surface-variant mt-4">
+              57 complete Tagalog responsive Scripture readings spanning 571 formatted lines—designed for clear congregational alternation between leader, people, and unison responses.
             </p>
-</div>
-</div>
-<div class="flex items-center gap-3 shrink-0">
-<a class="px-5 py-3 rounded-xl bg-primary text-on-primary font-label-ui text-label-ui hover:bg-primary-container transition-colors shadow-sm flex items-center gap-2" href="https://github.com/James2898/presby-hymns" rel="noopener noreferrer" target="_blank">
-<span class="material-symbols-outlined text-[18px]">bug_report</span>
-<span class="">Send Feedback via Email</span>
-</a>
-</div>
-</div>
-</div>
-</section>
-<!-- Interactive Workbench Demo Script -->
-<script>
-    // Musical transposition and Capo/CAGED resolver matching app core engine
-    const sharpKeys = ['G', 'D', 'A', 'E', 'B', 'F#', 'C#'];
-    const flatKeys = ['F', 'Bb', 'Eb', 'Ab', 'Db', 'Gb'];
+          </div>
 
-    const sharpNotes = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
-    const flatNotes  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+          <div class="bg-surface-container-lowest rounded-2xl p-6 sm:p-8 lg:p-12 shadow-md">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <!-- Narrative Column -->
+              <div class="lg:col-span-5 flex flex-col">
+                <div class="flex items-center gap-3 flex-wrap">
+                  <span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-badge text-label-badge uppercase">57 Readings &bull; 571 Lines</span>
+                  <span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-badge text-label-badge uppercase">12px&ndash;28px Text</span>
+                </div>
+                <h3 class="font-headline-title text-headline-title text-primary mt-4">Built for Congregational Antiphony</h3>
+                <p class="font-body-reading text-body-reading text-on-surface-variant mt-3">
+                  Each reading distinguishes <strong class="text-on-surface font-semibold">Leader</strong> (bold serif, left-aligned), <strong class="text-secondary font-semibold">Congregation</strong> (gold-tinted sans, right-aligned), and <strong class="text-secondary font-semibold">All</strong> (centered bold italic) so every voice enters together without losing their place.
+                </p>
+                <ul class="mt-6 space-y-3 font-label-ui text-label-ui text-on-surface">
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Diacritic-insensitive search by reading number, Tagalog title, Scripture reference, or verse text.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Instant <strong class="text-primary font-semibold">A- / A+</strong> font scaling (<code class="font-mono text-[13px]">12px&ndash;28px</code>) and sequential prev/next reading navigation.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Clean plain bold <strong class="text-primary font-semibold">Space Grotesk</strong> index numbering for effortless glanceability.</span>
+                  </li>
+                </ul>
 
-    // Standard major scale keys for indexing (0 = C)
-    const scaleKeys = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
-    
-    // CAGED root pitch offsets: C=0, A=9, G=7, E=4, D=2
-    const cagedRoots = { 'C': 0, 'A': 9, 'G': 7, 'E': 4, 'D': 2 };
+                <!-- Compact List Card Preview (GUARD-009 plain bold 32px Space Grotesk number) -->
+                <div class="mt-6 p-4 rounded-xl bg-surface-container-low border border-outline-variant flex items-center gap-3">
+                  <div class="w-11 h-12 flex items-center justify-center shrink-0">
+                    <span class="font-display-lg font-bold text-[32px] leading-none text-primary">1</span>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="font-headline-title-mobile text-[16px] leading-snug text-primary font-bold truncate">Ang Daan Ng Buhay</div>
+                    <div class="font-caption-meta text-caption-meta text-on-surface-variant truncate">Awit 1:1-6 &bull; Tugunang Pagbasa</div>
+                  </div>
+                  <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0">chevron_right</span>
+                </div>
+              </div>
 
-    let soundingKeyIndex = 7; // Sounding key: G Major (pitch 7)
-    let activeCapo = 0;       // Physical capo fret 0..7
-    let chordsVisible = true;
+              <!-- App Preview Card: Tagalog Reading #1 (raw_content/Tagalog Responsive Readings.md) -->
+              <div class="lg:col-span-7 bg-[#efece4] rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+                <div class="h-1 bg-secondary-fixed w-full"></div>
+                <div class="p-5 sm:p-6">
+                  <!-- Header Row -->
+                  <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-outline-variant/60">
+                    <span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-badge text-label-badge uppercase">Tugunang Pagbasa Bilang 1</span>
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-label-badge text-label-badge text-on-surface-variant uppercase mr-1">Text Size</span>
+                      <span class="px-2 py-0.5 rounded bg-[#e5e0d5] text-primary font-label-badge text-label-badge">A-</span>
+                      <span class="px-2 py-0.5 rounded bg-surface-container-lowest text-primary font-label-badge text-label-badge border border-outline-variant">19px</span>
+                      <span class="px-2 py-0.5 rounded bg-[#e5e0d5] text-primary font-label-badge text-label-badge">A+</span>
+                    </div>
+                  </div>
 
-    // Harmonic interval offsets for Hymn score (in semitones relative to tonic key)
-    const scoreHarmonics = [
-      { id: 'c1', interval: 0, isMinor: false }, // G
-      { id: 'c2', interval: 9, isMinor: true },  // Em
-      { id: 'c3', interval: 5, isMinor: false }, // C
-      { id: 'c4', interval: 7, isMinor: false }, // D
-      { id: 'c5', interval: 0, isMinor: false }, // G
-      { id: 'c6', interval: 0, isMinor: false }, // G
-      { id: 'c7', interval: 9, isMinor: true },  // Em
-      { id: 'c8', interval: 5, isMinor: false }, // C
-      { id: 'c9', interval: 7, isMinor: false }, // D
-      { id: 'c10', interval: 0, isMinor: false } // G
+                  <!-- Title & Scripture Reference -->
+                  <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-11 h-12 flex items-center justify-center shrink-0">
+                        <span class="font-display-lg font-bold text-[32px] leading-none text-primary">1</span>
+                      </div>
+                      <h4 class="font-headline-title-mobile sm:font-headline-title sm:text-headline-title text-primary">Ang Daan Ng Buhay</h4>
+                    </div>
+                    <span class="px-3 py-1 rounded-lg bg-[#e5e0d5] text-on-secondary-container font-label-ui text-label-ui font-semibold">Awit 1:1-6</span>
+                  </div>
+
+                  <!-- Responsive Lines (Verbatim Reading #1) -->
+                  <div class="mt-5 space-y-4">
+                    <p class="font-body-stanza-bold text-[16px] sm:text-[17px] leading-relaxed text-[#1e2429] text-left">
+                      Mapalad ang tao na hindi lumalakad sa payo ng masama,
+                    </p>
+                    <p class="font-label-ui text-[15px] leading-relaxed text-[#9a792f] text-right pl-6">
+                      Ni tumatayo man sa daan ng mga makasalanan, Ni nauupo man sa upuan ng mga manglilibak.
+                    </p>
+                    <p class="font-body-stanza-bold text-[16px] sm:text-[17px] leading-relaxed text-[#1e2429] text-left">
+                      Kundi ang kanyang kasayahan ay nasa kautusan ng Panginoon;
+                    </p>
+                    <p class="font-label-ui text-[15px] leading-relaxed text-[#9a792f] text-right pl-6">
+                      At sa kautusan niya nagbubulay-bulay siya araw at gabi.
+                    </p>
+                    <p class="font-body-stanza-bold text-[16px] sm:text-[17px] leading-relaxed text-[#1e2429] text-left">
+                      Sapagka&rsquo;t nalalaman ng Panginoon ang lakad ng mga matuwid:
+                    </p>
+                    <p class="font-headline-title-mobile text-[16px] font-bold italic text-[#7a5e1b] text-center pt-2 border-t border-outline-variant/60">
+                      Nguni&rsquo;t ang lakad ng masama ay mapapahamak.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 3: WESTMINSTER SHORTER CATECHISM SHOWCASE -->
+      <section class="w-full px-4 sm:px-6 lg:px-12 py-20 bg-surface scroll-mt-20" id="catechism">
+        <div class="max-w-7xl mx-auto">
+          <div class="flex flex-col items-center text-center max-w-3xl mx-auto mb-14">
+            <span class="font-subheading-meter text-subheading-meter text-secondary uppercase font-semibold tracking-widest">Module 03 &bull; Reformed Confessional Standard</span>
+            <h2 class="font-display-lg-mobile sm:font-display-lg sm:text-display-lg text-primary mt-2">Westminster Shorter Catechism</h2>
+            <p class="font-body-reading text-body-reading text-on-surface-variant mt-4">
+              All 107 English and 107 Tagalog Questions &amp; Answers with collapsible Scripture proofs, instant language switching, and clean numeric search (<code class="font-mono text-[14px]">1</code>, <code class="font-mono text-[14px]">Q1</code>, <code class="font-mono text-[14px]">T1</code>).
+            </p>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-2xl p-6 sm:p-8 lg:p-12 shadow-md">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <!-- Interactive Bilingual Catechism Preview Card (EN/TL Toggle) -->
+              <div id="catechismPreviewCard" class="lg:col-span-7 bg-surface rounded-xl border border-outline-variant overflow-hidden shadow-sm order-2 lg:order-1 transition-colors">
+                <div id="catechismTopBar" class="h-1 bg-primary w-full transition-colors"></div>
+                <div class="p-5 sm:p-6">
+                  <!-- AppBar with GUARD-009 Segmented English | Tagalog Pill -->
+                  <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-outline-variant/60">
+                    <span id="catechismHeaderTitle" class="font-label-ui text-label-ui font-semibold text-primary">Westminster Shorter Catechism</span>
+                    <div class="inline-flex items-center p-0.5 rounded-full bg-surface-container" role="tablist" aria-label="Catechism preview language">
+                      <button type="button" id="catBtnEn" onclick="setCatechismLang('en')" class="px-3 py-1 rounded-full bg-primary text-on-primary font-label-badge text-label-badge transition-colors">English</button>
+                      <button type="button" id="catBtnTl" onclick="setCatechismLang('tl')" class="px-3 py-1 rounded-full text-on-surface-variant hover:text-on-surface font-label-badge text-label-badge transition-colors">Tagalog</button>
+                    </div>
+                  </div>
+
+                  <!-- Optional Tagalog Review Banner (visible when TL active) -->
+                  <div id="catechismTlNotice" class="hidden mt-4 p-3 rounded-lg bg-secondary-container/80 border border-secondary-fixed/40 flex items-center gap-2 text-on-secondary-container font-caption-meta text-caption-meta">
+                    <span class="material-symbols-outlined text-[16px] shrink-0">info</span>
+                    <span>Paunawa: Ang salin sa Tagalog ay kasalukuyang sinusuri pa.</span>
+                  </div>
+
+                  <!-- Q1 Header: GUARD-009 Plain Bold 32px Space Grotesk Number (no box, no Q prefix) -->
+                  <div class="mt-4 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-11 h-12 flex items-center justify-center shrink-0">
+                        <span class="font-display-lg font-bold text-[32px] leading-none text-primary">1</span>
+                      </div>
+                      <span id="catechismBadge" class="px-3 py-1 rounded-full bg-primary-fixed text-primary font-label-badge text-label-badge uppercase">Question 1</span>
+                    </div>
+                    <span class="font-caption-meta text-caption-meta text-on-surface-variant">18px &bull; 12px&ndash;28px</span>
+                  </div>
+
+                  <!-- Question & Answer Body -->
+                  <div class="mt-4 p-5 rounded-xl bg-surface-container-lowest border border-outline-variant space-y-4">
+                    <div>
+                      <span id="catechismQLabel" class="font-label-badge text-label-badge uppercase tracking-wider text-secondary block">QUESTION</span>
+                      <p id="catechismQText" class="font-headline-title-mobile text-headline-title-mobile text-primary mt-1">
+                        What is the chief end of man?
+                      </p>
+                    </div>
+                    <div class="pt-3 border-t border-outline-variant/60">
+                      <span id="catechismALabel" class="font-label-badge text-label-badge uppercase tracking-wider text-secondary block">ANSWER</span>
+                      <p id="catechismAText" class="font-body-stanza text-[18px] leading-relaxed text-on-surface mt-1">
+                        Man&rsquo;s chief end is to glorify God, and to enjoy him for ever.
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Collapsible Scripture Proofs (collapsed by default) -->
+                  <details class="mt-4 rounded-xl bg-surface-container-low border border-outline-variant px-4 py-3 group">
+                    <summary class="cursor-pointer list-none flex items-center justify-between font-label-ui text-label-ui font-semibold text-primary">
+                      <span id="catechismProofsSummary" class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[18px] text-secondary">menu_book</span>
+                        <span>Scripture Proofs</span>
+                      </span>
+                      <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-open:rotate-180 transition-transform">expand_more</span>
+                    </summary>
+                    <p class="mt-2 pt-2 border-t border-outline-variant/60 font-caption-meta text-caption-meta text-on-surface-variant">
+                      (1 Cor. 10:31; Rom. 11:36; Ps. 73:25-28)
+                    </p>
+                  </details>
+                </div>
+              </div>
+
+              <!-- Narrative Column -->
+              <div class="lg:col-span-5 flex flex-col order-1 lg:order-2">
+                <div class="flex items-center gap-3 flex-wrap">
+                  <span class="px-3 py-1 rounded-full bg-primary-fixed text-primary font-label-badge text-label-badge uppercase">107 EN &bull; 107 TL Q&amp;As</span>
+                  <span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-badge text-label-badge uppercase">12px&ndash;28px Text</span>
+                </div>
+                <h3 class="font-headline-title text-headline-title text-primary mt-4">Confessional Study in Both Languages</h3>
+                <p class="font-body-reading text-body-reading text-on-surface-variant mt-3">
+                  Switch seamlessly between English and Tagalog on any question using the segmented <strong class="text-primary font-semibold">English | Tagalog</strong> pill. Try clicking the toggle on the preview card to compare Q1 in both languages.
+                </p>
+                <ul class="mt-6 space-y-3 font-label-ui text-label-ui text-on-surface">
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Collapsible <strong class="text-primary font-semibold">Scripture Proofs</strong> drawer keeps reading uncluttered during liturgy or study.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Fast lookup by number or prefix (<code class="font-mono text-[13px]">1</code>, <code class="font-mono text-[13px]">Q1</code>, <code class="font-mono text-[13px]">T1</code>) plus full-text search across questions and answers.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Plain bold <strong class="text-primary font-semibold">Space Grotesk</strong> numbering without pill clutter or <code class="font-mono text-[13px]">Q</code> prefixes.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KEY FEATURES SECTION (2x2 Grid) -->
+      <section class="w-full px-4 sm:px-6 lg:px-12 py-20 bg-surface-container-low scroll-mt-20" id="features">
+        <div class="max-w-7xl mx-auto">
+          <div class="flex flex-col items-center text-center max-w-3xl mx-auto mb-16">
+            <span class="font-subheading-meter text-subheading-meter text-secondary uppercase font-semibold tracking-widest">Thoughtful Liturgical Architecture</span>
+            <h2 class="font-display-lg-mobile sm:font-display-lg sm:text-display-lg text-primary mt-2">Crafted for Sanctuary Solemnity &amp; Platform Readiness</h2>
+            <p class="font-body-reading text-body-reading text-on-surface-variant mt-4">
+              Every screen, toggle, and musical notation is tailored for Reformed and Presbyterian services—combining faithful text preservation with practical tools for congregants and worship musicians.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- CARD A: Unified Bilingual Catalog -->
+            <div class="bg-surface-container-lowest rounded-xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 flex-wrap">
+                  <h3 class="font-headline-title text-headline-title text-primary">Unified Bilingual Worship Catalog</h3>
+                  <span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-badge text-label-badge font-bold uppercase">3 Modules</span>
+                </div>
+                <p class="font-body-reading text-body-reading text-on-surface-variant mt-4">
+                  Seamless 1-tap switching across 173 English &amp; 115 Tagalog hymns, 57 Tagalog Responsive Readings, and 107 English &amp; 107 Tagalog Westminster Shorter Catechism Q&amp;As.
+                </p>
+                <ul class="mt-6 space-y-3 font-label-ui text-label-ui text-on-surface">
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Exact matching hymn numbering where parallel English and Tagalog translations exist (115 paired hymns).</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+                    <span>100% ChordPro markup across all 288 hymn texts (11,225 validated chords).</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Clear bilingual <strong class="text-primary font-semibold">EN / TL</strong> indicators plus a standalone <strong class="text-tertiary font-semibold">EN ONLY</strong> badge for the 58 English-only hymns.</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="mt-8 pt-4 bg-surface-container-low p-4 rounded-lg flex flex-wrap items-center justify-between gap-2">
+                <span class="font-caption-meta text-caption-meta text-on-surface-variant">Bundled locally in SQLite on device</span>
+                <span class="font-label-badge text-label-badge font-bold text-primary">288 Hymns &bull; 57 Readings &bull; 107 Q&amp;As</span>
+              </div>
+            </div>
+
+            <!-- CARD B: 100% Offline & Instant Search -->
+            <div class="bg-surface-container-lowest rounded-xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 flex-wrap">
+                  <h3 class="font-headline-title text-headline-title text-primary">100% Offline &amp; Instant Search</h3>
+                  <span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-badge text-label-badge font-bold uppercase">Zero Latency</span>
+                </div>
+                <p class="font-body-reading text-body-reading text-on-surface-variant mt-4">
+                  Sanctuaries often have weak cellular signals. All hymns, responsive readings, catechism Q&amp;As, and tonic cues work completely offline without accounts or cloud dependencies.
+                </p>
+                <ul class="mt-6 space-y-3 font-label-ui text-label-ui text-on-surface">
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Exact-number jumping across Hymns, Readings, and Catechism (<code class="font-mono text-[13px]">1</code>, <code class="font-mono text-[13px]">Q1</code>, <code class="font-mono text-[13px]">T1</code>).</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Diacritic-insensitive full-text lyric, title, and Scripture lookup.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Optional anonymous in-app issue reporting with offline Copy Report fallback.</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="mt-8 pt-4 bg-surface-container-low p-4 rounded-lg flex flex-wrap items-center justify-between gap-2">
+                <span class="font-caption-meta text-caption-meta text-on-surface-variant">Local SQLite search response</span>
+                <span class="font-label-badge text-label-badge font-bold text-secondary">&lt; 15 milliseconds</span>
+              </div>
+            </div>
+
+            <!-- CARD C: Musician's Chord Workbench -->
+            <div class="bg-surface-container-lowest rounded-xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 flex-wrap">
+                  <h3 class="font-headline-title text-headline-title text-primary">Musician&rsquo;s Chord Workbench</h3>
+                  <span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-badge text-label-badge font-bold uppercase">Guitar &amp; Keys</span>
+                </div>
+                <p class="font-body-reading text-body-reading text-on-surface-variant mt-4">
+                  Equip worship leaders, guitarists, and pianists with adaptive lead-sheet tools built directly on top of liturgical hymnody.
+                </p>
+                <ul class="mt-6 space-y-3 font-label-ui text-label-ui text-on-surface">
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Dynamic real-time transposition with single-tap semitone steppers (-1 / +1), remembered per hymn.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Intelligent Capo 0&ndash;7 calculator matching CAGED open fretboard fingerings.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Instant font scaling (<strong class="text-primary font-semibold">12px&ndash;28px</strong>) across all readers &amp; 1-tap chord hide mode for congregation.</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="mt-8 pt-4 bg-surface-container-low p-4 rounded-lg flex flex-wrap items-center justify-between gap-2">
+                <span class="font-caption-meta text-caption-meta text-on-surface-variant">Chord standard format</span>
+                <span class="font-label-badge text-label-badge font-bold text-primary">100% ChordPro Embedded</span>
+              </div>
+            </div>
+
+            <!-- CARD D: Tonic Key Pitch Cue -->
+            <div class="bg-surface-container-lowest rounded-xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 flex-wrap">
+                  <h3 class="font-headline-title text-headline-title text-primary">Tonic Key Pitch Cue</h3>
+                  <span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-badge text-label-badge font-bold uppercase">A Cappella</span>
+                </div>
+                <p class="font-body-reading text-body-reading text-on-surface-variant mt-4">
+                  Never start congregational praise on an uncomfortably high or muddy octave. An integrated digital pitch pipe gives a pure reference tone in the hymn&rsquo;s active key.
+                </p>
+                <ul class="mt-6 space-y-3 font-label-ui text-label-ui text-on-surface">
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Tap &ldquo;[&sung; Key Cue]&rdquo; for a crisp 2-second octave-4 tonic tone before singing.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Automatically tracks your transposed key, with an optional independent key picker.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Ideal for song leaders, church choirs, and chapels singing a cappella.</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="mt-8 pt-4 bg-surface-container-low p-4 rounded-lg flex flex-wrap items-center justify-between gap-2">
+                <span class="font-caption-meta text-caption-meta text-on-surface-variant">Pitch generation</span>
+                <span class="font-label-badge text-label-badge font-bold text-secondary">Bundled Offline Audio Cues</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MUSICIAN'S INTERACTIVE WORKBENCH FEATURE SPOTLIGHT -->
+      <section class="w-full px-4 sm:px-6 lg:px-12 py-20 bg-surface" id="workbench">
+        <div class="max-w-7xl mx-auto">
+          <div class="bg-surface-container-lowest rounded-2xl p-6 sm:p-8 lg:p-12 shadow-md">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div class="lg:col-span-5 flex flex-col">
+                <span class="font-subheading-meter text-subheading-meter text-secondary uppercase font-semibold">Musician Interactive Preview</span>
+                <h2 class="font-display-lg-mobile sm:font-display-lg sm:text-display-lg text-primary mt-2">Live Transposition &amp; Pitch Bench</h2>
+                <p class="font-body-reading text-body-reading text-on-surface-variant mt-4">
+                  Test how the chord engine behaves inside the app using Hymn #6 (<em>Praise to the Lord, the Almighty</em> in Key F). Shift the key, adjust the capo offset, choose a CAGED shape, or play the starting tonic pitch.
+                </p>
+                <div class="mt-8 p-4 rounded-xl bg-surface-container flex items-start gap-3">
+                  <span class="material-symbols-outlined text-primary text-[24px] mt-0.5 shrink-0">tips_and_updates</span>
+                  <div>
+                    <span class="font-label-ui text-label-ui font-bold text-on-surface">Organist &amp; Guitarist Alignment</span>
+                    <p class="font-caption-meta text-caption-meta text-on-surface-variant mt-1">
+                      When a capo is selected, chords display guitarist fingering shapes while tracking the true sounded concert key.
+                    </p>
+                  </div>
+                </div>
+                <!-- Pitch Waveform Demonstration -->
+                <div class="mt-6 flex flex-col gap-2">
+                  <span class="font-caption-meta text-caption-meta text-on-surface-variant uppercase font-medium">Acoustic Reference Tone Synthesizer</span>
+                  <div class="h-10 bg-surface-container rounded-lg px-4 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5 h-6">
+                      <div class="w-1 bg-secondary rounded-full animate-pulse h-4"></div>
+                      <div class="w-1 bg-secondary rounded-full animate-pulse h-6"></div>
+                      <div class="w-1 bg-secondary rounded-full animate-pulse h-3"></div>
+                      <div class="w-1 bg-secondary rounded-full animate-pulse h-5"></div>
+                      <div class="w-1 bg-secondary rounded-full animate-pulse h-2"></div>
+                      <div class="w-1 bg-secondary rounded-full animate-pulse h-6"></div>
+                      <div class="w-1 bg-secondary rounded-full animate-pulse h-4"></div>
+                    </div>
+                    <button type="button" class="px-3 py-1 rounded bg-secondary text-on-secondary font-label-badge text-label-badge flex items-center gap-1 hover:bg-secondary-fixed-dim transition-colors" id="pitchPipeBtn" onclick="simulatePitchCue()">
+                      <span class="material-symbols-outlined text-[14px]">volume_up</span>
+                      <span id="pitchBtnText">Sound Tone: F4</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Mockup Screen Component -->
+              <div class="lg:col-span-7 bg-surface rounded-xl p-4 sm:p-6 shadow-sm border border-outline-variant/70">
+                <!-- Interactive Workbench Toolbar -->
+                <div class="p-3 sm:p-4 rounded-xl bg-surface-container-high/60 flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-2">
+                    <span class="font-label-ui text-label-ui font-semibold text-primary">Pitch Key:</span>
+                    <button type="button" class="w-8 h-8 rounded-lg bg-surface hover:bg-surface-container-lowest flex items-center justify-center font-bold text-primary shadow-sm active:scale-95 transition-all" onclick="transposeDown()">-1</button>
+                    <span class="w-9 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center font-headline-title-mobile text-headline-title-mobile font-bold" id="activeKeyDisplay">F</span>
+                    <button type="button" class="w-8 h-8 rounded-lg bg-surface hover:bg-surface-container-lowest flex items-center justify-center font-bold text-primary shadow-sm active:scale-95 transition-all" onclick="transposeUp()">+1</button>
+                    <button type="button" class="text-caption-meta font-caption-meta text-on-surface-variant hover:text-primary underline ml-1" onclick="resetKey()">Reset</button>
+                  </div>
+                  <!-- Capo & CAGED Controls Group -->
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="font-caption-meta text-caption-meta text-on-surface-variant font-medium mr-1">Capo:</span>
+                    <div id="capoButtonGroup" class="flex items-center gap-1 flex-wrap">
+                      <button type="button" class="capo-btn px-2 py-0.5 rounded font-label-badge text-label-badge bg-primary text-on-primary" onclick="setCapo(0)">0</button>
+                      <button type="button" class="capo-btn px-2 py-0.5 rounded font-label-badge text-label-badge bg-surface text-on-surface hover:bg-surface-container" onclick="setCapo(1)">1</button>
+                      <button type="button" class="capo-btn px-2 py-0.5 rounded font-label-badge text-label-badge bg-surface text-on-surface hover:bg-surface-container" onclick="setCapo(2)">2</button>
+                      <button type="button" class="capo-btn px-2 py-0.5 rounded font-label-badge text-label-badge bg-surface text-on-surface hover:bg-surface-container" onclick="setCapo(3)">3</button>
+                      <button type="button" class="capo-btn px-2 py-0.5 rounded font-label-badge text-label-badge bg-surface text-on-surface hover:bg-surface-container" onclick="setCapo(4)">4</button>
+                      <button type="button" class="capo-btn px-2 py-0.5 rounded font-label-badge text-label-badge bg-surface text-on-surface hover:bg-surface-container" onclick="setCapo(5)">5</button>
+                      <button type="button" class="capo-btn px-2 py-0.5 rounded font-label-badge text-label-badge bg-surface text-on-surface hover:bg-surface-container" onclick="setCapo(6)">6</button>
+                      <button type="button" class="capo-btn px-2 py-0.5 rounded font-label-badge text-label-badge bg-surface text-on-surface hover:bg-surface-container" onclick="setCapo(7)">7</button>
+                    </div>
+                    <span class="font-caption-meta text-caption-meta text-on-surface-variant font-medium mx-1">| CAGED:</span>
+                    <div id="cagedButtonGroup" class="flex items-center gap-1">
+                      <button type="button" class="caged-btn px-2 py-0.5 rounded font-label-badge text-[11px] font-bold transition-all" data-shape="C" onclick="setCagedShape('C')">C</button>
+                      <button type="button" class="caged-btn px-2 py-0.5 rounded font-label-badge text-[11px] font-bold transition-all" data-shape="A" onclick="setCagedShape('A')">A</button>
+                      <button type="button" class="caged-btn px-2 py-0.5 rounded font-label-badge text-[11px] font-bold transition-all" data-shape="G" onclick="setCagedShape('G')">G</button>
+                      <button type="button" class="caged-btn px-2 py-0.5 rounded font-label-badge text-[11px] font-bold transition-all" data-shape="E" onclick="setCagedShape('E')">E</button>
+                      <button type="button" class="caged-btn px-2 py-0.5 rounded font-label-badge text-[11px] font-bold transition-all" data-shape="D" onclick="setCagedShape('D')">D</button>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" class="px-3 py-1.5 rounded-lg bg-secondary-container text-on-secondary-container font-label-badge text-label-badge font-bold flex items-center gap-1" id="toggleChordsBtn" onclick="toggleChords()">
+                      <span class="material-symbols-outlined text-[14px]">visibility</span>
+                      <span id="chordToggleText">Chords: ON</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Dynamic Lyrics Canvas (Verified Hymn #6: content/en/006.cho, Key F) -->
+                <div class="mt-5 p-4 sm:p-6 rounded-xl bg-surface-container-lowest transition-all" id="interactiveScoreCanvas">
+                  <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant/60">
+                    <span class="font-subheading-meter text-subheading-meter text-secondary uppercase font-semibold">Hymn #6: Praise to the Lord, the Almighty</span>
+                    <span class="font-caption-meta text-caption-meta text-primary font-medium" id="currentTuningBadge">Standard Tuning &bull; Key of F</span>
+                  </div>
+                  <div class="mt-4 font-body-stanza text-body-stanza text-on-surface space-y-4">
+                    <!-- Stanza Line 1: [F] Praise to the [C] Lord, the Al-[Dm] mighty, the [Bb] King of cre-[C] a-[F] tion! -->
+                    <div class="flex flex-wrap items-end gap-x-2 gap-y-2 leading-none">
+                      <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] font-bold text-primary leading-tight" id="c1">F</span><span class="text-[18px] leading-tight">Praise to the</span></div>
+                      <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] font-bold text-primary leading-tight" id="c2">C</span><span class="text-[18px] leading-tight">Lord, the Al-</span></div>
+                      <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] font-bold text-primary leading-tight" id="c3">Dm</span><span class="text-[18px] leading-tight">mighty, the</span></div>
+                      <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] font-bold text-primary leading-tight" id="c4">Bb</span><span class="text-[18px] leading-tight">King of cre-</span></div>
+                      <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] font-bold text-primary leading-tight" id="c5">C</span><span class="text-[18px] leading-tight">a-</span></div>
+                      <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] font-bold text-primary leading-tight" id="c6">F</span><span class="text-[18px] leading-tight">tion!</span></div>
+                    </div>
+                    <!-- Stanza Line 2: [F] O my soul, [C] praise Him, for [Dm] He is thy [Bb] health and sal-[C] va-[F] tion! -->
+                    <div class="flex flex-wrap items-end gap-x-2 gap-y-2 leading-none pt-2">
+                      <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] font-bold text-primary leading-tight" id="c7">F</span><span class="text-[18px] leading-tight">O my soul,</span></div>
+                      <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] font-bold text-primary leading-tight" id="c8">C</span><span class="text-[18px] leading-tight">praise Him, for</span></div>
+                      <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] font-bold text-primary leading-tight" id="c9">Dm</span><span class="text-[18px] leading-tight">He is thy</span></div>
+                      <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] font-bold text-primary leading-tight" id="c10">Bb</span><span class="text-[18px] leading-tight">health and sal-</span></div>
+                      <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] font-bold text-primary leading-tight" id="c11">C</span><span class="text-[18px] leading-tight">va-</span></div>
+                      <div class="inline-flex flex-col items-start"><span class="chord-pill text-[14px] font-bold text-primary leading-tight" id="c12">F</span><span class="text-[18px] leading-tight">tion!</span></div>
+                    </div>
+                  </div>
+                  <div class="mt-6 pt-3 border-t border-outline-variant/60 flex flex-wrap items-center justify-between gap-2 text-on-surface-variant font-caption-meta text-caption-meta">
+                    <span id="liveStatusNotice">Sounding Key: F Major &bull; Capo 0 (Concert Pitch)</span>
+                    <span class="text-secondary font-semibold">Tonic Starting Note</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW TO INSTALL ON ANDROID (3-STEP VISUAL PROCESS) -->
+      <section class="w-full px-4 sm:px-6 lg:px-12 py-20 bg-surface-container-low scroll-mt-20" id="installation-guide">
+        <div class="max-w-7xl mx-auto">
+          <div class="flex flex-col items-center text-center max-w-3xl mx-auto mb-16">
+            <span class="font-subheading-meter text-subheading-meter text-secondary uppercase font-semibold tracking-widest">Straightforward Direct Sideload</span>
+            <h2 class="font-display-lg-mobile sm:font-display-lg sm:text-display-lg text-primary mt-2">How to Install on Android in 3 Steps</h2>
+            <p class="font-body-reading text-body-reading text-on-surface-variant mt-4">
+              Because Presbyterian Hymns is an open-source church project distributed directly via GitHub Releases, you can install the APK with no app store account required—or use the <a class="text-primary font-semibold underline hover:text-primary-container" href="./app/">Web App</a> in any browser.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Step 1 -->
+            <div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col justify-between relative overflow-hidden">
+              <div class="absolute -top-3 -right-3 w-16 h-16 rounded-full bg-primary-fixed/30 flex items-center justify-center font-display-lg text-display-lg text-primary opacity-40">1</div>
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center text-on-primary mb-6 shadow-sm">
+                  <span class="material-symbols-outlined text-[26px]">download</span>
+                </div>
+                <span class="font-label-badge text-label-badge text-secondary font-bold uppercase tracking-wider">Step 01</span>
+                <h3 class="font-headline-title text-headline-title text-primary mt-1">Download the APK</h3>
+                <p class="font-body-reading text-body-reading text-on-surface-variant mt-3">
+                  Tap <strong class="text-primary font-medium">Download APK</strong> on your Android phone or tablet. The package is compact (<span class="release-size">~20 MB</span>) and downloads in seconds on a standard connection.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 bg-surface-container-low p-3 rounded-lg flex items-center gap-2">
+                <span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+                <span class="font-caption-meta text-caption-meta text-on-surface">File: <code class="font-mono text-primary font-bold">presby-hymns.apk</code></span>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col justify-between relative overflow-hidden">
+              <div class="absolute -top-3 -right-3 w-16 h-16 rounded-full bg-secondary-fixed/40 flex items-center justify-center font-display-lg text-display-lg text-secondary opacity-40">2</div>
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center text-on-secondary mb-6 shadow-sm">
+                  <span class="material-symbols-outlined text-[26px]">security</span>
+                </div>
+                <span class="font-label-badge text-label-badge text-secondary font-bold uppercase tracking-wider">Step 02</span>
+                <h3 class="font-headline-title text-headline-title text-primary mt-1">Allow Installation</h3>
+                <p class="font-body-reading text-body-reading text-on-surface-variant mt-3">
+                  When prompted by Chrome or your Files app with the standard Android security banner, tap <strong class="text-on-surface font-semibold">Settings</strong> and toggle on <strong class="text-primary font-semibold">&ldquo;Allow from this source&rdquo;</strong>.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 bg-surface-container-low p-3 rounded-lg flex items-center gap-2">
+                <span class="material-symbols-outlined text-secondary text-[18px]">lock_open</span>
+                <span class="font-caption-meta text-caption-meta text-on-surface">Standard Android security confirmation</span>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col justify-between relative overflow-hidden">
+              <div class="absolute -top-3 -right-3 w-16 h-16 rounded-full bg-tertiary-fixed/40 flex items-center justify-center font-display-lg text-display-lg text-tertiary opacity-40">3</div>
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-tertiary flex items-center justify-center text-on-tertiary mb-6 shadow-sm">
+                  <span class="material-symbols-outlined text-[26px]">church</span>
+                </div>
+                <span class="font-label-badge text-label-badge text-secondary font-bold uppercase tracking-wider">Step 03</span>
+                <h3 class="font-headline-title text-headline-title text-primary mt-1">Install &amp; Worship</h3>
+                <p class="font-body-reading text-body-reading text-on-surface-variant mt-3">
+                  Tap <strong class="text-primary font-semibold">Install</strong> and then Open. Hymns, Responsive Readings, and the Westminster Shorter Catechism are immediately ready offline—with zero login required.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 bg-surface-container-low p-3 rounded-lg flex items-center gap-2">
+                <span class="material-symbols-outlined text-secondary text-[18px]">favorite</span>
+                <span class="font-caption-meta text-caption-meta text-on-surface">100% offline core in every sanctuary service</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Permissions & Compatibility Subtext Card -->
+          <div class="mt-10 p-5 rounded-xl bg-surface-container flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-3">
+              <span class="material-symbols-outlined text-secondary text-[24px] shrink-0 mt-0.5 sm:mt-0">android</span>
+              <span class="font-body-reading text-body-reading text-on-surface">
+                Compatible with <strong>Android 7.0+</strong>. The core catalog and worship features operate <strong>100% offline</strong> with <strong>zero dangerous Android permissions</strong> (no location, contacts, or microphone); standard <code class="font-mono text-[13px] text-primary">INTERNET</code> permission is requested solely for <strong>optional anonymous in-app issue/error reporting</strong>.
+              </span>
+            </div>
+            <a class="whitespace-nowrap px-4 py-2 rounded-lg bg-primary text-on-primary font-label-ui text-label-ui hover:bg-primary-container transition-colors shadow-sm shrink-0" href="#download-box">
+              Get APK Now
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- TECHNICAL SPECIFICATIONS BAR -->
+      <section class="w-full px-4 sm:px-6 lg:px-12 py-16 bg-surface-container-high/40 scroll-mt-20" id="specifications">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-center mb-10">
+            <span class="font-subheading-meter text-subheading-meter text-secondary uppercase font-semibold">Engineered For Sanctuary Endurance</span>
+            <h2 class="font-headline-title text-headline-title text-primary mt-1">Non-Functional &amp; Architecture Specifications</h2>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col items-center text-center">
+              <span class="material-symbols-outlined text-[32px] text-primary mb-2">package_2</span>
+              <span class="font-headline-title-mobile text-headline-title-mobile text-primary font-bold">Under 25MB APK</span>
+              <p class="font-caption-meta text-caption-meta text-on-surface-variant mt-2">
+                Lightweight native Android build alongside an instant no-install Web App for iOS and desktop browsers.
+              </p>
+            </div>
+            <div class="p-5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col items-center text-center">
+              <span class="material-symbols-outlined text-[32px] text-secondary mb-2">wifi_off</span>
+              <span class="font-headline-title-mobile text-headline-title-mobile text-primary font-bold">100% Offline Core</span>
+              <p class="font-caption-meta text-caption-meta text-on-surface-variant mt-2">
+                173 English &amp; 115 Tagalog hymns (100% ChordPro across all 288 texts), 57 Tagalog Responsive Readings, and 107 EN/TL Catechism Q&amp;As bundled locally.
+              </p>
+            </div>
+            <div class="p-5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col items-center text-center">
+              <span class="material-symbols-outlined text-[32px] text-tertiary mb-2">shield</span>
+              <span class="font-headline-title-mobile text-headline-title-mobile text-primary font-bold">Zero Tracking or Ads</span>
+              <p class="font-caption-meta text-caption-meta text-on-surface-variant mt-2">
+                No analytics, no ad SDKs, no accounts, and zero dangerous permissions—<code class="font-mono text-[11px]">INTERNET</code> is used only when you submit an optional anonymous report.
+              </p>
+            </div>
+            <div class="p-5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col items-center text-center">
+              <span class="material-symbols-outlined text-[32px] text-primary mb-2">speed</span>
+              <span class="font-headline-title-mobile text-headline-title-mobile text-primary font-bold">Readable &amp; Fast</span>
+              <p class="font-caption-meta text-caption-meta text-on-surface-variant mt-2">
+                12px&ndash;28px font scaling across all modules, screen wake-lock during worship, and instant SQLite search.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DOWNLOAD BOX CALL-TO-ACTION -->
+      <section class="w-full px-4 sm:px-6 lg:px-12 py-20 bg-surface scroll-mt-20" id="download-box">
+        <div class="max-w-4xl mx-auto rounded-2xl bg-primary text-on-primary p-6 sm:p-8 lg:p-12 border border-primary-container relative overflow-hidden text-center">
+          <span class="material-symbols-outlined absolute -bottom-10 -right-10 text-[220px] text-on-primary/5 select-none pointer-events-none" aria-hidden="true">menu_book</span>
+          <span class="px-3.5 py-1 rounded-full bg-secondary text-on-secondary font-label-badge text-label-badge uppercase tracking-wider inline-block">Official Release</span>
+          <h2 class="font-display-lg-mobile sm:font-display-lg sm:text-display-lg text-on-primary mt-4 tracking-tight">Begin Worshiping With Your Fellowship Today</h2>
+          <p class="font-body-reading text-body-reading text-primary-fixed mt-3 max-w-xl mx-auto">
+            Download Presbyterian Hymns <span class="release-tag">v0.4.0</span> for Android or open the Web App in any browser. Free, open source, and ready offline.
+          </p>
+
+          <!-- Co-Primary Download APK, Open Web App & All Releases Buttons -->
+          <div class="mt-8 max-w-3xl mx-auto w-full relative z-10">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full">
+              <a id="primary-download-btn" class="apk-download-btn w-full h-16 px-5 rounded-xl bg-secondary text-on-secondary hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-all shadow-md font-headline-title-mobile text-[16px] font-bold flex items-center justify-center gap-3 active:scale-95" href="https://github.com/James2898/presby-hymns/releases/latest/download/presby-hymns.apk">
+                <span class="material-symbols-outlined text-[24px]">download</span>
+                <span class="download-label flex flex-col items-start text-left leading-tight">
+                  <span>Download APK</span>
+                  <span class="text-[12px] font-normal opacity-90 font-caption-meta"><span class="release-tag">v0.4.0</span> &bull; <span class="release-size">~20 MB</span></span>
+                </span>
+              </a>
+
+              <a class="w-full h-16 px-5 rounded-xl bg-surface-container-lowest text-primary hover:bg-primary-fixed transition-all shadow-md font-headline-title-mobile text-[16px] font-bold flex items-center justify-center gap-3 active:scale-95" href="./app/">
+                <span class="material-symbols-outlined text-[24px]">open_in_browser</span>
+                <span class="flex flex-col items-start text-left leading-tight">
+                  <span>Open Web App</span>
+                  <span class="text-[12px] font-normal text-on-surface-variant font-caption-meta">iOS &amp; Any Browser</span>
+                </span>
+              </a>
+
+              <a class="w-full h-16 px-5 rounded-xl bg-on-primary/10 hover:bg-on-primary/20 text-on-primary border border-on-primary/20 font-headline-title-mobile text-[16px] font-semibold flex items-center justify-center gap-3 transition-colors active:scale-95" href="https://github.com/James2898/presby-hymns/releases" rel="noopener noreferrer" target="_blank">
+                <span class="material-symbols-outlined text-[24px]">history</span>
+                <span class="flex flex-col items-start text-left leading-tight">
+                  <span>All Releases</span>
+                  <span class="text-[12px] font-normal text-primary-fixed opacity-80 font-caption-meta">Changelogs &amp; APKs</span>
+                </span>
+              </a>
+            </div>
+
+            <p class="mt-4 font-caption-meta text-caption-meta text-primary-fixed/90">
+              On iPhone or iPad? Open the <a class="underline font-semibold text-on-primary" href="./app/">Web App</a> in Safari and use <strong>Share &rarr; Add to Home Screen</strong> for an app-like shortcut.
+            </p>
+
+            <!-- Inline Static SVG QR Code (Direct APK URL, 0 External Requests) -->
+            <div class="mt-6 flex items-center justify-center">
+              <div class="p-3.5 bg-white text-on-surface rounded-xl shadow-md flex items-center gap-4 text-left border border-white/20 max-w-full">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" width="88" height="88" shape-rendering="crispEdges" role="img" aria-label="QR code to download Presbyterian Hymns Android APK" class="rounded shrink-0"><rect width="45" height="45" fill="#ffffff"/><path fill="#1e2429" d="M4 4h7v1h-7zM15 4h1v1h-1zM17 4h2v1h-2zM22 4h6v1h-6zM32 4h1v1h-1zM34 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM15 5h1v1h-1zM18 5h5v1h-5zM24 5h1v1h-1zM29 5h1v1h-1zM31 5h2v1h-2zM34 5h1v1h-1zM40 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h1v1h-1zM16 6h2v1h-2zM19 6h1v1h-1zM22 6h1v1h-1zM25 6h1v1h-1zM27 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM34 6h1v1h-1zM36 6h3v1h-3zM40 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM27 7h1v1h-1zM29 7h2v1h-2zM34 7h1v1h-1zM36 7h3v1h-3zM40 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h4v1h-4zM21 8h1v1h-1zM23 8h6v1h-6zM32 8h1v1h-1zM34 8h1v1h-1zM36 8h3v1h-3zM40 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h4v1h-4zM19 9h1v1h-1zM24 9h2v1h-2zM30 9h2v1h-2zM34 9h1v1h-1zM40 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h7v1h-7zM12 11h1v1h-1zM14 11h1v1h-1zM16 11h2v1h-2zM20 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h2v1h-2zM32 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM13 12h1v1h-1zM18 12h2v1h-2zM21 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM28 12h3v1h-3zM34 12h5v1h-5zM5 13h2v1h-2zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM18 13h7v1h-7zM26 13h4v1h-4zM35 13h1v1h-1zM38 13h2v1h-2zM4 14h8v1h-8zM15 14h1v1h-1zM22 14h1v1h-1zM25 14h1v1h-1zM28 14h4v1h-4zM33 14h5v1h-5zM39 14h2v1h-2zM5 15h1v1h-1zM7 15h1v1h-1zM11 15h1v1h-1zM13 15h4v1h-4zM20 15h1v1h-1zM25 15h1v1h-1zM30 15h4v1h-4zM35 15h2v1h-2zM40 15h1v1h-1zM7 16h2v1h-2zM10 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM21 16h4v1h-4zM29 16h3v1h-3zM33 16h2v1h-2zM36 16h5v1h-5zM4 17h2v1h-2zM11 17h2v1h-2zM15 17h1v1h-1zM17 17h1v1h-1zM21 17h7v1h-7zM29 17h1v1h-1zM35 17h1v1h-1zM4 18h4v1h-4zM10 18h4v1h-4zM15 18h1v1h-1zM17 18h5v1h-5zM24 18h1v1h-1zM29 18h3v1h-3zM33 18h1v1h-1zM35 18h3v1h-3zM39 18h2v1h-2zM5 19h2v1h-2zM8 19h2v1h-2zM11 19h1v1h-1zM15 19h1v1h-1zM18 19h1v1h-1zM22 19h1v1h-1zM24 19h2v1h-2zM30 19h1v1h-1zM34 19h3v1h-3zM39 19h2v1h-2zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h2v1h-2zM13 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM26 20h1v1h-1zM28 20h7v1h-7zM36 20h1v1h-1zM38 20h3v1h-3zM5 21h1v1h-1zM7 21h2v1h-2zM11 21h3v1h-3zM15 21h5v1h-5zM21 21h1v1h-1zM23 21h2v1h-2zM27 21h1v1h-1zM29 21h2v1h-2zM32 21h1v1h-1zM39 21h1v1h-1zM6 22h1v1h-1zM9 22h3v1h-3zM13 22h2v1h-2zM16 22h5v1h-5zM24 22h2v1h-2zM30 22h3v1h-3zM35 22h2v1h-2zM39 22h2v1h-2zM4 23h2v1h-2zM7 23h1v1h-1zM11 23h2v1h-2zM14 23h2v1h-2zM24 23h3v1h-3zM28 23h1v1h-1zM30 23h1v1h-1zM33 23h2v1h-2zM40 23h1v1h-1zM5 24h2v1h-2zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h5v1h-5zM20 24h2v1h-2zM23 24h1v1h-1zM28 24h2v1h-2zM31 24h1v1h-1zM33 24h2v1h-2zM36 24h3v1h-3zM6 25h1v1h-1zM8 25h1v1h-1zM12 25h1v1h-1zM14 25h2v1h-2zM17 25h2v1h-2zM20 25h1v1h-1zM22 25h6v1h-6zM32 25h2v1h-2zM37 25h1v1h-1zM5 26h1v1h-1zM8 26h1v1h-1zM10 26h3v1h-3zM14 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM21 26h2v1h-2zM25 26h2v1h-2zM29 26h4v1h-4zM34 26h4v1h-4zM39 26h2v1h-2zM4 27h1v1h-1zM7 27h2v1h-2zM12 27h2v1h-2zM15 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM25 27h2v1h-2zM30 27h7v1h-7zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h3v1h-3zM12 28h3v1h-3zM17 28h2v1h-2zM21 28h2v1h-2zM26 28h11v1h-11zM38 28h1v1h-1zM40 28h1v1h-1zM4 29h4v1h-4zM9 29h1v1h-1zM13 29h3v1h-3zM17 29h2v1h-2zM20 29h4v1h-4zM26 29h2v1h-2zM29 29h1v1h-1zM32 29h2v1h-2zM35 29h1v1h-1zM37 29h1v1h-1zM4 30h1v1h-1zM8 30h3v1h-3zM12 30h4v1h-4zM17 30h1v1h-1zM19 30h1v1h-1zM22 30h1v1h-1zM24 30h2v1h-2zM29 30h7v1h-7zM39 30h2v1h-2zM4 31h1v1h-1zM6 31h3v1h-3zM11 31h2v1h-2zM14 31h1v1h-1zM16 31h2v1h-2zM19 31h1v1h-1zM22 31h1v1h-1zM25 31h1v1h-1zM27 31h1v1h-1zM30 31h3v1h-3zM34 31h2v1h-2zM39 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM8 32h7v1h-7zM16 32h1v1h-1zM18 32h2v1h-2zM21 32h1v1h-1zM23 32h2v1h-2zM27 32h2v1h-2zM30 32h7v1h-7zM38 32h1v1h-1zM40 32h1v1h-1zM12 33h6v1h-6zM20 33h2v1h-2zM23 33h3v1h-3zM27 33h1v1h-1zM29 33h1v1h-1zM32 33h1v1h-1zM36 33h2v1h-2zM39 33h1v1h-1zM4 34h7v1h-7zM19 34h3v1h-3zM29 34h2v1h-2zM32 34h1v1h-1zM34 34h1v1h-1zM36 34h1v1h-1zM38 34h3v1h-3zM4 35h1v1h-1zM10 35h1v1h-1zM12 35h1v1h-1zM14 35h1v1h-1zM16 35h2v1h-2zM19 35h2v1h-2zM22 35h1v1h-1zM25 35h2v1h-2zM28 35h1v1h-1zM32 35h1v1h-1zM36 35h2v1h-2zM39 35h1v1h-1zM4 36h1v1h-1zM6 36h3v1h-3zM10 36h1v1h-1zM12 36h1v1h-1zM14 36h3v1h-3zM18 36h1v1h-1zM20 36h2v1h-2zM24 36h1v1h-1zM26 36h1v1h-1zM28 36h9v1h-9zM38 36h2v1h-2zM4 37h1v1h-1zM6 37h3v1h-3zM10 37h1v1h-1zM12 37h1v1h-1zM15 37h2v1h-2zM20 37h5v1h-5zM27 37h1v1h-1zM29 37h1v1h-1zM31 37h1v1h-1zM33 37h2v1h-2zM36 37h2v1h-2zM39 37h2v1h-2zM4 38h1v1h-1zM6 38h3v1h-3zM10 38h1v1h-1zM12 38h1v1h-1zM14 38h1v1h-1zM17 38h4v1h-4zM22 38h1v1h-1zM26 38h1v1h-1zM28 38h2v1h-2zM31 38h2v1h-2zM38 38h3v1h-3zM4 39h1v1h-1zM10 39h1v1h-1zM13 39h2v1h-2zM18 39h2v1h-2zM23 39h1v1h-1zM25 39h2v1h-2zM31 39h4v1h-4zM36 39h1v1h-1zM40 39h1v1h-1zM4 40h7v1h-7zM12 40h4v1h-4zM18 40h2v1h-2zM21 40h1v1h-1zM24 40h1v1h-1zM26 40h5v1h-5zM34 40h1v1h-1zM36 40h5v1h-5z"/></svg>
+                <div class="flex flex-col">
+                  <span class="font-label-ui text-[13px] font-bold text-primary uppercase tracking-wide">Scan to Download APK</span>
+                  <span class="font-caption-meta text-[12px] text-on-surface-variant max-w-[180px] leading-snug mt-0.5">Scan with your Android camera to download the latest APK directly.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-on-primary/10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-caption-meta font-caption-meta text-primary-fixed/85 relative z-10">
+            <span>Package: <code class="font-mono text-on-primary">com.badzbordz.presby_hymns</code></span>
+            <span class="hidden sm:inline">&bull;</span>
+            <span>Android 7.0+ &amp; Web App</span>
+            <span class="hidden sm:inline">&bull;</span>
+            <span>Distribution: Internal Church Fellowship</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ & FEEDBACK SECTION -->
+      <section class="w-full px-4 sm:px-6 lg:px-12 py-20 bg-surface-container-low">
+        <div class="max-w-5xl mx-auto">
+          <div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-16">
+            <span class="font-subheading-meter text-subheading-meter text-secondary uppercase font-semibold">Sanctuary Stewardship</span>
+            <h2 class="font-display-lg-mobile sm:font-display-lg sm:text-display-lg text-primary mt-2">Frequently Asked Questions</h2>
+            <p class="font-body-reading text-body-reading text-on-surface-variant mt-3">
+              Presbyterian Hymns is maintained for churches, choirs, youth fellowships, and presbyteries.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-6 rounded-xl bg-surface-container-lowest shadow-sm">
+              <h3 class="font-headline-title-mobile text-headline-title-mobile text-primary font-bold">Why is this distributed as an APK and Web App?</h3>
+              <p class="font-body-reading text-body-reading text-on-surface-variant mt-2.5">
+                Hosting directly via GitHub Releases and GitHub Pages delivers free, immediate updates for Android, iOS, and desktop browsers without store fees or mandatory account logins.
+              </p>
+            </div>
+            <div class="p-6 rounded-xl bg-surface-container-lowest shadow-sm">
+              <h3 class="font-headline-title-mobile text-headline-title-mobile text-primary font-bold">How are the English and Tagalog catalogs structured?</h3>
+              <p class="font-body-reading text-body-reading text-on-surface-variant mt-2.5">
+                The app includes 173 English and 115 Tagalog hymns (115 paired under matching numbers, 58 marked <strong>EN ONLY</strong>), 57 Tagalog Responsive Readings, and 107 English &amp; 107 Tagalog Westminster Shorter Catechism Q&amp;As.
+              </p>
+            </div>
+            <div class="p-6 rounded-xl bg-surface-container-lowest shadow-sm">
+              <h3 class="font-headline-title-mobile text-headline-title-mobile text-primary font-bold">Can church guitarists customize chord voicings?</h3>
+              <p class="font-body-reading text-body-reading text-on-surface-variant mt-2.5">
+                Yes. Every hymn includes ChordPro markup with live transposition (-1 / +1), Capo 0&ndash;7 with CAGED shortcuts, 12px&ndash;28px font scaling, and a 1-tap toggle to hide chords for congregational reading.
+              </p>
+            </div>
+            <div class="p-6 rounded-xl bg-surface-container-lowest shadow-sm">
+              <h3 class="font-headline-title-mobile text-headline-title-mobile text-primary font-bold">How can I report a typo, chord fix, or translation issue?</h3>
+              <p class="font-body-reading text-body-reading text-on-surface-variant mt-2.5">
+                Use the anonymous <strong>Report a problem</strong> option inside any reader screen (or on Home) in the <a class="text-primary font-semibold underline" href="./app/">Web App</a> / Android APK, or open an issue on <a class="text-primary font-semibold underline" href="https://github.com/James2898/presby-hymns/issues" rel="noopener noreferrer" target="_blank">GitHub Issues</a>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Feedback Banner -->
+          <div class="mt-12 p-6 sm:p-8 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-on-secondary-container shrink-0">
+                <span class="material-symbols-outlined text-[26px]">groups</span>
+              </div>
+              <div>
+                <h4 class="font-headline-title-mobile text-headline-title-mobile text-primary font-bold">Report Corrections &amp; Feedback</h4>
+                <p class="font-body-reading text-body-reading text-on-surface-variant mt-1">
+                  Notice a lyric typo, chord misalignment, or catechism translation note? Submit anonymously in-app or via GitHub Issues.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <a class="px-5 py-3 rounded-xl bg-primary text-on-primary font-label-ui text-label-ui hover:bg-primary-container transition-colors shadow-sm flex items-center gap-2" href="./app/">
+                <span class="material-symbols-outlined text-[18px]">feedback</span>
+                <span>Report in Web App</span>
+              </a>
+              <a class="px-5 py-3 rounded-xl bg-surface-container text-primary font-label-ui text-label-ui hover:bg-surface-container-high transition-colors flex items-center gap-2" href="https://github.com/James2898/presby-hymns/issues" rel="noopener noreferrer" target="_blank">
+                <span class="material-symbols-outlined text-[18px]">bug_report</span>
+                <span>GitHub Issues</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ON-PAGE LITURGICAL TEXT SOURCES & LICENSE ATTRIBUTION -->
+      <section class="w-full px-4 sm:px-6 lg:px-12 py-14 bg-surface scroll-mt-20" id="sources-license">
+        <div class="max-w-5xl mx-auto rounded-xl bg-surface-container-lowest border border-outline-variant p-6 sm:p-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-outline-variant/60">
+            <div>
+              <span class="font-subheading-meter text-subheading-meter text-secondary uppercase font-semibold tracking-widest">Attribution &amp; Ministry Stewardship</span>
+              <h2 class="font-headline-title text-headline-title text-primary mt-1">Liturgical Text Sources &amp; Ministry Use</h2>
+            </div>
+            <a class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-surface-container-low text-primary hover:bg-surface-container font-label-ui text-label-ui transition-colors shrink-0" href="https://github.com/James2898/presby-hymns/blob/main/README.md#license--ministry-use" rel="noopener noreferrer" target="_blank">
+              <span>View README Ministry Notice</span>
+              <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+            </a>
+          </div>
+          <div class="mt-4 space-y-3 font-body-reading text-body-reading text-on-surface-variant">
+            <p>
+              Presbyterian Hymns is prepared for internal congregational worship and church ministry use. All hymn texts, melodies, and translations belong to their respective copyright holders and historical public-domain traditions.
+            </p>
+            <p>
+              Scripture readings in <em>Tugunang Pagbasa</em> and the <em>Westminster Shorter Catechism</em> (1647) are presented for devotional and liturgical use; the Tagalog Shorter Catechism translation is marked in-app as under ongoing review (<em>kasalukuyang sinusuri pa</em>).
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="w-full bg-surface-container-low border-t border-outline-variant/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+        <div class="md:col-span-5 flex flex-col gap-4">
+          <div class="flex items-center gap-3">
+            <img src="./favicon.png" alt="Presbyterian Hymns" width="36" height="36" class="w-9 h-9 rounded-lg shadow-sm">
+            <span class="font-headline-title text-headline-title text-primary">Presbyterian Hymns</span>
+          </div>
+          <p class="font-body-reading text-body-reading text-on-surface-variant max-w-md">
+            A reverent, offline-first bilingual Presbyterian &amp; Reformed worship companion spanning Hymns, Tagalog Responsive Readings, and the Westminster Shorter Catechism. Free, open source, and hosted via GitHub Pages.
+          </p>
+          <div class="flex flex-wrap items-center gap-2 pt-2">
+            <span class="px-2.5 py-1 rounded bg-secondary-container text-on-secondary-container font-label-badge text-label-badge uppercase tracking-wider">Bilingual EN / TL</span>
+            <span class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant font-label-badge text-label-badge uppercase tracking-wider">Offline Core</span>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-3">
+          <span class="font-subheading-meter text-subheading-meter text-secondary uppercase font-semibold">Explore</span>
+          <ul class="flex flex-col gap-2.5 font-label-ui text-label-ui text-on-surface-variant">
+            <li><a class="hover:text-primary transition-colors" href="#hymns">Hymns (173 EN / 115 TL)</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#readings">Tugunang Pagbasa (57)</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#catechism">Shorter Catechism (107)</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#features">Features Overview</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#installation-guide">Installation Guide</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#specifications">Specifications</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-3">
+          <span class="font-subheading-meter text-subheading-meter text-secondary uppercase font-semibold">Project Stewardship</span>
+          <ul class="flex flex-col gap-2.5 font-label-ui text-label-ui text-on-surface-variant">
+            <li>
+              <a class="hover:text-primary transition-colors flex items-center gap-1.5" href="https://github.com/James2898/presby-hymns" rel="noopener noreferrer" target="_blank">
+                <span>GitHub Repository</span>
+                <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+              </a>
+            </li>
+            <li>
+              <a class="hover:text-primary transition-colors flex items-center gap-1.5" href="https://github.com/James2898/presby-hymns/releases" rel="noopener noreferrer" target="_blank">
+                <span>Release Notes (<span class="release-tag">v0.4.0</span>)</span>
+                <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+              </a>
+            </li>
+            <li>
+              <a class="hover:text-primary transition-colors flex items-center gap-1.5" href="./app/">
+                <span>Report an Issue (In-App)</span>
+                <span class="material-symbols-outlined text-[14px]">feedback</span>
+              </a>
+            </li>
+            <li>
+              <a class="hover:text-primary transition-colors flex items-center gap-1.5" href="https://github.com/James2898/presby-hymns/issues" rel="noopener noreferrer" target="_blank">
+                <span>Report an Issue (GitHub)</span>
+                <span class="material-symbols-outlined text-[14px]">bug_report</span>
+              </a>
+            </li>
+            <li>
+              <a class="hover:text-primary transition-colors" href="#sources-license">Liturgical Text Sources &amp; License</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-14 pt-6 bg-surface-container-high/40 rounded-xl px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div class="font-caption-meta text-caption-meta text-on-surface-variant">
+          <span class="font-semibold text-secondary">100% Offline Core</span> &bull; Free &amp; Open Source &bull; No Ads, No Tracking &bull; Non-Profit Sanctuary Tool
+        </div>
+        <div class="font-caption-meta text-caption-meta text-on-surface-variant">
+          &copy; 2026 Presbyterian Hymns Community. Hosted on GitHub Pages.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Catechism Preview & Musician Workbench Scripts -->
+  <script>
+    // Bilingual Catechism Q1 preview toggle (verbatim EN/TL Q1)
+    function setCatechismLang(lang) {
+      var isTl = lang === 'tl';
+      var card = document.getElementById('catechismPreviewCard');
+      var topBar = document.getElementById('catechismTopBar');
+      var btnEn = document.getElementById('catBtnEn');
+      var btnTl = document.getElementById('catBtnTl');
+      var notice = document.getElementById('catechismTlNotice');
+      var header = document.getElementById('catechismHeaderTitle');
+      var badge = document.getElementById('catechismBadge');
+      var qLabel = document.getElementById('catechismQLabel');
+      var qText = document.getElementById('catechismQText');
+      var aLabel = document.getElementById('catechismALabel');
+      var aText = document.getElementById('catechismAText');
+      var proofs = document.getElementById('catechismProofsSummary');
+
+      if (card) {
+        card.className = card.className.replace(/bg-(surface|\[#efece4\])/, isTl ? 'bg-[#efece4]' : 'bg-surface');
+      }
+      if (topBar) {
+        topBar.className = 'h-1 w-full transition-colors ' + (isTl ? 'bg-secondary-fixed' : 'bg-primary');
+      }
+      if (btnEn && btnTl) {
+        btnEn.className = isTl
+          ? 'px-3 py-1 rounded-full text-on-surface-variant hover:text-on-surface font-label-badge text-label-badge transition-colors'
+          : 'px-3 py-1 rounded-full bg-primary text-on-primary font-label-badge text-label-badge transition-colors';
+        btnTl.className = isTl
+          ? 'px-3 py-1 rounded-full bg-primary text-on-primary font-label-badge text-label-badge transition-colors'
+          : 'px-3 py-1 rounded-full text-on-surface-variant hover:text-on-surface font-label-badge text-label-badge transition-colors';
+      }
+      if (notice) notice.classList.toggle('hidden', !isTl);
+      if (header) header.textContent = isTl ? 'Maikling Katesismo ng Westminster' : 'Westminster Shorter Catechism';
+      if (badge) badge.textContent = isTl ? 'Tanong 1' : 'Question 1';
+      if (qLabel) qLabel.textContent = isTl ? 'TANONG' : 'QUESTION';
+      if (qText) qText.textContent = isTl
+        ? 'Ano ang pangunahing layunin ng tao?'
+        : 'What is the chief end of man?';
+      if (aLabel) aLabel.textContent = isTl ? 'SAGOT' : 'ANSWER';
+      if (aText) aText.textContent = isTl
+        ? 'Ang pangunahing layunin ng tao ay luwalhatiin ang Diyos, at magalak sa Kanya magpakailanman.'
+        : 'Man\u2019s chief end is to glorify God, and to enjoy him for ever.';
+      if (proofs) {
+        var span = proofs.querySelector('span:last-child');
+        if (span) span.textContent = isTl ? 'Mga Patunay sa Kasulatan' : 'Scripture Proofs';
+      }
+    }
+
+    // Musical transposition & Capo/CAGED resolver matching app core engine (Hymn #6, Key F)
+    var flatKeys = ['F', 'Bb', 'Eb', 'Ab', 'Db', 'Gb'];
+    var sharpNotes = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+    var flatNotes  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+    var scaleKeys  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+    var cagedRoots = { 'C': 0, 'A': 9, 'G': 7, 'E': 4, 'D': 2 };
+
+    var defaultKeyIndex = 5; // Hymn #6 base key: F Major (pitch 5)
+    var soundingKeyIndex = defaultKeyIndex;
+    var activeCapo = 0;
+    var chordsVisible = true;
+
+    // Harmonic intervals for Hymn #6 (F, C, Dm, Bb, C, F x 2)
+    var scoreHarmonics = [
+      { id: 'c1',  interval: 0, isMinor: false },
+      { id: 'c2',  interval: 7, isMinor: false },
+      { id: 'c3',  interval: 9, isMinor: true  },
+      { id: 'c4',  interval: 5, isMinor: false },
+      { id: 'c5',  interval: 7, isMinor: false },
+      { id: 'c6',  interval: 0, isMinor: false },
+      { id: 'c7',  interval: 0, isMinor: false },
+      { id: 'c8',  interval: 7, isMinor: false },
+      { id: 'c9',  interval: 9, isMinor: true  },
+      { id: 'c10', interval: 5, isMinor: false },
+      { id: 'c11', interval: 7, isMinor: false },
+      { id: 'c12', interval: 0, isMinor: false }
     ];
 
     function getPitchSpelling(pitch, keyName) {
-      const positivePitch = (pitch % 12 + 12) % 12;
-      const useFlats = flatKeys.includes(keyName) || keyName === 'F';
+      var positivePitch = (pitch % 12 + 12) % 12;
+      var useFlats = flatKeys.indexOf(keyName) !== -1;
       return useFlats ? flatNotes[positivePitch] : sharpNotes[positivePitch];
     }
 
     function updateWorkbenchUI() {
-      const soundingKeyName = scaleKeys[soundingKeyIndex];
-      const displayElem = document.getElementById('activeKeyDisplay');
-      if (displayElem) displayElem.innerText = soundingKeyName;
+      var soundingKeyName = scaleKeys[soundingKeyIndex];
+      var displayElem = document.getElementById('activeKeyDisplay');
+      if (displayElem) displayElem.textContent = soundingKeyName;
 
-      // Calculate the fingered shape key: sounding key minus capo fret
-      const fingeredKeyPitch = (soundingKeyIndex - activeCapo + 12) % 12;
-      const fingeredKeyName = getPitchSpelling(fingeredKeyPitch, soundingKeyName);
+      var fingeredKeyPitch = (soundingKeyIndex - activeCapo + 12) % 12;
+      var fingeredKeyName = scaleKeys[fingeredKeyPitch];
 
-      const pitchBtnText = document.getElementById('pitchBtnText');
-      if (pitchBtnText) pitchBtnText.innerText = 'Sound Tone: ' + soundingKeyName + '4';
+      var pitchBtnText = document.getElementById('pitchBtnText');
+      if (pitchBtnText) pitchBtnText.textContent = 'Sound Tone: ' + soundingKeyName + '4';
 
-      // Update stacked chords over syllables in score canvas
       scoreHarmonics.forEach(function(item) {
-        const chordEl = document.getElementById(item.id);
+        var chordEl = document.getElementById(item.id);
         if (chordEl) {
-          // Calculate fingered chord pitch based on capo
-          const chordPitch = (fingeredKeyPitch + item.interval) % 12;
-          const chordName = getPitchSpelling(chordPitch, fingeredKeyName);
-          chordEl.innerText = chordName + (item.isMinor ? 'm' : '');
+          var chordPitch = (fingeredKeyPitch + item.interval) % 12;
+          var chordName = getPitchSpelling(chordPitch, fingeredKeyName);
+          chordEl.textContent = chordName + (item.isMinor ? 'm' : '');
         }
       });
 
-      // Update CAGED shape buttons availability and highlight
       updateCagedUI(soundingKeyIndex, activeCapo);
-
-      // Update Capo buttons
       updateCapoButtonsUI();
 
-      // Update status notice
-      const notice = document.getElementById('liveStatusNotice');
+      var notice = document.getElementById('liveStatusNotice');
       if (notice) {
-        if (activeCapo === 0) {
-          notice.innerText = 'Sounding Key: ' + soundingKeyName + ' Major • Capo 0 (Concert Pitch)';
-        } else {
-          notice.innerText = 'Sounding Key: ' + soundingKeyName + ' Major • Capo ' + activeCapo + ' · Fingered in ' + fingeredKeyName + ' shapes';
-        }
+        notice.textContent = activeCapo === 0
+          ? 'Sounding Key: ' + soundingKeyName + ' Major \u2022 Capo 0 (Concert Pitch)'
+          : 'Sounding Key: ' + soundingKeyName + ' Major \u2022 Capo ' + activeCapo + ' \u00b7 Fingered in ' + fingeredKeyName + ' shapes';
       }
 
-      const tuningBadge = document.getElementById('currentTuningBadge');
+      var tuningBadge = document.getElementById('currentTuningBadge');
       if (tuningBadge) {
-        tuningBadge.innerText = activeCapo === 0 
-          ? 'Standard Tuning • Key of ' + soundingKeyName
-          : 'Capo ' + activeCapo + ' • Shapes in ' + fingeredKeyName;
+        tuningBadge.textContent = activeCapo === 0
+          ? 'Standard Tuning \u2022 Key of ' + soundingKeyName
+          : 'Capo ' + activeCapo + ' \u2022 Shapes in ' + fingeredKeyName;
       }
     }
 
     function updateCagedUI(keyPitch, currentCapo) {
-      const cagedButtons = document.querySelectorAll('.caged-btn');
-      cagedButtons.forEach(function(btn) {
-        const shape = btn.getAttribute('data-shape');
-        const shapeRoot = cagedRoots[shape];
-        // Capo required for this shape = (keyPitch - shapeRoot + 12) % 12
-        const neededFret = (keyPitch - shapeRoot + 12) % 12;
-        
+      document.querySelectorAll('.caged-btn').forEach(function(btn) {
+        var shape = btn.getAttribute('data-shape');
+        var shapeRoot = cagedRoots[shape];
+        var neededFret = (keyPitch - shapeRoot + 12) % 12;
         if (neededFret > 7) {
-          // Disabled: requires fret > 7
           btn.disabled = true;
           btn.className = 'caged-btn px-2 py-0.5 rounded font-label-badge text-[11px] font-bold bg-surface-container text-on-surface-variant opacity-40 cursor-not-allowed';
           btn.title = shape + ' shape requires fret ' + neededFret + ' (exceeds Capo 7)';
         } else {
           btn.disabled = false;
           if (neededFret === currentCapo) {
-            // Active shape
             btn.className = 'caged-btn px-2 py-0.5 rounded font-label-badge text-[11px] font-bold bg-secondary text-on-secondary shadow-sm';
             btn.title = shape + ' shape active (Capo ' + neededFret + ')';
           } else {
-            // Enabled shape
             btn.className = 'caged-btn px-2 py-0.5 rounded font-label-badge text-[11px] font-bold bg-surface text-primary hover:bg-surface-container border border-outline-variant/40';
             btn.title = 'Switch to ' + shape + ' shape (Capo ' + neededFret + ')';
           }
@@ -842,20 +1424,17 @@
     }
 
     function updateCapoButtonsUI() {
-      const buttons = document.querySelectorAll('.capo-btn');
-      buttons.forEach(function(btn, index) {
-        if (index === activeCapo) {
-          btn.className = 'capo-btn px-2 py-0.5 rounded font-label-badge text-label-badge bg-primary text-on-primary font-bold shadow-sm';
-        } else {
-          btn.className = 'capo-btn px-2 py-0.5 rounded font-label-badge text-label-badge bg-surface text-on-surface hover:bg-surface-container';
-        }
+      document.querySelectorAll('.capo-btn').forEach(function(btn, index) {
+        btn.className = index === activeCapo
+          ? 'capo-btn px-2 py-0.5 rounded font-label-badge text-label-badge bg-primary text-on-primary font-bold shadow-sm'
+          : 'capo-btn px-2 py-0.5 rounded font-label-badge text-label-badge bg-surface text-on-surface hover:bg-surface-container';
       });
     }
 
     function setCagedShape(shape) {
-      const shapeRoot = cagedRoots[shape];
+      var shapeRoot = cagedRoots[shape];
       if (shapeRoot === undefined) return;
-      const neededFret = (soundingKeyIndex - shapeRoot + 12) % 12;
+      var neededFret = (soundingKeyIndex - shapeRoot + 12) % 12;
       if (neededFret <= 7) {
         activeCapo = neededFret;
         updateWorkbenchUI();
@@ -873,7 +1452,7 @@
     }
 
     function resetKey() {
-      soundingKeyIndex = 7; // Reset to G
+      soundingKeyIndex = defaultKeyIndex;
       activeCapo = 0;
       updateWorkbenchUI();
     }
@@ -885,67 +1464,51 @@
 
     function toggleChords() {
       chordsVisible = !chordsVisible;
-      const pills = document.querySelectorAll('#interactiveScoreCanvas .chord-pill');
-      pills.forEach(function(pill) {
+      document.querySelectorAll('#interactiveScoreCanvas .chord-pill').forEach(function(pill) {
         pill.style.visibility = chordsVisible ? 'visible' : 'hidden';
       });
-
-      const chordBtnText = document.getElementById('chordToggleText');
+      var chordBtnText = document.getElementById('chordToggleText');
       if (chordBtnText) {
-        chordBtnText.innerText = chordsVisible ? 'Chords: ON' : 'Chords: OFF';
+        chordBtnText.textContent = chordsVisible ? 'Chords: ON' : 'Chords: OFF';
       }
     }
 
     function simulatePitchCue() {
-      const pitchBtnText = document.getElementById('pitchBtnText');
-      const originalText = pitchBtnText ? pitchBtnText.innerText : '';
-      if (pitchBtnText) {
-        pitchBtnText.innerText = '♪ Sounding tonic tone...';
-      }
+      var pitchBtnText = document.getElementById('pitchBtnText');
+      var originalText = pitchBtnText ? pitchBtnText.textContent : '';
+      if (pitchBtnText) pitchBtnText.textContent = '\u266a Sounding tonic tone...';
 
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        var AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (AudioCtx) {
-          const ctx = new AudioCtx();
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-
-          // Tonic frequency map (octave 4)
-          const tonicFreqs = [261.63, 277.18, 293.66, 311.13, 329.63, 349.23, 369.99, 392.00, 415.30, 440.00, 466.16, 493.88];
-          const freq = tonicFreqs[soundingKeyIndex] || 392.00;
+          var ctx = new AudioCtx();
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          var tonicFreqs = [261.63, 277.18, 293.66, 311.13, 329.63, 349.23, 369.99, 392.00, 415.30, 440.00, 466.16, 493.88];
+          var freq = tonicFreqs[soundingKeyIndex] || 349.23;
 
           osc.type = 'triangle';
           osc.frequency.setValueAtTime(freq, ctx.currentTime);
-
           gain.gain.setValueAtTime(0.18, ctx.currentTime);
           gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.8);
 
           osc.connect(gain);
           gain.connect(ctx.destination);
-
           osc.start();
           osc.stop(ctx.currentTime + 1.8);
         }
       } catch (e) {}
 
       setTimeout(function() {
-        if (pitchBtnText) pitchBtnText.innerText = originalText;
+        if (pitchBtnText) pitchBtnText.textContent = originalText;
       }, 1900);
     }
 
-    // Initialize workbench UI on DOM load
-    document.addEventListener('DOMContentLoaded', function() {
-      updateWorkbenchUI();
-    });
-    // In case DOM is already loaded:
+    document.addEventListener('DOMContentLoaded', updateWorkbenchUI);
     if (document.readyState === 'complete' || document.readyState === 'interactive') {
       updateWorkbenchUI();
     }
-</script>
-</div></main><footer class="w-full bg-surface-container-low"><div class="max-w-7xl mx-auto px-6 lg:px-12 py-16"><div class="grid grid-cols-1 md:grid-cols-12 gap-12"><div class="md:col-span-5 flex flex-col gap-4"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-on-primary"><span class="material-symbols-outlined text-[20px]">church</span></div><span class="font-headline-title text-headline-title text-primary">Presbyterian Hymns</span></div><p class="font-body-reading text-body-reading text-on-surface-variant max-w-md">A reverent, offline-first digital hymnal and liturgical musician's companion crafted for congregational worship, choir directors, and organists across English and Tagalog traditions. Free, open source, and served via GitHub Pages.</p><div class="flex items-center gap-2 pt-2"><span class="px-2.5 py-1 rounded bg-secondary-container text-on-secondary-container font-label-badge text-label-badge uppercase tracking-wider">Bilingual Edition</span><span class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant font-label-badge text-label-badge uppercase tracking-wider">Offline Standalone</span></div></div><div class="md:col-span-3 flex flex-col gap-3"><span class="font-subheading-meter text-subheading-meter text-secondary uppercase font-semibold">Distribution</span><ul class="flex flex-col gap-2.5 font-label-ui text-label-ui text-on-surface-variant"><li class=""><a class="hover:text-primary transition-colors" data-path="features" href="#features">Features Overview</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="installation-guide" href="#installation-guide">Installation Guide</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="specifications" href="#specifications">Technical Specifications</a></li><li class=""><a class="hover:text-primary transition-colors" href="https://github.com/James2898/presby-hymns/releases">Release Notes (v0.4.0)</a></li></ul></div><div class="md:col-span-4 flex flex-col gap-3"><span class="font-subheading-meter text-subheading-meter text-secondary uppercase font-semibold">Project Stewardship</span><ul class="flex flex-col gap-2.5 font-label-ui text-label-ui text-on-surface-variant"><li class=""><a class="hover:text-primary transition-colors flex items-center gap-1.5" href="https://github.com/James2898/presby-hymns" rel="noopener noreferrer" target="_blank"><span class="">GitHub Repository</span><span class="material-symbols-outlined text-[14px]">open_in_new</span></a></li><li class=""><a class="hover:text-primary transition-colors flex items-center gap-1.5" href="mailto:maintainer@presbyhymns.local?subject=%5BHymns%20Feedback%5D%20Typo%20or%20Suggestion"><span class="">Report an Issue</span><span class="material-symbols-outlined text-[14px]">bug_report</span></a></li><li class=""><a class="hover:text-primary transition-colors" data-path="psalter-license" href="#">Liturgical Text Sources &amp; License</a></li></ul></div></div><div class="mt-14 pt-8 bg-surface-container-high/40 rounded-xl px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left"><div class="font-caption-meta text-caption-meta text-on-surface-variant"><span class="font-semibold text-secondary">100% Offline</span> • Free &amp; Open Source • No Ads, No Tracking • Non-Profit Sanctuary Tool</div><div class="font-caption-meta text-caption-meta text-on-surface-variant">© 2025 Presbyterian Hymns Community. Hosted on GitHub Pages.</div></div></div></footer>
 
-
-  <script>
     // Dynamically query GitHub API for the latest release asset
     (function fetchLatestRelease() {
       fetch('https://api.github.com/repos/James2898/presby-hymns/releases/latest')
@@ -964,4 +1527,5 @@
         .catch(function() {});
     })();
   </script>
-</body></html>
+</body>
+</html>
