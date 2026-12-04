@@ -181,6 +181,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
                       // AC-13: Synchronized ChordPro layout
                       LyricsCanvas(
                         songDoc: data.songDoc,
+                        originalKey: originalKey,
                         soundingKey: prefs.soundingKey,
                         capo: prefs.capo,
                         fontSize: prefs.fontSize,
