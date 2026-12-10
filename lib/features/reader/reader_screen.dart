@@ -90,7 +90,9 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
     // same hymn so active YouTube playback (keyed by _currentHymnId) is uninterrupted.
     final effectiveData = readerAsync.hasValue
         ? readerAsync.value
-        : (_cachedDataForCurrentHymn?.hymn.id == _currentHymnId
+        : (readerAsync.isLoading &&
+                  !readerAsync.hasError &&
+                  _cachedDataForCurrentHymn?.hymn.id == _currentHymnId
               ? _cachedDataForCurrentHymn
               : null);
 

@@ -179,23 +179,28 @@ class _DefaultYoutubePlayerSurfaceState
       builder: kIsWeb
           ? null
           : (context, player, controller) =>
-                _InlineMobileControls(player: player, controller: controller),
+                InlineMobileControls(player: player, controller: controller),
     );
   }
 }
 
 /// Minimal inline Flutter controls for Android/iOS without any fullscreen button.
-class _InlineMobileControls extends StatefulWidget {
+@visibleForTesting
+class InlineMobileControls extends StatefulWidget {
   final Widget player;
   final YoutubePlayerController controller;
 
-  const _InlineMobileControls({required this.player, required this.controller});
+  const InlineMobileControls({
+    super.key,
+    required this.player,
+    required this.controller,
+  });
 
   @override
-  State<_InlineMobileControls> createState() => _InlineMobileControlsState();
+  State<InlineMobileControls> createState() => _InlineMobileControlsState();
 }
 
-class _InlineMobileControlsState extends State<_InlineMobileControls> {
+class _InlineMobileControlsState extends State<InlineMobileControls> {
   bool _controlsVisible = true;
   Timer? _autoHideTimer;
   StreamSubscription<YoutubePlayerValue>? _valueSub;
@@ -211,21 +216,38 @@ class _InlineMobileControlsState extends State<_InlineMobileControls> {
     _playerState = widget.controller.playerState;
     _positionSeconds = widget.controller.currentTime;
     _durationSeconds = widget.controller.duration;
+    if (_playerState == PlayerState.playing) {
+      _scheduleAutoHide();
+    }
 
     _valueSub = widget.controller.stream.listen((value) {
       if (!mounted) return;
+      final previousState = _playerState;
+      final nextState = value.playerState;
       final durationSec = value.metaData.duration.inMilliseconds / 1000.0;
+      final nextDuration = durationSec > 0 ? durationSec : _durationSeconds;
+
+      var nextVisible = _controlsVisible;
+      if (nextState == PlayerState.paused ||
+          nextState == PlayerState.ended ||
+          nextState == PlayerState.buffering) {
+        nextVisible = true;
+        _autoHideTimer?.cancel();
+      } else if (nextState == PlayerState.playing &&
+          previousState != PlayerState.playing) {
+        _scheduleAutoHide();
+      }
+
+      if (nextState == _playerState &&
+          nextDuration == _durationSeconds &&
+          nextVisible == _controlsVisible) {
+        return;
+      }
+
       setState(() {
-        _playerState = value.playerState;
-        if (durationSec > 0) _durationSeconds = durationSec;
-        if (value.playerState == PlayerState.paused ||
-            value.playerState == PlayerState.ended ||
-            value.playerState == PlayerState.buffering) {
-          _controlsVisible = true;
-          _autoHideTimer?.cancel();
-        } else if (value.playerState == PlayerState.playing) {
-          _scheduleAutoHide();
-        }
+        _playerState = nextState;
+        _durationSeconds = nextDuration;
+        _controlsVisible = nextVisible;
       });
     });
 
@@ -295,129 +317,137 @@ class _InlineMobileControlsState extends State<_InlineMobileControls> {
     final maxDuration = _durationSeconds > 0 ? _durationSeconds : 1.0;
     final clampedPos = _positionSeconds.clamp(0.0, maxDuration);
 
-    return GestureDetector(
-      behavior: HitTestBehavior.translucent,
-      onTap: _toggleControls,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          widget.player,
-          if (isBuffering)
-            const Center(
-              child: SizedBox(
-                width: 32,
-                height: 32,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2.5,
-                  color: Colors.white,
-                ),
-              ),
-            ),
-          AnimatedOpacity(
-            duration: const Duration(milliseconds: 200),
-            opacity: _controlsVisible ? 1.0 : 0.0,
-            child: IgnorePointer(
-              ignoring: !_controlsVisible,
-              child: Container(
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Color(0x33000000),
-                      Color(0x14000000),
-                      Color(0xB3000000),
-                    ],
-                  ),
-                ),
-                child: Stack(
-                  children: [
-                    Center(
-                      child: Material(
-                        color: Colors.black54,
-                        shape: const CircleBorder(),
-                        child: IconButton(
-                          iconSize: 36,
-                          color: Colors.white,
-                          tooltip: isPlaying ? 'Pause' : 'Play',
-                          icon: Icon(
-                            isPlaying
-                                ? Icons.pause_rounded
-                                : Icons.play_arrow_rounded,
-                          ),
-                          onPressed: _togglePlayPause,
-                        ),
-                      ),
-                    ),
-                    Positioned(
-                      left: 10,
-                      right: 10,
-                      bottom: 4,
-                      child: Row(
-                        children: [
-                          Text(
-                            _formatTime(clampedPos),
-                            style: const TextStyle(
-                              fontFamily: 'Inter',
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white,
-                            ),
-                          ),
-                          Expanded(
-                            child: SliderTheme(
-                              data: SliderTheme.of(context).copyWith(
-                                trackHeight: 3,
-                                thumbShape: const RoundSliderThumbShape(
-                                  enabledThumbRadius: 6,
-                                ),
-                                overlayShape: const RoundSliderOverlayShape(
-                                  overlayRadius: 12,
-                                ),
-                                activeTrackColor: const Color(0xFFC29B48),
-                                inactiveTrackColor: Colors.white30,
-                                thumbColor: Colors.white,
-                              ),
-                              child: Slider(
-                                value: clampedPos,
-                                max: maxDuration,
-                                onChangeStart: (_) {
-                                  _autoHideTimer?.cancel();
-                                  setState(() => _isScrubbing = true);
-                                },
-                                onChanged: (val) {
-                                  setState(() => _positionSeconds = val);
-                                },
-                                onChangeEnd: (val) {
-                                  setState(() => _isScrubbing = false);
-                                  widget.controller.seekTo(
-                                    seconds: val,
-                                    allowSeekAhead: true,
-                                  );
-                                  if (isPlaying) _scheduleAutoHide();
-                                },
-                              ),
-                            ),
-                          ),
-                          Text(
-                            _formatTime(_durationSeconds),
-                            style: const TextStyle(
-                              fontFamily: 'Inter',
-                              fontSize: 11,
-                              fontWeight: FontWeight.w500,
-                              color: Colors.white70,
-                            ),
-                          ),
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        widget.player,
+        // Placed above `widget.player` so youtube_player_flutter's internal
+        // `_ControlsLayer` GestureDetector cannot win taps in the gesture arena,
+        // and below `AnimatedOpacity` so visible controls handle their own taps.
+        Positioned.fill(
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: _toggleControls,
+          ),
+        ),
+        AnimatedOpacity(
+          duration: const Duration(milliseconds: 200),
+          opacity: _controlsVisible ? 1.0 : 0.0,
+          child: IgnorePointer(
+            ignoring: !_controlsVisible,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                // IgnorePointer prevents BoxDecoration.hitTestSelf from eating
+                // empty-area taps that should toggle controls off.
+                const IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Color(0x33000000),
+                          Color(0x14000000),
+                          Color(0xB3000000),
                         ],
                       ),
                     ),
-                  ],
+                  ),
                 ),
-              ),
+                Center(
+                  child: isBuffering
+                      ? const SizedBox(
+                          width: 36,
+                          height: 36,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2.5,
+                            color: Colors.white,
+                          ),
+                        )
+                      : Material(
+                          color: Colors.black54,
+                          shape: const CircleBorder(),
+                          child: IconButton(
+                            iconSize: 36,
+                            color: Colors.white,
+                            tooltip: isPlaying ? 'Pause' : 'Play',
+                            icon: Icon(
+                              isPlaying
+                                  ? Icons.pause_rounded
+                                  : Icons.play_arrow_rounded,
+                            ),
+                            onPressed: _togglePlayPause,
+                          ),
+                        ),
+                ),
+                Positioned(
+                  left: 10,
+                  right: 10,
+                  bottom: 4,
+                  child: Row(
+                    children: [
+                      Text(
+                        _formatTime(clampedPos),
+                        style: const TextStyle(
+                          fontFamily: 'Inter',
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
+                        ),
+                      ),
+                      Expanded(
+                        child: SliderTheme(
+                          data: SliderTheme.of(context).copyWith(
+                            trackHeight: 3,
+                            thumbShape: const RoundSliderThumbShape(
+                              enabledThumbRadius: 6,
+                            ),
+                            overlayShape: const RoundSliderOverlayShape(
+                              overlayRadius: 12,
+                            ),
+                            activeTrackColor: const Color(0xFFC29B48),
+                            inactiveTrackColor: Colors.white30,
+                            thumbColor: Colors.white,
+                          ),
+                          child: Slider(
+                            value: clampedPos,
+                            max: maxDuration,
+                            onChangeStart: (_) {
+                              _autoHideTimer?.cancel();
+                              setState(() => _isScrubbing = true);
+                            },
+                            onChanged: (val) {
+                              setState(() => _positionSeconds = val);
+                            },
+                            onChangeEnd: (val) {
+                              setState(() => _isScrubbing = false);
+                              widget.controller.seekTo(
+                                seconds: val,
+                                allowSeekAhead: true,
+                              );
+                              if (isPlaying) _scheduleAutoHide();
+                            },
+                          ),
+                        ),
+                      ),
+                      Text(
+                        _formatTime(_durationSeconds),
+                        style: const TextStyle(
+                          fontFamily: 'Inter',
+                          fontSize: 11,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.white70,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

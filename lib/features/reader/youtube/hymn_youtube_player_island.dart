@@ -147,17 +147,27 @@ class _HymnYoutubePlayerIslandState
       _isRetrying = true;
     });
 
-    final refreshedCatalog = await ref
-        .read(hymnYoutubeCatalogProvider.notifier)
-        .forceRefresh();
-    if (!mounted || _stage != _YoutubePanelStage.error) return;
+    try {
+      final refreshedCatalog = await ref
+          .read(hymnYoutubeCatalogProvider.notifier)
+          .forceRefresh();
+      if (!mounted || _stage != _YoutubePanelStage.error) return;
 
-    final refreshedVideoId = refreshedCatalog.videoIdForHymn(widget.hymnNumber);
-    if (refreshedVideoId == null) {
-      _stopAndReset();
-      return;
+      final refreshedVideoId = refreshedCatalog.videoIdForHymn(
+        widget.hymnNumber,
+      );
+      if (refreshedVideoId == null) {
+        _stopAndReset();
+        return;
+      }
+      _startPlayback(refreshedVideoId);
+    } finally {
+      if (mounted && _isRetrying) {
+        setState(() {
+          _isRetrying = false;
+        });
+      }
     }
-    _startPlayback(refreshedVideoId);
   }
 
   void _handleReportBrokenLink(String videoId) {
@@ -237,28 +247,31 @@ class _HymnYoutubePlayerIslandState
               heightFactor: _isVideoVisible ? 1.0 : 0.0,
               child: IgnorePointer(
                 ignoring: !_isVideoVisible,
-                child: ExcludeSemantics(
+                child: ExcludeFocus(
                   excluding: !_isVideoVisible,
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF0F1419),
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: AppColors.borderStrong),
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(11),
-                        child: AspectRatio(
-                          aspectRatio: 16 / 9,
-                          child: playerBuilder(
-                            key: ValueKey(
-                              'yt-player-${widget.hymnId}-$videoId-$_playerAttempt',
+                  child: ExcludeSemantics(
+                    excluding: !_isVideoVisible,
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF0F1419),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: AppColors.borderStrong),
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(11),
+                          child: AspectRatio(
+                            aspectRatio: 16 / 9,
+                            child: playerBuilder(
+                              key: ValueKey(
+                                'yt-player-${widget.hymnId}-$videoId-$_playerAttempt',
+                              ),
+                              videoId: videoId,
+                              onReady: _handlePlayerReady,
+                              onPausedChanged: _handlePausedChanged,
+                              onError: _handlePlayerError,
                             ),
-                            videoId: videoId,
-                            onReady: _handlePlayerReady,
-                            onPausedChanged: _handlePausedChanged,
-                            onError: _handlePlayerError,
                           ),
                         ),
                       ),
@@ -512,13 +525,16 @@ class _YoutubePillButton extends StatelessWidget {
             children: [
               leading,
               const SizedBox(width: 6),
-              Text(
-                label,
-                style: TextStyle(
-                  fontFamily: 'Inter',
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: foregroundColor,
+              Flexible(
+                child: Text(
+                  label,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: 'Inter',
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: foregroundColor,
+                  ),
                 ),
               ),
             ],

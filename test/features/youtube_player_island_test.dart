@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:drift/drift.dart' hide isNotNull, isNull;
@@ -16,6 +17,71 @@ import 'package:presby_hymns/features/report/providers/report_providers.dart';
 import 'package:presby_hymns/features/report/services/report_service.dart';
 import 'package:presby_hymns/features/report/widgets/report_issue_sheet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:youtube_player_flutter/youtube_player_flutter.dart';
+
+class _FakeYoutubePlayerController extends Fake
+    implements YoutubePlayerController {
+  final _valueController = StreamController<YoutubePlayerValue>.broadcast();
+  final _videoStateController = StreamController<YoutubeVideoState>.broadcast();
+
+  PlayerState _playerState = PlayerState.buffering;
+  double _currentTime = 0;
+  double _duration = 0;
+
+  int playCount = 0;
+  int pauseCount = 0;
+  double? lastSeekSeconds;
+
+  @override
+  PlayerState get playerState => _playerState;
+
+  @override
+  double get currentTime => _currentTime;
+
+  @override
+  double get duration => _duration;
+
+  @override
+  Stream<YoutubePlayerValue> get stream => _valueController.stream;
+
+  @override
+  Stream<YoutubeVideoState> get videoStateStream =>
+      _videoStateController.stream;
+
+  void emitValue(YoutubePlayerValue value) {
+    _playerState = value.playerState;
+    if (value.metaData.duration > Duration.zero) {
+      _duration = value.metaData.duration.inMilliseconds / 1000.0;
+    }
+    _valueController.add(value);
+  }
+
+  void emitPosition(Duration position) {
+    _currentTime = position.inMilliseconds / 1000.0;
+    _videoStateController.add(YoutubeVideoState(position: position));
+  }
+
+  @override
+  void playVideo() {
+    playCount += 1;
+  }
+
+  @override
+  void pauseVideo() {
+    pauseCount += 1;
+  }
+
+  @override
+  void seekTo({required double seconds, bool allowSeekAhead = false}) {
+    lastSeekSeconds = seconds;
+    _currentTime = seconds;
+  }
+
+  void dispose() {
+    _valueController.close();
+    _videoStateController.close();
+  }
+}
 
 class _FakePlayerHarness {
   int mountCount = 0;
@@ -702,6 +768,115 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       expect(find.text('Play YouTube'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'InlineMobileControls wins taps over competing inner GestureDetector, auto-hides only on entering playing, and swaps buffering spinner with Play/Pause',
+    (tester) async {
+      final controller = _FakeYoutubePlayerController();
+      addTearDown(controller.dispose);
+      var innerPlayerTaps = 0;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Center(
+              child: SizedBox(
+                width: 320,
+                height: 180,
+                child: InlineMobileControls(
+                  controller: controller,
+                  // Mimics youtube_player_flutter's internal `_ControlsLayer`
+                  // GestureDetector over SizedBox.expand().
+                  player: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => innerPlayerTaps += 1,
+                    child: const SizedBox.expand(
+                      child: ColoredBox(color: Colors.black),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      double overlayOpacity() =>
+          tester.widget<AnimatedOpacity>(find.byType(AnimatedOpacity)).opacity;
+
+      // 1) While buffering, center slot shows spinner and hides Play/Pause button
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.byType(IconButton), findsNothing);
+      expect(overlayOpacity(), equals(1.0));
+
+      // 2) Transition into playing swaps spinner for Pause button and starts 3s auto-hide
+      controller.emitValue(
+        const YoutubePlayerValue(
+          playerState: PlayerState.playing,
+          isReady: true,
+          metaData: YoutubeMetaData(duration: Duration(seconds: 120)),
+        ),
+      );
+      await tester.pump();
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(find.byTooltip('Pause'), findsOneWidget);
+      expect(overlayOpacity(), equals(1.0));
+
+      // 3) Mid-playback metadata/quality value tick while already playing must NOT reset 3s timer
+      await tester.pump(const Duration(seconds: 2));
+      controller.emitValue(
+        const YoutubePlayerValue(
+          playerState: PlayerState.playing,
+          isReady: true,
+          playbackQuality: 'hd720',
+          metaData: YoutubeMetaData(duration: Duration(seconds: 120)),
+        ),
+      );
+      await tester.pump();
+      expect(overlayOpacity(), equals(1.0));
+
+      // 1.1s later (3.1s total since entering playing) -> controls auto-hide
+      await tester.pump(const Duration(milliseconds: 1100));
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(overlayOpacity(), equals(0.0));
+
+      // 4) Tap after auto-hide reveals controls without inner GestureDetector stealing the tap
+      final controlsBox = find.byType(InlineMobileControls);
+      await tester.tap(controlsBox);
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(overlayOpacity(), equals(1.0));
+      expect(innerPlayerTaps, equals(0));
+
+      // 5) Tap on empty video corner while visible hides controls without inner tap leak
+      final topLeft = tester.getTopLeft(controlsBox) + const Offset(20, 20);
+      await tester.tapAt(topLeft);
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(overlayOpacity(), equals(0.0));
+      expect(innerPlayerTaps, equals(0));
+
+      // 6) Tap to show again, then tap Pause button -> invokes controller.pauseVideo()
+      await tester.tap(controlsBox);
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(overlayOpacity(), equals(1.0));
+
+      await tester.tap(find.byTooltip('Pause'));
+      await tester.pump();
+      expect(controller.pauseCount, equals(1));
+      expect(innerPlayerTaps, equals(0));
+
+      // 7) Entering paused state keeps controls visible past the 3s auto-hide window
+      controller.emitValue(
+        const YoutubePlayerValue(
+          playerState: PlayerState.paused,
+          isReady: true,
+          metaData: YoutubeMetaData(duration: Duration(seconds: 120)),
+        ),
+      );
+      await tester.pump(const Duration(seconds: 5));
+      expect(overlayOpacity(), equals(1.0));
+      expect(find.byTooltip('Play'), findsOneWidget);
     },
   );
 }

@@ -29,8 +29,6 @@ class HymnYoutubeCatalog {
 
   const HymnYoutubeCatalog.empty() : links = const {};
 
-  bool get isEmpty => links.isEmpty;
-
   String? videoIdForHymn(int? hymnNumber) {
     if (hymnNumber == null || hymnNumber <= 0) return null;
     return links[hymnNumber];
@@ -98,6 +96,8 @@ class HymnYoutubeRepository {
   Future<HymnYoutubeCatalog?>? _inFlightPassive;
   Future<HymnYoutubeCatalog?>? _inFlightForce;
   DateTime? _lastPassiveFailureAt;
+  String? _lastParsedRaw;
+  HymnYoutubeCatalog? _lastParsedCatalog;
   bool _disposed = false;
 
   HymnYoutubeRepository({
@@ -127,10 +127,23 @@ class HymnYoutubeRepository {
   }
 
   /// Reads and validates the last cached catalog from [SharedPreferences].
+  ///
+  /// Memoizes the last parsed raw string so repeated checks across hymn
+  /// navigation do not re-run `jsonDecode` when the stored payload is unchanged.
   HymnYoutubeCatalog? readCachedCatalog() {
     final raw = _prefs.getString(prefsPayloadKey);
-    if (raw == null) return null;
-    return HymnYoutubeCatalog.tryParseJson(raw);
+    if (raw == null) {
+      _lastParsedRaw = null;
+      _lastParsedCatalog = null;
+      return null;
+    }
+    if (raw == _lastParsedRaw) {
+      return _lastParsedCatalog;
+    }
+    final parsed = HymnYoutubeCatalog.tryParseJson(raw);
+    _lastParsedRaw = raw;
+    _lastParsedCatalog = parsed;
+    return parsed;
   }
 
   String? readCachedEtag() {
@@ -145,14 +158,17 @@ class HymnYoutubeRepository {
     return DateTime.fromMillisecondsSinceEpoch(ms, isUtc: true);
   }
 
-  bool isCacheFresh() {
-    final cached = readCachedCatalog();
-    if (cached == null) return false;
+  bool _isTimestampWithinTtl() {
     final fetchedAtMs = _prefs.getInt(prefsFetchedAtMsKey);
     if (fetchedAtMs == null) return false;
     final nowMs = _clock().toUtc().millisecondsSinceEpoch;
     final ageMs = nowMs - fetchedAtMs;
     return ageMs >= 0 && ageMs < cacheTtl.inMilliseconds;
+  }
+
+  bool isCacheFresh() {
+    if (!_isTimestampWithinTtl()) return false;
+    return readCachedCatalog() != null;
   }
 
   bool _isInPassiveCooldown() {
@@ -173,7 +189,7 @@ class HymnYoutubeRepository {
   }) async {
     final cached = readCachedCatalog();
     if (cached != null) {
-      if (!isCacheFresh()) {
+      if (!_isTimestampWithinTtl()) {
         unawaited(
           _revalidatePassive().then((updated) {
             if (updated != null && !_disposed) {
@@ -293,6 +309,8 @@ class HymnYoutubeRepository {
         }
 
         _lastPassiveFailureAt = null;
+        _lastParsedRaw = response.body;
+        _lastParsedCatalog = parsed;
         await _prefs.setString(prefsPayloadKey, response.body);
         if (responseEtag != null && responseEtag.isNotEmpty) {
           await _prefs.setString(prefsEtagKey, responseEtag);

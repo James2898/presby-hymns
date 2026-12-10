@@ -338,5 +338,58 @@ void main() {
       expect(refreshed?.videoIdForHymn(5), equals('Xjev9he3rt4'));
       expect(repo.readCachedEtag(), equals('"etag-v2"'));
     });
+
+    test('isCacheFresh validates timestamp TTL first and rejects corrupted cached payload', () async {
+      final now = DateTime.utc(2026, 12, 11, 10, 0);
+
+      // Corrupted payload with fresh timestamp -> not fresh
+      SharedPreferences.setMockInitialValues({
+        HymnYoutubeRepository.prefsPayloadKey: '{not-valid-json',
+        HymnYoutubeRepository.prefsFetchedAtMsKey: now
+            .subtract(const Duration(minutes: 10))
+            .millisecondsSinceEpoch,
+      });
+      var prefs = await SharedPreferences.getInstance();
+      var repo = HymnYoutubeRepository(
+        prefs: prefs,
+        clock: () => now,
+        client: MockClient((_) async => http.Response(samplePayloadV1, 200)),
+      );
+      expect(repo.isCacheFresh(), isFalse);
+      repo.dispose();
+
+      // Valid payload with stale timestamp (>= 6h) -> not fresh
+      SharedPreferences.setMockInitialValues({
+        HymnYoutubeRepository.prefsPayloadKey: samplePayloadV1,
+        HymnYoutubeRepository.prefsFetchedAtMsKey: now
+            .subtract(const Duration(hours: 6))
+            .millisecondsSinceEpoch,
+      });
+      prefs = await SharedPreferences.getInstance();
+      repo = HymnYoutubeRepository(
+        prefs: prefs,
+        clock: () => now,
+        client: MockClient((_) async => http.Response(samplePayloadV1, 200)),
+      );
+      expect(repo.isCacheFresh(), isFalse);
+      repo.dispose();
+
+      // Valid payload within TTL -> fresh across repeated checks
+      SharedPreferences.setMockInitialValues({
+        HymnYoutubeRepository.prefsPayloadKey: samplePayloadV1,
+        HymnYoutubeRepository.prefsFetchedAtMsKey: now
+            .subtract(const Duration(hours: 1))
+            .millisecondsSinceEpoch,
+      });
+      prefs = await SharedPreferences.getInstance();
+      repo = HymnYoutubeRepository(
+        prefs: prefs,
+        clock: () => now,
+        client: MockClient((_) async => http.Response(samplePayloadV1, 200)),
+      );
+      expect(repo.isCacheFresh(), isTrue);
+      expect(repo.isCacheFresh(), isTrue);
+      repo.dispose();
+    });
   });
 }

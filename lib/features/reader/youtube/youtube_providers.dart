@@ -13,9 +13,13 @@ final youtubeHttpClientProvider = Provider<http.Client?>((ref) => null);
 final hymnYoutubeRepositoryProvider = FutureProvider<HymnYoutubeRepository>((
   ref,
 ) async {
-  final prefs = await ref.watch(sharedPreferencesProvider.future);
   final client = ref.watch(youtubeHttpClientProvider);
+  final prefs = await ref.watch(sharedPreferencesProvider.future);
   final repo = HymnYoutubeRepository(prefs: prefs, client: client);
+  if (!ref.mounted) {
+    repo.dispose();
+    return repo;
+  }
   ref.onDispose(repo.dispose);
   return repo;
 });
