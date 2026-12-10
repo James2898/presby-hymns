@@ -222,7 +222,7 @@ void main() {
       expect(find.text('English Hymnal'), findsNothing);
       expect(find.text('Tagalog Himnaryo'), findsNothing);
 
-      // Strictly 4 CatalogCards in order with descriptions omitted (AC-1, AC-2)
+      // Strictly 4 CatalogCards in order with descriptions and leading icons
       final cards = tester
           .widgetList<CatalogCard>(find.byType(CatalogCard))
           .toList();
@@ -232,7 +232,9 @@ void main() {
       expect(cards[2].title, equals('Westminster Shorter Catechism'));
       expect(cards[3].title, equals('Westminster Confession of Faith'));
       for (final card in cards) {
-        expect(card.description, isNull);
+        expect(card.description, isNotNull);
+        expect(card.description!.trim(), isNotEmpty);
+        expect(card.leadingIcon, isNotNull);
         expect(card.count, isNull);
       }
 
@@ -326,14 +328,14 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
 
-      // AC-6 Filter tabs exist & moved catalog description renders at top of list
+      // AC-6 Filter tabs exist (descriptions live on HomeScreen cards, not IndexScreen)
       expect(find.text('All Hymns'), findsOneWidget);
       expect(find.text('English'), findsOneWidget);
       expect(
         find.text(
           'English and Tagalog liturgical hymns with lyrics and chords where available.',
         ),
-        findsOneWidget,
+        findsNothing,
       );
       expect(find.text('Tagalog'), findsOneWidget);
 

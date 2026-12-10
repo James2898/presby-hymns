@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:presby_hymns/core/theme/app_colors.dart';
-import 'package:presby_hymns/core/widgets/catalog_list_intro.dart';
 
 import '../models/confession_models.dart';
 import '../providers/confession_providers.dart';
@@ -200,14 +199,9 @@ class _ConfessionListScreenState extends ConsumerState<ConfessionListScreen> {
                     horizontal: 16,
                     vertical: 8,
                   ),
-                  itemCount: chapters.length + 1,
+                  itemCount: chapters.length,
                   itemBuilder: (context, index) {
-                    if (index == 0) {
-                      return const CatalogListIntro(
-                        text: kConfessionCatalogDescription,
-                      );
-                    }
-                    final item = chapters[index - 1];
+                    final item = chapters[index];
                     return _ConfessionListCard(
                       item: item,
                       onTap: () => _openChapter(item.chapter.chapterNumber),

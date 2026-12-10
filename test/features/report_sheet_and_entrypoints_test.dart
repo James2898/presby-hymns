@@ -581,7 +581,7 @@ void main() {
     );
 
     testWidgets(
-      'HomeScreen fits cleanly without scrolling on a compact 360x640 phone screen',
+      'HomeScreen renders all 4 catalog cards and footer cleanly without overflow on a compact 360x640 phone screen',
       (tester) async {
         tester.view.physicalSize = const Size(360, 640);
         tester.view.devicePixelRatio = 1.0;
@@ -602,7 +602,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(find.byType(SingleChildScrollView), findsNothing);
+        expect(find.byType(SingleChildScrollView), findsOneWidget);
         expect(find.byType(CatalogCard), findsNWidgets(4));
         expect(find.text('Report an Issue / Feedback'), findsOneWidget);
         expect(find.text('© 2026 Presbyterian Hymns'), findsOneWidget);

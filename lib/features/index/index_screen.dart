@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:presby_hymns/core/theme/app_colors.dart';
-import 'package:presby_hymns/core/widgets/catalog_list_intro.dart';
 
 import 'models/index_item.dart';
 import 'providers/index_provider.dart';
@@ -58,10 +57,11 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
 
     if (index != -1 && _scrollController.hasClients) {
       setState(() => _activeLetter = letter);
-      // Account for prepended CatalogListIntro item (~42px) + average card height (~115px)
-      const introOffset = 42.0;
-      final targetOffset = (index == 0 ? 0.0 : introOffset + index * 115.0)
-          .clamp(0.0, _scrollController.position.maxScrollExtent);
+      // Average height per card ~120px + headers
+      final targetOffset = (index * 115.0).clamp(
+        0.0,
+        _scrollController.position.maxScrollExtent,
+      );
       _scrollController.animateTo(
         targetOffset,
         duration: const Duration(milliseconds: 300),
@@ -236,24 +236,16 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
                           horizontal: 16,
                           vertical: 8,
                         ),
-                        itemCount:
-                            (activeSort == IndexSort.number
-                                ? numberedItems.length +
-                                      (unnumberedItems.isNotEmpty
-                                          ? unnumberedItems.length + 1
-                                          : 0)
-                                : items.length) +
-                            1,
+                        itemCount: activeSort == IndexSort.number
+                            ? numberedItems.length +
+                                  (unnumberedItems.isNotEmpty
+                                      ? unnumberedItems.length + 1
+                                      : 0)
+                            : items.length,
                         itemBuilder: (context, index) {
-                          if (index == 0) {
-                            return const CatalogListIntro(
-                              text: 'English and Tagalog liturgical hymns with lyrics and chords where available.',
-                            );
-                          }
-                          final listIndex = index - 1;
                           if (activeSort == IndexSort.number) {
-                            if (listIndex < numberedItems.length) {
-                              final item = numberedItems[listIndex];
+                            if (index < numberedItems.length) {
+                              final item = numberedItems[index];
                               return SongCard(
                                 item: item,
                                 onTap: () => widget.onHymnSelected?.call(
@@ -261,11 +253,11 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
                                   item.language,
                                 ),
                               );
-                            } else if (listIndex == numberedItems.length) {
+                            } else if (index == numberedItems.length) {
                               return const UnnumberedSectionHeader();
                             } else {
                               final unnumberedIndex =
-                                  listIndex - numberedItems.length - 1;
+                                  index - numberedItems.length - 1;
                               final item = unnumberedItems[unnumberedIndex];
                               return SongCard(
                                 item: item,
@@ -276,7 +268,7 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
                               );
                             }
                           } else {
-                            final item = items[listIndex];
+                            final item = items[index];
                             return SongCard(
                               item: item,
                               onTap: () => widget.onHymnSelected?.call(

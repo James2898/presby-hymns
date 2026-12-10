@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:presby_hymns/core/theme/app_colors.dart';
-import 'package:presby_hymns/core/widgets/catalog_list_intro.dart';
 import 'package:presby_hymns/data/database/app_database.dart';
 
 import '../providers/catechism_providers.dart';
@@ -223,14 +222,9 @@ class _CatechismListScreenState extends ConsumerState<CatechismListScreen> {
                     horizontal: 16,
                     vertical: 8,
                   ),
-                  itemCount: questions.length + 1,
+                  itemCount: questions.length,
                   itemBuilder: (context, index) {
-                    if (index == 0) {
-                      return const CatalogListIntro(
-                        text: 'Foundational Reformed questions and answers on Christian faith and duty.',
-                      );
-                    }
-                    final question = questions[index - 1];
+                    final question = questions[index];
                     return _CatechismListCard(
                       question: question,
                       numberColor: accentColor,

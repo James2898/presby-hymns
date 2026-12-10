@@ -194,7 +194,7 @@ void main() {
 
         expect(find.text('Westminster Confession of Faith'), findsOneWidget);
         expect(find.text('Tagalog'), findsNothing);
-        expect(find.text(kConfessionCatalogDescription), findsOneWidget);
+        expect(find.text(kConfessionCatalogDescription), findsNothing);
         expect(find.text('1'), findsOneWidget);
         expect(find.text('Of the Holy Scripture'), findsOneWidget);
         expect(find.text('3'), findsOneWidget);

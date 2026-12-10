@@ -3,6 +3,7 @@ import 'package:presby_hymns/core/theme/app_colors.dart';
 
 class CatalogCard extends StatelessWidget {
   final String title;
+  final Widget? leadingIcon;
   final String? description;
   final int? count;
   final String? countLabel;
@@ -20,6 +21,7 @@ class CatalogCard extends StatelessWidget {
   const CatalogCard({
     super.key,
     required this.title,
+    this.leadingIcon,
     this.description,
     this.count,
     this.countLabel,
@@ -133,16 +135,27 @@ class CatalogCard extends StatelessWidget {
                         ),
                         SizedBox(height: compact ? 6 : 8),
                       ],
-                      Text(
-                        title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: 'Space Grotesk',
-                          fontSize: compact ? 15.5 : 17,
-                          fontWeight: FontWeight.w700,
-                          color: effectiveTitleColor,
-                        ),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          if (leadingIcon != null) ...[
+                            leadingIcon!,
+                            SizedBox(width: compact ? 8 : 10),
+                          ],
+                          Expanded(
+                            child: Text(
+                              title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontFamily: 'Space Grotesk',
+                                fontSize: compact ? 15.5 : 17,
+                                fontWeight: FontWeight.w700,
+                                color: effectiveTitleColor,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                       if (description != null &&
                           description!.trim().isNotEmpty) ...[
