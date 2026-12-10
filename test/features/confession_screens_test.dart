@@ -194,7 +194,12 @@ void main() {
 
         expect(find.text('Westminster Confession of Faith'), findsOneWidget);
         expect(find.text('Tagalog'), findsNothing);
-        expect(find.text(kConfessionCatalogDescription), findsNothing);
+        expect(
+          find.text(
+            'Historic 1647 Reformed confession of Christian doctrine in 33 chapters with Scripture proofs.',
+          ),
+          findsNothing,
+        );
         expect(find.text('1'), findsOneWidget);
         expect(find.text('Of the Holy Scripture'), findsOneWidget);
         expect(find.text('3'), findsOneWidget);

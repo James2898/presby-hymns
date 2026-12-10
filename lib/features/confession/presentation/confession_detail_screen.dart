@@ -235,6 +235,7 @@ class _ConfessionDetailScreenState
                 _ConfessionHeaderCard(chapter: chapter),
                 const SizedBox(height: 12),
                 _TextSizeControlBar(
+                  fontSize: fontSize,
                   canDecrease: canDecrease,
                   canIncrease: canIncrease,
                   onDecrease: canDecrease
@@ -412,11 +413,13 @@ class _ConfessionHeaderCard extends StatelessWidget {
 
 class _TextSizeControlBar extends StatelessWidget {
   final bool canDecrease;
+  final double fontSize;
   final bool canIncrease;
   final VoidCallback? onDecrease;
   final VoidCallback? onIncrease;
 
   const _TextSizeControlBar({
+    required this.fontSize,
     required this.canDecrease,
     required this.canIncrease,
     required this.onDecrease,
@@ -478,7 +481,18 @@ class _TextSizeControlBar extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 8),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: Text(
+                  '${fontSize.toInt()}px',
+                  style: const TextStyle(
+                    fontFamily: 'Inter',
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+              ),
               Tooltip(
                 message: 'Increase text size',
                 child: OutlinedButton(

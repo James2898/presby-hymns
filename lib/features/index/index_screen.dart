@@ -1,9 +1,7 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:presby_hymns/core/theme/app_colors.dart';
-
 import 'models/index_item.dart';
 import 'providers/index_provider.dart';
 import 'widgets/az_rail.dart';
@@ -15,7 +13,10 @@ import 'widgets/unnumbered_section_header.dart';
 class IndexScreen extends ConsumerStatefulWidget {
   final void Function(int hymnId, String language)? onHymnSelected;
 
-  const IndexScreen({super.key, this.onHymnSelected});
+  const IndexScreen({
+    super.key,
+    this.onHymnSelected,
+  });
 
   @override
   ConsumerState<IndexScreen> createState() => _IndexScreenState();
@@ -121,15 +122,11 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
                     controller: _searchController,
                     onChanged: (val) {
                       _debounceTimer?.cancel();
-                      _debounceTimer = Timer(
-                        const Duration(milliseconds: 150),
-                        () {
-                          if (mounted) {
-                            ref.read(indexSearchQueryProvider.notifier).state =
-                                val;
-                          }
-                        },
-                      );
+                      _debounceTimer = Timer(const Duration(milliseconds: 150), () {
+                        if (mounted) {
+                          ref.read(indexSearchQueryProvider.notifier).state = val;
+                        }
+                      });
                     },
                     decoration: InputDecoration(
                       hintText: 'Search #, title, or lyrics...',
@@ -148,10 +145,7 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
                               onPressed: () {
                                 _debounceTimer?.cancel();
                                 _searchController.clear();
-                                ref
-                                        .read(indexSearchQueryProvider.notifier)
-                                        .state =
-                                    '';
+                                ref.read(indexSearchQueryProvider.notifier).state = '';
                               },
                             )
                           : null,
@@ -201,20 +195,14 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
                 }
 
                 final availableLetters = items
-                    .map(
-                      (item) => item.sortTitle.isNotEmpty
-                          ? item.sortTitle[0].toUpperCase()
-                          : '',
-                    )
+                    .map((item) => item.sortTitle.isNotEmpty
+                        ? item.sortTitle[0].toUpperCase()
+                        : '')
                     .where((l) => l.isNotEmpty && RegExp(r'[A-Z]').hasMatch(l))
                     .toSet();
 
-                final numberedItems = items
-                    .where((i) => !i.isUnnumbered)
-                    .toList();
-                final unnumberedItems = items
-                    .where((i) => i.isUnnumbered)
-                    .toList();
+                final numberedItems = items.where((i) => !i.isUnnumbered).toList();
+                final unnumberedItems = items.where((i) => i.isUnnumbered).toList();
 
                 return Column(
                   children: [
@@ -225,22 +213,15 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
                         child: AzRail(
                           availableLetters: availableLetters,
                           activeLetter: _activeLetter,
-                          onLetterSelected: (letter) =>
-                              _scrollToLetter(letter, items),
+                          onLetterSelected: (letter) => _scrollToLetter(letter, items),
                         ),
                       ),
                     Expanded(
                       child: ListView.builder(
                         controller: _scrollController,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 8,
-                        ),
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                         itemCount: activeSort == IndexSort.number
-                            ? numberedItems.length +
-                                  (unnumberedItems.isNotEmpty
-                                      ? unnumberedItems.length + 1
-                                      : 0)
+                            ? numberedItems.length + (unnumberedItems.isNotEmpty ? unnumberedItems.length + 1 : 0)
                             : items.length,
                         itemBuilder: (context, index) {
                           if (activeSort == IndexSort.number) {
@@ -248,33 +229,23 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
                               final item = numberedItems[index];
                               return SongCard(
                                 item: item,
-                                onTap: () => widget.onHymnSelected?.call(
-                                  item.hymnId,
-                                  item.language,
-                                ),
+                                onTap: () => widget.onHymnSelected?.call(item.hymnId, item.language),
                               );
                             } else if (index == numberedItems.length) {
                               return const UnnumberedSectionHeader();
                             } else {
-                              final unnumberedIndex =
-                                  index - numberedItems.length - 1;
+                              final unnumberedIndex = index - numberedItems.length - 1;
                               final item = unnumberedItems[unnumberedIndex];
                               return SongCard(
                                 item: item,
-                                onTap: () => widget.onHymnSelected?.call(
-                                  item.hymnId,
-                                  item.language,
-                                ),
+                                onTap: () => widget.onHymnSelected?.call(item.hymnId, item.language),
                               );
                             }
                           } else {
                             final item = items[index];
                             return SongCard(
                               item: item,
-                              onTap: () => widget.onHymnSelected?.call(
-                                item.hymnId,
-                                item.language,
-                              ),
+                              onTap: () => widget.onHymnSelected?.call(item.hymnId, item.language),
                             );
                           }
                         },

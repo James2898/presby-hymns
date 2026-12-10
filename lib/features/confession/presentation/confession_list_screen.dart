@@ -6,9 +6,6 @@ import '../models/confession_models.dart';
 import '../providers/confession_providers.dart';
 import 'confession_detail_screen.dart';
 
-const String kConfessionCatalogDescription =
-    'Historic 1647 Reformed confession of Christian doctrine in 33 chapters with Scripture proofs.';
-
 class ConfessionListScreen extends ConsumerStatefulWidget {
   final ValueChanged<int>? onChapterSelected;
 
