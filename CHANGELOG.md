@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-12-11
+
+### Added
+- **Cascadable YouTube Hymnal Player & Remote Link Catalog (`TASK-20261211-nwf`)**:
+  - Added `site/hymn-youtube.json` containing 161 verified active hymn-to-YouTube video ID mappings (`#145` -> `Xjev9he3rt4`) hosted via GitHub Pages at `/presby-hymns/hymn-youtube.json`, omitting the 5 placeholder (`#123`, `#136`, `#146`, `#151`, `#164`) and 7 dead/embed-disabled (`#10`, `#19`, `#62`, `#66`, `#152`, `#166`, `#170`) entries while leaving `assets/db/hymns.db`, Drift schemas, `kAppDbVersion`, and `tool/build_content.dart` unchanged.
+  - Added the self-contained Disposable Island module under `lib/features/reader/youtube/` (`hymn_youtube_catalog.dart`, `youtube_player_adapter.dart`, `youtube_providers.dart`, `hymn_youtube_player_island.dart`) implementing defensive JSON parsing, `--dart-define=YOUTUBE_LINKS_URL` configuration (with `.env.example` documentation), `SharedPreferences` caching with 6-hour TTL Stale-While-Revalidate + conditional `If-None-Match` (`304`/`200`), 8-second request timeout, 60-second passive failure cooldown, and `youtube_player_flutter: ^11.0.0` 16:9 playback (`showFullscreenButton: false`, `autoPlayWhenVisible: false`, `autoFullScreen: false`).
+  - Added collapsed `"Play YouTube"` + `"Uses mobile data"` idle controls below `SongControlsToolbar` in `ReaderScreen` (`lib/features/reader/reader_screen.dart`), manual `"Hide video"` / `"Playing • Show video"` / `"Paused • Show video"` audio-retaining surface toggle, `"Stop"` teardown, `EN <-> TL` same-hymn playback preservation (disposing cleanly on missing counterpart, Prev/Next navigation, or screen exit), 15-second initialization timeout, and inline error card with force-refresh `"Retry"`, `"Report broken link"`, and `"Stop"`.
+  - Added `youtube_player_android` R8 ProGuard keep rules in `android/app/proguard-rules.pro` and unit/widget test suites in `test/features/youtube_catalog_test.dart` and `test/features/youtube_player_island_test.dart`.
+  - Affected files: `site/hymn-youtube.json`, `lib/features/reader/youtube/`, `lib/features/reader/reader_screen.dart`, `pubspec.yaml`, `pubspec.lock`, `macos/Flutter/GeneratedPluginRegistrant.swift`, `.env.example`, `android/app/proguard-rules.pro`, `test/features/youtube_catalog_test.dart`, `test/features/youtube_player_island_test.dart`
+
+### Changed
+- **`ReportIssueSheet` Optional Category & Description Pre-Fill (`TASK-20261211-nwf`)**:
+  - Extended `showReportIssueSheet` and `ReportIssueSheet` in `lib/features/report/widgets/report_issue_sheet.dart` with optional `initialCategory` and `initialDescription` parameters so broken YouTube link reports pre-select `ReportCategory.bug`, default the bilingual UI to the active `ReaderScreen` language, and pre-fill hymn/video context without modifying `report-api/` or adding `url_launcher`.
+  - Affected files: `lib/features/report/widgets/report_issue_sheet.dart`
+
 ## [Unreleased] — 2026-12-10
 
 ### Added
