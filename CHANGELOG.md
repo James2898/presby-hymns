@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-12-10
+
+### Added
+- **Westminster Confession of Faith (1647) Content Pipeline, Searchable List & Detail Reader (`TASK-20261210-364`)**:
+  - Extracted the full 33-chapter, 172-section 1647 Westminster Confession of Faith into `raw_content/Westminster Confession of Faith.md` with external hyperlinks stripped, HTML/markup defects repaired (Chapter I deduplicated, Chapter XIX ordered `VI.`/`VII.`, Chapter II §II proofs `a`–`m`, missing superscripts restored, and 4 apparent Scripture citation fixes queued for owner verification), and Chapter I §II's 66-book Canon formatted into `Of the Old Testament` and `Of the New Testament` sub-blocks.
+  - Added `ConfessionParser` (`lib/core/confession/confession_parser.dart`), normalized `ConfessionChapters` / `ConfessionSections` tables (`language = 'EN'`) in `AppDatabase` (`schemaVersion` `3` → `4` with `onUpgrade` migration and regenerated `app_database.g.dart`), strict build-time validation and seeding in `tool/build_content.dart` (`PRAGMA user_version = 4`, `meta.schema_version = '4'`, and WCF counts in `build/content-report.md`), and `kAppDbVersion` `5` → `6` in `lib/data/database/connection/connection_native.dart`.
+  - Added `lib/features/confession/` (`ConfessionRepository`, Riverpod 3.x providers via `appDatabaseProvider`, `ConfessionSearchHelper` supporting Arabic/Roman chapter numbers + apostrophe-safe title/body search, English-only `ConfessionListScreen` with plain `32px` Space Grotesk chapter numerals, and `ConfessionDetailScreen` with `ReadingDetailScreen`-style single-language AppBar, `TEXT SIZE` `12.0`–`28.0` persisted under `confession_font_size`, inline superscripts, Option A Canon sub-blocks, per-section collapsible `Scripture Proofs`, boundary nav with scroll/proof collapse reset, `safeSetWakelock`, and not-found/error fallbacks).
+  - Added `ReportSource.confession` / `ReportContext.confession(...)` in `lib/features/report/models/report_models.dart` (defaulting Report Sheet to English) and `'confession'` allowlist/label support in `report-api/api/report.ts`.
+  - Added/updated parser, search, DB integrity (`OpenMode.readOnly`), report, and widget tests across `test/` and `report-api/tests/report.test.ts`.
+  - Affected files: `raw_content/Westminster Confession of Faith.md`, `lib/core/confession/confession_parser.dart`, `lib/data/database/app_database.dart`, `lib/data/database/app_database.g.dart`, `lib/data/database/connection/connection_native.dart`, `tool/build_content.dart`, `assets/db/hymns.db`, `lib/features/confession/`, `lib/features/report/models/report_models.dart`, `report-api/api/report.ts`, `report-api/tests/report.test.ts`, `test/core/confession_parser_test.dart`, `test/features/confession_screens_test.dart`, `test/data/database_integrity_test.dart`, `test/features/report_service_test.dart`, `test/features/report_sheet_and_entrypoints_test.dart`
+
+### Changed
+- **4-Card Home Screen Layout & Scrollable Catalog Intro Descriptions (`TASK-20261210-364`)**:
+  - Updated `CatalogCard` (`lib/features/home/presentation/widgets/catalog_card.dart`) to make `description` optional/nullable, added the 4th `Westminster Confession of Faith` (`Browse Confession`) card on `HomeScreen` (`lib/features/home/presentation/home_screen.dart`) wired via `HomeNavigationHost` (`lib/main.dart`) while keeping Home search Hymns-only, and tuned `compact < 730` / `allowLandscapeScroll < 600` thresholds so portrait viewports (`360×640`, `375×667`, `390×844`) render without vertical scrolling or overflow.
+  - Added shared `CatalogListIntro` (`lib/core/widgets/catalog_list_intro.dart`) and moved each catalog's one-line description to item `0` of `IndexScreen`, `ReadingsListScreen`, `CatechismListScreen`, and `ConfessionListScreen`, adjusting `IndexScreen._scrollToLetter` offset for the prepended intro item.
+  - Affected files: `lib/core/widgets/catalog_list_intro.dart`, `lib/features/home/presentation/widgets/catalog_card.dart`, `lib/features/home/presentation/home_screen.dart`, `lib/features/index/index_screen.dart`, `lib/features/readings/presentation/readings_list_screen.dart`, `lib/features/catechism/presentation/catechism_list_screen.dart`, `lib/main.dart`, `test/features/screens_test.dart`, `test/features/report_sheet_and_entrypoints_test.dart`, `test/widget_test.dart`
+
 ## [Unreleased] — 2026-12-04
 
 ### Added
