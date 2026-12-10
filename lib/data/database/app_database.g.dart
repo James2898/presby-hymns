@@ -2285,6 +2285,683 @@ class CatechismQuestionsCompanion extends UpdateCompanion<CatechismQuestion> {
   }
 }
 
+class $ConfessionChaptersTable extends ConfessionChapters
+    with TableInfo<$ConfessionChaptersTable, ConfessionChapter> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ConfessionChaptersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _languageMeta = const VerificationMeta(
+    'language',
+  );
+  @override
+  late final GeneratedColumn<String> language = GeneratedColumn<String>(
+    'language',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _chapterNumberMeta = const VerificationMeta(
+    'chapterNumber',
+  );
+  @override
+  late final GeneratedColumn<int> chapterNumber = GeneratedColumn<int>(
+    'chapter_number',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, language, chapterNumber, title];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'confession_chapters';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ConfessionChapter> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('language')) {
+      context.handle(
+        _languageMeta,
+        language.isAcceptableOrUnknown(data['language']!, _languageMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_languageMeta);
+    }
+    if (data.containsKey('chapter_number')) {
+      context.handle(
+        _chapterNumberMeta,
+        chapterNumber.isAcceptableOrUnknown(
+          data['chapter_number']!,
+          _chapterNumberMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_chapterNumberMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {language, chapterNumber},
+  ];
+  @override
+  ConfessionChapter map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ConfessionChapter(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      language: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}language'],
+      )!,
+      chapterNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}chapter_number'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+    );
+  }
+
+  @override
+  $ConfessionChaptersTable createAlias(String alias) {
+    return $ConfessionChaptersTable(attachedDatabase, alias);
+  }
+}
+
+class ConfessionChapter extends DataClass
+    implements Insertable<ConfessionChapter> {
+  final int id;
+  final String language;
+  final int chapterNumber;
+  final String title;
+  const ConfessionChapter({
+    required this.id,
+    required this.language,
+    required this.chapterNumber,
+    required this.title,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['language'] = Variable<String>(language);
+    map['chapter_number'] = Variable<int>(chapterNumber);
+    map['title'] = Variable<String>(title);
+    return map;
+  }
+
+  ConfessionChaptersCompanion toCompanion(bool nullToAbsent) {
+    return ConfessionChaptersCompanion(
+      id: Value(id),
+      language: Value(language),
+      chapterNumber: Value(chapterNumber),
+      title: Value(title),
+    );
+  }
+
+  factory ConfessionChapter.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ConfessionChapter(
+      id: serializer.fromJson<int>(json['id']),
+      language: serializer.fromJson<String>(json['language']),
+      chapterNumber: serializer.fromJson<int>(json['chapterNumber']),
+      title: serializer.fromJson<String>(json['title']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'language': serializer.toJson<String>(language),
+      'chapterNumber': serializer.toJson<int>(chapterNumber),
+      'title': serializer.toJson<String>(title),
+    };
+  }
+
+  ConfessionChapter copyWith({
+    int? id,
+    String? language,
+    int? chapterNumber,
+    String? title,
+  }) => ConfessionChapter(
+    id: id ?? this.id,
+    language: language ?? this.language,
+    chapterNumber: chapterNumber ?? this.chapterNumber,
+    title: title ?? this.title,
+  );
+  ConfessionChapter copyWithCompanion(ConfessionChaptersCompanion data) {
+    return ConfessionChapter(
+      id: data.id.present ? data.id.value : this.id,
+      language: data.language.present ? data.language.value : this.language,
+      chapterNumber: data.chapterNumber.present
+          ? data.chapterNumber.value
+          : this.chapterNumber,
+      title: data.title.present ? data.title.value : this.title,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ConfessionChapter(')
+          ..write('id: $id, ')
+          ..write('language: $language, ')
+          ..write('chapterNumber: $chapterNumber, ')
+          ..write('title: $title')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, language, chapterNumber, title);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ConfessionChapter &&
+          other.id == this.id &&
+          other.language == this.language &&
+          other.chapterNumber == this.chapterNumber &&
+          other.title == this.title);
+}
+
+class ConfessionChaptersCompanion extends UpdateCompanion<ConfessionChapter> {
+  final Value<int> id;
+  final Value<String> language;
+  final Value<int> chapterNumber;
+  final Value<String> title;
+  const ConfessionChaptersCompanion({
+    this.id = const Value.absent(),
+    this.language = const Value.absent(),
+    this.chapterNumber = const Value.absent(),
+    this.title = const Value.absent(),
+  });
+  ConfessionChaptersCompanion.insert({
+    this.id = const Value.absent(),
+    required String language,
+    required int chapterNumber,
+    required String title,
+  }) : language = Value(language),
+       chapterNumber = Value(chapterNumber),
+       title = Value(title);
+  static Insertable<ConfessionChapter> custom({
+    Expression<int>? id,
+    Expression<String>? language,
+    Expression<int>? chapterNumber,
+    Expression<String>? title,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (language != null) 'language': language,
+      if (chapterNumber != null) 'chapter_number': chapterNumber,
+      if (title != null) 'title': title,
+    });
+  }
+
+  ConfessionChaptersCompanion copyWith({
+    Value<int>? id,
+    Value<String>? language,
+    Value<int>? chapterNumber,
+    Value<String>? title,
+  }) {
+    return ConfessionChaptersCompanion(
+      id: id ?? this.id,
+      language: language ?? this.language,
+      chapterNumber: chapterNumber ?? this.chapterNumber,
+      title: title ?? this.title,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (language.present) {
+      map['language'] = Variable<String>(language.value);
+    }
+    if (chapterNumber.present) {
+      map['chapter_number'] = Variable<int>(chapterNumber.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ConfessionChaptersCompanion(')
+          ..write('id: $id, ')
+          ..write('language: $language, ')
+          ..write('chapterNumber: $chapterNumber, ')
+          ..write('title: $title')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ConfessionSectionsTable extends ConfessionSections
+    with TableInfo<$ConfessionSectionsTable, ConfessionSection> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ConfessionSectionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _chapterIdMeta = const VerificationMeta(
+    'chapterId',
+  );
+  @override
+  late final GeneratedColumn<int> chapterId = GeneratedColumn<int>(
+    'chapter_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES confession_chapters (id)',
+    ),
+  );
+  static const VerificationMeta _sectionNumberMeta = const VerificationMeta(
+    'sectionNumber',
+  );
+  @override
+  late final GeneratedColumn<int> sectionNumber = GeneratedColumn<int>(
+    'section_number',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _bodyMeta = const VerificationMeta('body');
+  @override
+  late final GeneratedColumn<String> body = GeneratedColumn<String>(
+    'body',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _scriptureProofsMeta = const VerificationMeta(
+    'scriptureProofs',
+  );
+  @override
+  late final GeneratedColumn<String> scriptureProofs = GeneratedColumn<String>(
+    'scripture_proofs',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    chapterId,
+    sectionNumber,
+    body,
+    scriptureProofs,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'confession_sections';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ConfessionSection> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('chapter_id')) {
+      context.handle(
+        _chapterIdMeta,
+        chapterId.isAcceptableOrUnknown(data['chapter_id']!, _chapterIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_chapterIdMeta);
+    }
+    if (data.containsKey('section_number')) {
+      context.handle(
+        _sectionNumberMeta,
+        sectionNumber.isAcceptableOrUnknown(
+          data['section_number']!,
+          _sectionNumberMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_sectionNumberMeta);
+    }
+    if (data.containsKey('body')) {
+      context.handle(
+        _bodyMeta,
+        body.isAcceptableOrUnknown(data['body']!, _bodyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bodyMeta);
+    }
+    if (data.containsKey('scripture_proofs')) {
+      context.handle(
+        _scriptureProofsMeta,
+        scriptureProofs.isAcceptableOrUnknown(
+          data['scripture_proofs']!,
+          _scriptureProofsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_scriptureProofsMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {chapterId, sectionNumber},
+  ];
+  @override
+  ConfessionSection map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ConfessionSection(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      chapterId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}chapter_id'],
+      )!,
+      sectionNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}section_number'],
+      )!,
+      body: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}body'],
+      )!,
+      scriptureProofs: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}scripture_proofs'],
+      )!,
+    );
+  }
+
+  @override
+  $ConfessionSectionsTable createAlias(String alias) {
+    return $ConfessionSectionsTable(attachedDatabase, alias);
+  }
+}
+
+class ConfessionSection extends DataClass
+    implements Insertable<ConfessionSection> {
+  final int id;
+  final int chapterId;
+  final int sectionNumber;
+  final String body;
+  final String scriptureProofs;
+  const ConfessionSection({
+    required this.id,
+    required this.chapterId,
+    required this.sectionNumber,
+    required this.body,
+    required this.scriptureProofs,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['chapter_id'] = Variable<int>(chapterId);
+    map['section_number'] = Variable<int>(sectionNumber);
+    map['body'] = Variable<String>(body);
+    map['scripture_proofs'] = Variable<String>(scriptureProofs);
+    return map;
+  }
+
+  ConfessionSectionsCompanion toCompanion(bool nullToAbsent) {
+    return ConfessionSectionsCompanion(
+      id: Value(id),
+      chapterId: Value(chapterId),
+      sectionNumber: Value(sectionNumber),
+      body: Value(body),
+      scriptureProofs: Value(scriptureProofs),
+    );
+  }
+
+  factory ConfessionSection.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ConfessionSection(
+      id: serializer.fromJson<int>(json['id']),
+      chapterId: serializer.fromJson<int>(json['chapterId']),
+      sectionNumber: serializer.fromJson<int>(json['sectionNumber']),
+      body: serializer.fromJson<String>(json['body']),
+      scriptureProofs: serializer.fromJson<String>(json['scriptureProofs']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'chapterId': serializer.toJson<int>(chapterId),
+      'sectionNumber': serializer.toJson<int>(sectionNumber),
+      'body': serializer.toJson<String>(body),
+      'scriptureProofs': serializer.toJson<String>(scriptureProofs),
+    };
+  }
+
+  ConfessionSection copyWith({
+    int? id,
+    int? chapterId,
+    int? sectionNumber,
+    String? body,
+    String? scriptureProofs,
+  }) => ConfessionSection(
+    id: id ?? this.id,
+    chapterId: chapterId ?? this.chapterId,
+    sectionNumber: sectionNumber ?? this.sectionNumber,
+    body: body ?? this.body,
+    scriptureProofs: scriptureProofs ?? this.scriptureProofs,
+  );
+  ConfessionSection copyWithCompanion(ConfessionSectionsCompanion data) {
+    return ConfessionSection(
+      id: data.id.present ? data.id.value : this.id,
+      chapterId: data.chapterId.present ? data.chapterId.value : this.chapterId,
+      sectionNumber: data.sectionNumber.present
+          ? data.sectionNumber.value
+          : this.sectionNumber,
+      body: data.body.present ? data.body.value : this.body,
+      scriptureProofs: data.scriptureProofs.present
+          ? data.scriptureProofs.value
+          : this.scriptureProofs,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ConfessionSection(')
+          ..write('id: $id, ')
+          ..write('chapterId: $chapterId, ')
+          ..write('sectionNumber: $sectionNumber, ')
+          ..write('body: $body, ')
+          ..write('scriptureProofs: $scriptureProofs')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, chapterId, sectionNumber, body, scriptureProofs);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ConfessionSection &&
+          other.id == this.id &&
+          other.chapterId == this.chapterId &&
+          other.sectionNumber == this.sectionNumber &&
+          other.body == this.body &&
+          other.scriptureProofs == this.scriptureProofs);
+}
+
+class ConfessionSectionsCompanion extends UpdateCompanion<ConfessionSection> {
+  final Value<int> id;
+  final Value<int> chapterId;
+  final Value<int> sectionNumber;
+  final Value<String> body;
+  final Value<String> scriptureProofs;
+  const ConfessionSectionsCompanion({
+    this.id = const Value.absent(),
+    this.chapterId = const Value.absent(),
+    this.sectionNumber = const Value.absent(),
+    this.body = const Value.absent(),
+    this.scriptureProofs = const Value.absent(),
+  });
+  ConfessionSectionsCompanion.insert({
+    this.id = const Value.absent(),
+    required int chapterId,
+    required int sectionNumber,
+    required String body,
+    required String scriptureProofs,
+  }) : chapterId = Value(chapterId),
+       sectionNumber = Value(sectionNumber),
+       body = Value(body),
+       scriptureProofs = Value(scriptureProofs);
+  static Insertable<ConfessionSection> custom({
+    Expression<int>? id,
+    Expression<int>? chapterId,
+    Expression<int>? sectionNumber,
+    Expression<String>? body,
+    Expression<String>? scriptureProofs,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (chapterId != null) 'chapter_id': chapterId,
+      if (sectionNumber != null) 'section_number': sectionNumber,
+      if (body != null) 'body': body,
+      if (scriptureProofs != null) 'scripture_proofs': scriptureProofs,
+    });
+  }
+
+  ConfessionSectionsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? chapterId,
+    Value<int>? sectionNumber,
+    Value<String>? body,
+    Value<String>? scriptureProofs,
+  }) {
+    return ConfessionSectionsCompanion(
+      id: id ?? this.id,
+      chapterId: chapterId ?? this.chapterId,
+      sectionNumber: sectionNumber ?? this.sectionNumber,
+      body: body ?? this.body,
+      scriptureProofs: scriptureProofs ?? this.scriptureProofs,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (chapterId.present) {
+      map['chapter_id'] = Variable<int>(chapterId.value);
+    }
+    if (sectionNumber.present) {
+      map['section_number'] = Variable<int>(sectionNumber.value);
+    }
+    if (body.present) {
+      map['body'] = Variable<String>(body.value);
+    }
+    if (scriptureProofs.present) {
+      map['scripture_proofs'] = Variable<String>(scriptureProofs.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ConfessionSectionsCompanion(')
+          ..write('id: $id, ')
+          ..write('chapterId: $chapterId, ')
+          ..write('sectionNumber: $sectionNumber, ')
+          ..write('body: $body, ')
+          ..write('scriptureProofs: $scriptureProofs')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -2296,6 +2973,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $ResponsiveReadingLinesTable(this);
   late final $CatechismQuestionsTable catechismQuestions =
       $CatechismQuestionsTable(this);
+  late final $ConfessionChaptersTable confessionChapters =
+      $ConfessionChaptersTable(this);
+  late final $ConfessionSectionsTable confessionSections =
+      $ConfessionSectionsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2306,6 +2987,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     responsiveReadings,
     responsiveReadingLines,
     catechismQuestions,
+    confessionChapters,
+    confessionSections,
   ];
 }
 
@@ -3991,6 +4674,638 @@ typedef $$CatechismQuestionsTableProcessedTableManager =
       CatechismQuestion,
       PrefetchHooks Function()
     >;
+typedef $$ConfessionChaptersTableCreateCompanionBuilder =
+    ConfessionChaptersCompanion Function({
+      Value<int> id,
+      required String language,
+      required int chapterNumber,
+      required String title,
+    });
+typedef $$ConfessionChaptersTableUpdateCompanionBuilder =
+    ConfessionChaptersCompanion Function({
+      Value<int> id,
+      Value<String> language,
+      Value<int> chapterNumber,
+      Value<String> title,
+    });
+
+final class $$ConfessionChaptersTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $ConfessionChaptersTable,
+          ConfessionChapter
+        > {
+  $$ConfessionChaptersTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static MultiTypedResultKey<$ConfessionSectionsTable, List<ConfessionSection>>
+  _confessionSectionsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.confessionSections,
+        aliasName: 'confession_chapters__id__confession_sections__chapter_id',
+      );
+
+  $$ConfessionSectionsTableProcessedTableManager get confessionSectionsRefs {
+    final manager = $$ConfessionSectionsTableTableManager(
+      $_db,
+      $_db.confessionSections,
+    ).filter((f) => f.chapterId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _confessionSectionsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$ConfessionChaptersTableFilterComposer
+    extends Composer<_$AppDatabase, $ConfessionChaptersTable> {
+  $$ConfessionChaptersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get language => $composableBuilder(
+    column: $table.language,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get chapterNumber => $composableBuilder(
+    column: $table.chapterNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> confessionSectionsRefs(
+    Expression<bool> Function($$ConfessionSectionsTableFilterComposer f) f,
+  ) {
+    final $$ConfessionSectionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.confessionSections,
+      getReferencedColumn: (t) => t.chapterId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ConfessionSectionsTableFilterComposer(
+            $db: $db,
+            $table: $db.confessionSections,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$ConfessionChaptersTableOrderingComposer
+    extends Composer<_$AppDatabase, $ConfessionChaptersTable> {
+  $$ConfessionChaptersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get language => $composableBuilder(
+    column: $table.language,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get chapterNumber => $composableBuilder(
+    column: $table.chapterNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ConfessionChaptersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ConfessionChaptersTable> {
+  $$ConfessionChaptersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get language =>
+      $composableBuilder(column: $table.language, builder: (column) => column);
+
+  GeneratedColumn<int> get chapterNumber => $composableBuilder(
+    column: $table.chapterNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  Expression<T> confessionSectionsRefs<T extends Object>(
+    Expression<T> Function($$ConfessionSectionsTableAnnotationComposer a) f,
+  ) {
+    final $$ConfessionSectionsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.confessionSections,
+          getReferencedColumn: (t) => t.chapterId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ConfessionSectionsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.confessionSections,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$ConfessionChaptersTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ConfessionChaptersTable,
+          ConfessionChapter,
+          $$ConfessionChaptersTableFilterComposer,
+          $$ConfessionChaptersTableOrderingComposer,
+          $$ConfessionChaptersTableAnnotationComposer,
+          $$ConfessionChaptersTableCreateCompanionBuilder,
+          $$ConfessionChaptersTableUpdateCompanionBuilder,
+          (ConfessionChapter, $$ConfessionChaptersTableReferences),
+          ConfessionChapter,
+          PrefetchHooks Function({bool confessionSectionsRefs})
+        > {
+  $$ConfessionChaptersTableTableManager(
+    _$AppDatabase db,
+    $ConfessionChaptersTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ConfessionChaptersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ConfessionChaptersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ConfessionChaptersTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> language = const Value.absent(),
+                Value<int> chapterNumber = const Value.absent(),
+                Value<String> title = const Value.absent(),
+              }) => ConfessionChaptersCompanion(
+                id: id,
+                language: language,
+                chapterNumber: chapterNumber,
+                title: title,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String language,
+                required int chapterNumber,
+                required String title,
+              }) => ConfessionChaptersCompanion.insert(
+                id: id,
+                language: language,
+                chapterNumber: chapterNumber,
+                title: title,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ConfessionChaptersTable, ConfessionChapter>(
+                    table,
+                  ),
+                  $$ConfessionChaptersTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({confessionSectionsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (confessionSectionsRefs) db.confessionSections,
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (confessionSectionsRefs)
+                    await $_getPrefetchedDataByColumns<
+                      ConfessionChapter,
+                      $ConfessionChaptersTable,
+                      ConfessionSection,
+                      $ConfessionSectionsTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$ConfessionChaptersTableReferences
+                          ._confessionSectionsRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$ConfessionChaptersTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).confessionSectionsRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'chapter_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ConfessionChaptersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ConfessionChaptersTable,
+      ConfessionChapter,
+      $$ConfessionChaptersTableFilterComposer,
+      $$ConfessionChaptersTableOrderingComposer,
+      $$ConfessionChaptersTableAnnotationComposer,
+      $$ConfessionChaptersTableCreateCompanionBuilder,
+      $$ConfessionChaptersTableUpdateCompanionBuilder,
+      (ConfessionChapter, $$ConfessionChaptersTableReferences),
+      ConfessionChapter,
+      PrefetchHooks Function({bool confessionSectionsRefs})
+    >;
+typedef $$ConfessionSectionsTableCreateCompanionBuilder =
+    ConfessionSectionsCompanion Function({
+      Value<int> id,
+      required int chapterId,
+      required int sectionNumber,
+      required String body,
+      required String scriptureProofs,
+    });
+typedef $$ConfessionSectionsTableUpdateCompanionBuilder =
+    ConfessionSectionsCompanion Function({
+      Value<int> id,
+      Value<int> chapterId,
+      Value<int> sectionNumber,
+      Value<String> body,
+      Value<String> scriptureProofs,
+    });
+
+final class $$ConfessionSectionsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $ConfessionSectionsTable,
+          ConfessionSection
+        > {
+  $$ConfessionSectionsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $ConfessionChaptersTable _chapterIdTable(_$AppDatabase db) => db
+      .confessionChapters
+      .createAlias('confession_sections__chapter_id__confession_chapters__id');
+
+  $$ConfessionChaptersTableProcessedTableManager get chapterId {
+    final $_column = $_itemColumn<int>('chapter_id')!;
+
+    final manager = $$ConfessionChaptersTableTableManager(
+      $_db,
+      $_db.confessionChapters,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_chapterIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ConfessionSectionsTableFilterComposer
+    extends Composer<_$AppDatabase, $ConfessionSectionsTable> {
+  $$ConfessionSectionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sectionNumber => $composableBuilder(
+    column: $table.sectionNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get body => $composableBuilder(
+    column: $table.body,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get scriptureProofs => $composableBuilder(
+    column: $table.scriptureProofs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ConfessionChaptersTableFilterComposer get chapterId {
+    final $$ConfessionChaptersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.chapterId,
+      referencedTable: $db.confessionChapters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ConfessionChaptersTableFilterComposer(
+            $db: $db,
+            $table: $db.confessionChapters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ConfessionSectionsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ConfessionSectionsTable> {
+  $$ConfessionSectionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sectionNumber => $composableBuilder(
+    column: $table.sectionNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get body => $composableBuilder(
+    column: $table.body,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get scriptureProofs => $composableBuilder(
+    column: $table.scriptureProofs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ConfessionChaptersTableOrderingComposer get chapterId {
+    final $$ConfessionChaptersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.chapterId,
+      referencedTable: $db.confessionChapters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ConfessionChaptersTableOrderingComposer(
+            $db: $db,
+            $table: $db.confessionChapters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ConfessionSectionsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ConfessionSectionsTable> {
+  $$ConfessionSectionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get sectionNumber => $composableBuilder(
+    column: $table.sectionNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get body =>
+      $composableBuilder(column: $table.body, builder: (column) => column);
+
+  GeneratedColumn<String> get scriptureProofs => $composableBuilder(
+    column: $table.scriptureProofs,
+    builder: (column) => column,
+  );
+
+  $$ConfessionChaptersTableAnnotationComposer get chapterId {
+    final $$ConfessionChaptersTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.chapterId,
+          referencedTable: $db.confessionChapters,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ConfessionChaptersTableAnnotationComposer(
+                $db: $db,
+                $table: $db.confessionChapters,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$ConfessionSectionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ConfessionSectionsTable,
+          ConfessionSection,
+          $$ConfessionSectionsTableFilterComposer,
+          $$ConfessionSectionsTableOrderingComposer,
+          $$ConfessionSectionsTableAnnotationComposer,
+          $$ConfessionSectionsTableCreateCompanionBuilder,
+          $$ConfessionSectionsTableUpdateCompanionBuilder,
+          (ConfessionSection, $$ConfessionSectionsTableReferences),
+          ConfessionSection,
+          PrefetchHooks Function({bool chapterId})
+        > {
+  $$ConfessionSectionsTableTableManager(
+    _$AppDatabase db,
+    $ConfessionSectionsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ConfessionSectionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ConfessionSectionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ConfessionSectionsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> chapterId = const Value.absent(),
+                Value<int> sectionNumber = const Value.absent(),
+                Value<String> body = const Value.absent(),
+                Value<String> scriptureProofs = const Value.absent(),
+              }) => ConfessionSectionsCompanion(
+                id: id,
+                chapterId: chapterId,
+                sectionNumber: sectionNumber,
+                body: body,
+                scriptureProofs: scriptureProofs,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int chapterId,
+                required int sectionNumber,
+                required String body,
+                required String scriptureProofs,
+              }) => ConfessionSectionsCompanion.insert(
+                id: id,
+                chapterId: chapterId,
+                sectionNumber: sectionNumber,
+                body: body,
+                scriptureProofs: scriptureProofs,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ConfessionSectionsTable, ConfessionSection>(
+                    table,
+                  ),
+                  $$ConfessionSectionsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({chapterId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (chapterId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.chapterId,
+                        referencedTable: $$ConfessionSectionsTableReferences
+                            ._chapterIdTable(db),
+                        referencedColumn: $$ConfessionSectionsTableReferences
+                            ._chapterIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ConfessionSectionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ConfessionSectionsTable,
+      ConfessionSection,
+      $$ConfessionSectionsTableFilterComposer,
+      $$ConfessionSectionsTableOrderingComposer,
+      $$ConfessionSectionsTableAnnotationComposer,
+      $$ConfessionSectionsTableCreateCompanionBuilder,
+      $$ConfessionSectionsTableUpdateCompanionBuilder,
+      (ConfessionSection, $$ConfessionSectionsTableReferences),
+      ConfessionSection,
+      PrefetchHooks Function({bool chapterId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -4008,4 +5323,8 @@ class $AppDatabaseManager {
       );
   $$CatechismQuestionsTableTableManager get catechismQuestions =>
       $$CatechismQuestionsTableTableManager(_db, _db.catechismQuestions);
+  $$ConfessionChaptersTableTableManager get confessionChapters =>
+      $$ConfessionChaptersTableTableManager(_db, _db.confessionChapters);
+  $$ConfessionSectionsTableTableManager get confessionSections =>
+      $$ConfessionSectionsTableTableManager(_db, _db.confessionSections);
 }

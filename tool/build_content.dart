@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:sqlite3/sqlite3.dart';
 import 'package:presby_hymns/core/catechism/catechism_parser.dart';
 import 'package:presby_hymns/core/chordpro/chordpro_parser.dart';
+import 'package:presby_hymns/core/confession/confession_parser.dart';
 import 'package:presby_hymns/core/readings/responsive_reading_parser.dart';
 import 'package:presby_hymns/core/search/search_normalizer.dart';
 
@@ -39,6 +40,8 @@ class ContentReport {
   final int responsiveReadingsCount;
   final int responsiveReadingLinesCount;
   final int catechismQuestionsCount;
+  final int confessionChaptersCount;
+  final int confessionSectionsCount;
   final List<ValidationError> errors;
   final List<String> warnings;
 
@@ -54,6 +57,8 @@ class ContentReport {
     required this.responsiveReadingsCount,
     required this.responsiveReadingLinesCount,
     required this.catechismQuestionsCount,
+    required this.confessionChaptersCount,
+    required this.confessionSectionsCount,
     required this.errors,
     required this.warnings,
   });
@@ -81,6 +86,12 @@ class ContentReport {
       '- **Westminster Shorter Catechism Questions:** $catechismQuestionsCount',
     );
     buffer.writeln(
+      '- **Westminster Confession Chapters:** $confessionChaptersCount',
+    );
+    buffer.writeln(
+      '- **Westminster Confession Sections:** $confessionSectionsCount',
+    );
+    buffer.writeln(
       '- **Verse Numbering Anomalies:** ${errors.where((e) => e.message.contains("Verse")).length}',
     );
     buffer.writeln(
@@ -99,7 +110,7 @@ class ContentReport {
       buffer.writeln('## Validation Passed');
       buffer.writeln();
       buffer.writeln(
-        'All hymn texts, responsive readings, and catechism questions passed structural, chord syntax, contiguous numbering, and parity checks.',
+        'All hymn texts, responsive readings, catechism questions, and confession chapters passed structural, chord syntax, contiguous numbering, and parity checks.',
       );
       buffer.writeln();
     }
@@ -397,6 +408,35 @@ void main() {
     parsedCatechism.addAll(parsedLang);
   }
 
+  // Parse and validate Westminster Confession of Faith (EN, Chapters 1..33)
+  final confessionFile = File('raw_content/Westminster Confession of Faith.md');
+  List<ParsedConfessionChapter> parsedConfession = const [];
+  if (!confessionFile.existsSync()) {
+    errors.add(
+      ValidationError(
+        file: confessionFile.path,
+        message:
+            'Missing required Westminster Confession of Faith source file.',
+      ),
+    );
+  } else {
+    final confessionRaw = confessionFile.readAsStringSync();
+    parsedConfession = ConfessionParser.parse(confessionRaw, language: 'EN');
+    final confessionIssues = ConfessionParser.validate(
+      parsedConfession,
+      expectedChapterCount: 33,
+    );
+    for (final issue in confessionIssues) {
+      errors.add(
+        ValidationError(file: confessionFile.path, message: issue.toString()),
+      );
+    }
+  }
+  final totalConfessionSections = parsedConfession.fold<int>(
+    0,
+    (sum, c) => sum + c.sections.length,
+  );
+
   // Count paired hymns
   final pairedCount = allNumbers
       .where((n) => enDocs.containsKey(n) && tlDocs.containsKey(n))
@@ -412,6 +452,8 @@ void main() {
     responsiveReadingsCount: parsedReadings.length,
     responsiveReadingLinesCount: totalReadingLines,
     catechismQuestionsCount: parsedCatechism.length,
+    confessionChaptersCount: parsedConfession.length,
+    confessionSectionsCount: totalConfessionSections,
     errors: errors,
     warnings: warnings,
   );
@@ -518,14 +560,37 @@ void main() {
 
     CREATE INDEX idx_catechism_lang_num ON catechism_questions(language, number);
 
-    PRAGMA user_version = 3;
+    CREATE TABLE confession_chapters (
+      id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+      language TEXT NOT NULL CHECK (language IN ('EN', 'TL')),
+      chapter_number INTEGER NOT NULL,
+      title TEXT NOT NULL,
+      UNIQUE (language, chapter_number)
+    );
+
+    CREATE INDEX idx_confession_chapters_lang_num
+      ON confession_chapters(language, chapter_number);
+
+    CREATE TABLE confession_sections (
+      id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+      chapter_id INTEGER NOT NULL REFERENCES confession_chapters(id) ON DELETE CASCADE,
+      section_number INTEGER NOT NULL,
+      body TEXT NOT NULL,
+      scripture_proofs TEXT NOT NULL,
+      UNIQUE (chapter_id, section_number)
+    );
+
+    CREATE INDEX idx_confession_sections_chapter_num
+      ON confession_sections(chapter_id, section_number);
+
+    PRAGMA user_version = 4;
   ''');
 
   final now = DateTime.now().toIso8601String();
   db.execute("INSERT INTO meta(key, value) VALUES('content_version', ?);", [
     now,
   ]);
-  db.execute("INSERT INTO meta(key, value) VALUES('schema_version', '3');");
+  db.execute("INSERT INTO meta(key, value) VALUES('schema_version', '4');");
 
   int hymnsCount = 0;
   int enCount = 0;
@@ -661,6 +726,39 @@ void main() {
   }
   insertCatechismStmt.close();
 
+  // Insert Westminster Confession of Faith chapters & sections
+  int confessionChaptersInserted = 0;
+  int confessionSectionsInserted = 0;
+  final insertConfessionChapterStmt = db.prepare('''
+    INSERT INTO confession_chapters(language, chapter_number, title)
+    VALUES(?, ?, ?);
+  ''');
+  final insertConfessionSectionStmt = db.prepare('''
+    INSERT INTO confession_sections(chapter_id, section_number, body, scripture_proofs)
+    VALUES(?, ?, ?, ?);
+  ''');
+  for (final chapter in parsedConfession) {
+    insertConfessionChapterStmt.execute([
+      chapter.language,
+      chapter.chapterNumber,
+      chapter.title,
+    ]);
+    final chapterId = db.lastInsertRowId;
+    confessionChaptersInserted++;
+
+    for (final section in chapter.sections) {
+      insertConfessionSectionStmt.execute([
+        chapterId,
+        section.sectionNumber,
+        section.body,
+        section.scriptureProofs,
+      ]);
+      confessionSectionsInserted++;
+    }
+  }
+  insertConfessionChapterStmt.close();
+  insertConfessionSectionStmt.close();
+
   // Summary
   print('Successfully compiled database:');
   print('  Unique Hymns: $hymnsCount');
@@ -670,6 +768,8 @@ void main() {
   print('  Tagalog Responsive Readings: $readingsInserted');
   print('  Responsive Reading Lines: $readingLinesInserted');
   print('  Westminster Shorter Catechism Questions: $catechismInserted');
+  print('  Westminster Confession Chapters: $confessionChaptersInserted');
+  print('  Westminster Confession Sections: $confessionSectionsInserted');
   print(
     '  Database size: ${(dbFile.lengthSync() / 1024).toStringAsFixed(1)} KB',
   );

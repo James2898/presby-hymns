@@ -9,6 +9,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:presby_hymns/data/database/app_database.dart';
 import 'package:presby_hymns/features/catechism/presentation/catechism_detail_screen.dart';
+import 'package:presby_hymns/features/confession/presentation/confession_detail_screen.dart';
 import 'package:presby_hymns/features/home/presentation/home_screen.dart';
 import 'package:presby_hymns/features/home/presentation/widgets/catalog_card.dart';
 import 'package:presby_hymns/features/reader/widgets/reader_header.dart';
@@ -24,17 +25,15 @@ class _FakeReportService extends ReportService {
   final bool configuredOverride;
   final List<ReportPayload> submittedPayloads = [];
 
-  _FakeReportService({
-    required this.onSubmit,
-    this.configuredOverride = true,
-  }) : super(
-         endpoint: configuredOverride
-             ? 'https://relay.example.test/api/report'
-             : '',
-         client: MockClient((_) async => http.Response('{"ok":true}', 200)),
-         appVersionLoader: () async => '0.3.0+3',
-         platformOverride: 'android',
-       );
+  _FakeReportService({required this.onSubmit, this.configuredOverride = true})
+    : super(
+        endpoint: configuredOverride
+            ? 'https://relay.example.test/api/report'
+            : '',
+        client: MockClient((_) async => http.Response('{"ok":true}', 200)),
+        appVersionLoader: () async => '0.3.0+3',
+        platformOverride: 'android',
+      );
 
   @override
   Future<ReportResult> submitReport(ReportPayload payload) async {
@@ -130,10 +129,7 @@ void main() {
         await tester.enterText(find.byType(TextField), '   abc   ');
         await tester.tap(find.text('Submit'));
         await tester.pump();
-        expect(
-          find.textContaining('at least 5 characters'),
-          findsOneWidget,
-        );
+        expect(find.textContaining('at least 5 characters'), findsOneWidget);
         expect(fakeService.submittedPayloads, isEmpty);
 
         // Select another category chip & enter valid description
@@ -194,8 +190,7 @@ void main() {
               return const ReportFailure(
                 kind: ReportFailureKind.rateLimited,
                 statusCode: 429,
-                message:
-                    'Too many reports were sent recently. Please wait a moment before retrying, or copy the report.',
+                message: 'Too many reports were sent recently. Please wait a moment before retrying, or copy the report.',
               );
             }
             return const ReportSuccess();
@@ -410,8 +405,7 @@ void main() {
               language: 'EN',
               number: 1,
               question: 'What is the chief end of man?',
-              answer:
-                  'Man’s chief end is to glorify God, and to enjoy him for ever.',
+              answer: 'Man’s chief end is to glorify God, and to enjoy him for ever.',
               scriptureProofs: '1 Cor. 10:31',
             ),
           );
@@ -553,7 +547,7 @@ void main() {
     );
 
     testWidgets(
-      'HomeScreen preserves no-AppBar and 3-CatalogCard invariants while opening general ReportIssueSheet',
+      'HomeScreen preserves no-AppBar and 4-CatalogCard invariants while opening general ReportIssueSheet',
       (tester) async {
         final fakeService = _FakeReportService(
           onSubmit: (_) async => const ReportSuccess(),
@@ -571,7 +565,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(AppBar), findsNothing);
-        expect(find.byType(CatalogCard), findsNWidgets(3));
+        expect(find.byType(CatalogCard), findsNWidgets(4));
         expect(find.text('© 2026 Presbyterian Hymns'), findsOneWidget);
         expect(find.text('v0.3.0+3'), findsOneWidget);
 
@@ -587,7 +581,7 @@ void main() {
     );
 
     testWidgets(
-      'HomeScreen fits cleanly without scrolling on a compact 360x640 phone screen',
+      'HomeScreen renders all 4 catalog cards and footer cleanly without overflow on a compact 360x640 phone screen',
       (tester) async {
         tester.view.physicalSize = const Size(360, 640);
         tester.view.devicePixelRatio = 1.0;
@@ -608,8 +602,8 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(find.byType(SingleChildScrollView), findsNothing);
-        expect(find.byType(CatalogCard), findsNWidgets(3));
+        expect(find.byType(SingleChildScrollView), findsOneWidget);
+        expect(find.byType(CatalogCard), findsNWidgets(4));
         expect(find.text('Report an Issue / Feedback'), findsOneWidget);
         expect(find.text('© 2026 Presbyterian Hymns'), findsOneWidget);
         expect(find.text('v0.3.0+3'), findsOneWidget);
@@ -669,6 +663,78 @@ void main() {
         expect(
           find.text('Naipadala na ang ulat. Salamat sa iyong tulong.'),
           findsOneWidget,
+        );
+      },
+    );
+
+    testWidgets(
+      'ConfessionDetailScreen overflow menu opens ReportIssueSheet defaulted to English with confession source',
+      (tester) async {
+        final chapterId = await db
+            .into(db.confessionChapters)
+            .insert(
+              ConfessionChaptersCompanion.insert(
+                language: 'EN',
+                chapterNumber: 1,
+                title: 'Of the Holy Scripture',
+              ),
+            );
+        await db
+            .into(db.confessionSections)
+            .insert(
+              ConfessionSectionsCompanion.insert(
+                chapterId: chapterId,
+                sectionNumber: 1,
+                body: 'Although the light of nature.^[a]',
+                scriptureProofs: 'a. Psa 19:1-3.',
+              ),
+            );
+
+        final fakeService = _FakeReportService(
+          onSubmit: (_) async => const ReportSuccess(),
+        );
+
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              appDatabaseProvider.overrideWithValue(db),
+              reportServiceProvider.overrideWithValue(fakeService),
+            ],
+            child: const MaterialApp(
+              home: ConfessionDetailScreen(chapterNumber: 1),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.byIcon(Icons.more_vert));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Report a problem'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(ReportIssueSheet), findsOneWidget);
+        expect(find.text('Report an Issue'), findsOneWidget);
+        expect(
+          find.text('Westminster Confession Ch.1 (EN) – Of the Holy Scripture'),
+          findsOneWidget,
+        );
+
+        await tester.enterText(
+          find.byType(TextField),
+          'Scripture reference typo in section 1.',
+        );
+        await tester.pump();
+        await tester.tap(find.text('Submit'));
+        await tester.pumpAndSettle();
+
+        expect(fakeService.submittedPayloads.length, equals(1));
+        expect(
+          fakeService.submittedPayloads.single.context.source,
+          equals(ReportSource.confession),
+        );
+        expect(
+          fakeService.submittedPayloads.single.context.language,
+          equals('EN'),
         );
       },
     );

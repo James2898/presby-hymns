@@ -5,6 +5,7 @@ enum ReportSource {
   hymn('hymn', ReportCategory.typo),
   reading('reading', ReportCategory.typo),
   catechism('catechism', ReportCategory.typo),
+  confession('confession', ReportCategory.typo),
   general('general', ReportCategory.bug);
 
   final String wireValue;
@@ -116,6 +117,25 @@ class ReportContext {
       ),
       itemNumber: number,
       title: _truncate(cleanQuestion, 200),
+      language: normalizedLang,
+    );
+  }
+
+  factory ReportContext.confession({
+    required int chapterNumber,
+    required String chapterTitle,
+    String language = 'EN',
+  }) {
+    final normalizedLang = _normalizeLanguage(language);
+    final cleanTitle = chapterTitle.trim();
+    return ReportContext(
+      source: ReportSource.confession,
+      label: _truncate(
+        'Westminster Confession Ch.$chapterNumber ($normalizedLang) – $cleanTitle',
+        300,
+      ),
+      itemNumber: chapterNumber,
+      title: _truncate(cleanTitle, 200),
       language: normalizedLang,
     );
   }

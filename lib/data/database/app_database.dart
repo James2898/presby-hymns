@@ -74,6 +74,31 @@ class CatechismQuestions extends Table {
   ];
 }
 
+class ConfessionChapters extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get language => text()();
+  IntColumn get chapterNumber => integer()();
+  TextColumn get title => text()();
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {language, chapterNumber},
+  ];
+}
+
+class ConfessionSections extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get chapterId => integer().references(ConfessionChapters, #id)();
+  IntColumn get sectionNumber => integer()();
+  TextColumn get body => text()();
+  TextColumn get scriptureProofs => text()();
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {chapterId, sectionNumber},
+  ];
+}
+
 @DriftDatabase(
   tables: [
     Hymns,
@@ -81,13 +106,15 @@ class CatechismQuestions extends Table {
     ResponsiveReadings,
     ResponsiveReadingLines,
     CatechismQuestions,
+    ConfessionChapters,
+    ConfessionSections,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? e]) : super(e ?? openAppDatabaseConnection());
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -97,6 +124,10 @@ class AppDatabase extends _$AppDatabase {
     onUpgrade: (m, from, to) async {
       if (from < 3) {
         await m.createTable(catechismQuestions);
+      }
+      if (from < 4) {
+        await m.createTable(confessionChapters);
+        await m.createTable(confessionSections);
       }
     },
   );
