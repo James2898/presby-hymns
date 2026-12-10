@@ -65,6 +65,22 @@ void main() {
       );
       expect(catechism.title, equals('What is the chief end of man?'));
 
+      final confession = ReportContext.confession(
+        chapterNumber: 1,
+        chapterTitle: 'Of the Holy Scripture',
+        language: 'EN',
+      );
+      expect(confession.source, equals(ReportSource.confession));
+      expect(confession.source.wireValue, equals('confession'));
+      expect(confession.source.defaultCategory, equals(ReportCategory.typo));
+      expect(
+        confession.label,
+        equals('Westminster Confession Ch.1 (EN) – Of the Holy Scripture'),
+      );
+      expect(confession.itemNumber, equals(1));
+      expect(confession.title, equals('Of the Holy Scripture'));
+      expect(confession.language, equals('EN'));
+
       const general = ReportContext.general();
       expect(general.source, equals(ReportSource.general));
       expect(general.label, equals('General / App-wide'));
@@ -125,101 +141,133 @@ void main() {
       platform: 'web',
     );
 
-    test('returns unconfigured failure when endpoint is empty or invalid', () async {
-      var invoked = false;
-      final mockClient = MockClient((_) async {
-        invoked = true;
-        return http.Response('{"ok":true}', 200);
-      });
+    test(
+      'returns unconfigured failure when endpoint is empty or invalid',
+      () async {
+        var invoked = false;
+        final mockClient = MockClient((_) async {
+          invoked = true;
+          return http.Response('{"ok":true}', 200);
+        });
 
-      for (final badEndpoint in ['', '   ', 'not-a-url', 'ftp://example.com/a']) {
-        final service = ReportService(
-          endpoint: badEndpoint,
+        for (final badEndpoint in [
+          '',
+          '   ',
+          'not-a-url',
+          'ftp://example.com/a',
+        ]) {
+          final service = ReportService(
+            endpoint: badEndpoint,
+            client: mockClient,
+          );
+          expect(service.isConfigured, isFalse);
+          final result = await service.submitReport(samplePayload);
+          expect(result, isA<ReportFailure>());
+          expect(
+            (result as ReportFailure).kind,
+            equals(ReportFailureKind.unconfigured),
+          );
+        }
+        expect(invoked, isFalse);
+      },
+    );
+
+    test(
+      'sends JSON payload and attaches X-Report-Key only when configured',
+      () async {
+        final capturedHeaders = <Map<String, String>>[];
+        Map<String, dynamic>? capturedBody;
+
+        final mockClient = MockClient((request) async {
+          capturedHeaders.add(Map<String, String>.from(request.headers));
+          capturedBody = jsonDecode(request.body) as Map<String, dynamic>;
+          return http.Response('{"ok":true}', 200);
+        });
+
+        final serviceWithKey = ReportService(
+          endpoint: 'https://relay.example.test/api/report',
+          clientKey: 'test-client-key',
           client: mockClient,
         );
-        expect(service.isConfigured, isFalse);
-        final result = await service.submitReport(samplePayload);
-        expect(result, isA<ReportFailure>());
-        expect(
-          (result as ReportFailure).kind,
-          equals(ReportFailureKind.unconfigured),
-        );
-      }
-      expect(invoked, isFalse);
-    });
+        final res1 = await serviceWithKey.submitReport(samplePayload);
+        expect(res1, isA<ReportSuccess>());
+        expect(capturedHeaders.last['X-Report-Key'], equals('test-client-key'));
+        expect(capturedHeaders.last['Accept'], equals('application/json'));
+        expect(capturedBody?['source'], equals('general'));
+        expect(capturedBody?['category'], equals('bug'));
 
-    test('sends JSON payload and attaches X-Report-Key only when configured', () async {
-      final capturedHeaders = <Map<String, String>>[];
-      Map<String, dynamic>? capturedBody;
-
-      final mockClient = MockClient((request) async {
-        capturedHeaders.add(Map<String, String>.from(request.headers));
-        capturedBody = jsonDecode(request.body) as Map<String, dynamic>;
-        return http.Response('{"ok":true}', 200);
-      });
-
-      final serviceWithKey = ReportService(
-        endpoint: 'https://relay.example.test/api/report',
-        clientKey: 'test-client-key',
-        client: mockClient,
-      );
-      final res1 = await serviceWithKey.submitReport(samplePayload);
-      expect(res1, isA<ReportSuccess>());
-      expect(capturedHeaders.last['X-Report-Key'], equals('test-client-key'));
-      expect(capturedHeaders.last['Accept'], equals('application/json'));
-      expect(capturedBody?['source'], equals('general'));
-      expect(capturedBody?['category'], equals('bug'));
-
-      final serviceWithoutKey = ReportService(
-        endpoint: 'https://relay.example.test/api/report',
-        clientKey: '',
-        client: mockClient,
-      );
-      final res2 = await serviceWithoutKey.submitReport(samplePayload);
-      expect(res2, isA<ReportSuccess>());
-      expect(capturedHeaders.last.containsKey('X-Report-Key'), isFalse);
-    });
-
-    test('accepts HTTP 200, 201, 202 and maps error status codes accurately', () async {
-      Future<ReportResult> sendWithStatus(int status, {String body = ''}) {
-        final service = ReportService(
+        final serviceWithoutKey = ReportService(
           endpoint: 'https://relay.example.test/api/report',
-          client: MockClient((_) async => http.Response(body, status)),
+          clientKey: '',
+          client: mockClient,
         );
-        return service.submitReport(samplePayload);
-      }
+        final res2 = await serviceWithoutKey.submitReport(samplePayload);
+        expect(res2, isA<ReportSuccess>());
+        expect(capturedHeaders.last.containsKey('X-Report-Key'), isFalse);
+      },
+    );
 
-      expect(await sendWithStatus(200, body: '{"ok":true}'), isA<ReportSuccess>());
-      expect(await sendWithStatus(201, body: '{"ok":true}'), isA<ReportSuccess>());
-      expect(await sendWithStatus(202), isA<ReportSuccess>());
+    test(
+      'accepts HTTP 200, 201, 202 and maps error status codes accurately',
+      () async {
+        Future<ReportResult> sendWithStatus(int status, {String body = ''}) {
+          final service = ReportService(
+            endpoint: 'https://relay.example.test/api/report',
+            client: MockClient((_) async => http.Response(body, status)),
+          );
+          return service.submitReport(samplePayload);
+        }
 
-      final okFalse = await sendWithStatus(200, body: '{"ok":false}');
-      expect((okFalse as ReportFailure).kind, equals(ReportFailureKind.serverError));
+        expect(
+          await sendWithStatus(200, body: '{"ok":true}'),
+          isA<ReportSuccess>(),
+        );
+        expect(
+          await sendWithStatus(201, body: '{"ok":true}'),
+          isA<ReportSuccess>(),
+        );
+        expect(await sendWithStatus(202), isA<ReportSuccess>());
 
-      for (final code in [400, 413]) {
-        final res = await sendWithStatus(code);
-        expect((res as ReportFailure).kind, equals(ReportFailureKind.validation));
-        expect(res.statusCode, equals(code));
-      }
+        final okFalse = await sendWithStatus(200, body: '{"ok":false}');
+        expect(
+          (okFalse as ReportFailure).kind,
+          equals(ReportFailureKind.serverError),
+        );
 
-      for (final code in [401, 403]) {
-        final res = await sendWithStatus(code);
-        expect((res as ReportFailure).kind, equals(ReportFailureKind.unauthorized));
-        expect(res.statusCode, equals(code));
-      }
+        for (final code in [400, 413]) {
+          final res = await sendWithStatus(code);
+          expect(
+            (res as ReportFailure).kind,
+            equals(ReportFailureKind.validation),
+          );
+          expect(res.statusCode, equals(code));
+        }
 
-      final rateLimited = await sendWithStatus(429);
-      expect(
-        (rateLimited as ReportFailure).kind,
-        equals(ReportFailureKind.rateLimited),
-      );
+        for (final code in [401, 403]) {
+          final res = await sendWithStatus(code);
+          expect(
+            (res as ReportFailure).kind,
+            equals(ReportFailureKind.unauthorized),
+          );
+          expect(res.statusCode, equals(code));
+        }
 
-      for (final code in [405, 500, 502, 503]) {
-        final res = await sendWithStatus(code);
-        expect((res as ReportFailure).kind, equals(ReportFailureKind.serverError));
-        expect(res.statusCode, equals(code));
-      }
-    });
+        final rateLimited = await sendWithStatus(429);
+        expect(
+          (rateLimited as ReportFailure).kind,
+          equals(ReportFailureKind.rateLimited),
+        );
+
+        for (final code in [405, 500, 502, 503]) {
+          final res = await sendWithStatus(code);
+          expect(
+            (res as ReportFailure).kind,
+            equals(ReportFailureKind.serverError),
+          );
+          expect(res.statusCode, equals(code));
+        }
+      },
+    );
 
     test('maps timeout and network ClientException cleanly', () async {
       final timeoutService = ReportService(
@@ -249,11 +297,14 @@ void main() {
       );
     });
 
-    test('falls back safely to unknown appVersion when loader throws', () async {
-      final service = ReportService(
-        appVersionLoader: () async => throw StateError('No plugin'),
-      );
-      expect(await service.loadAppVersion(), equals('unknown'));
-    });
+    test(
+      'falls back safely to unknown appVersion when loader throws',
+      () async {
+        final service = ReportService(
+          appVersionLoader: () async => throw StateError('No plugin'),
+        );
+        expect(await service.loadAppVersion(), equals('unknown'));
+      },
+    );
   });
 }

@@ -18,6 +18,7 @@ const SOURCE_LABELS: Record<string, string> = Object.assign(
     hymn: 'Hymn',
     reading: 'Tugunang Pagbasa',
     catechism: 'Shorter Catechism',
+    confession: 'Westminster Confession',
     general: 'General',
   },
 );
@@ -46,7 +47,7 @@ const ALLOWED_PLATFORMS = new Set([
 
 const ALLOWED_LANGUAGES = new Set(['EN', 'TL']);
 
-type ReportSource = 'hymn' | 'reading' | 'catechism' | 'general';
+type ReportSource = 'hymn' | 'reading' | 'catechism' | 'confession' | 'general';
 type ReportCategory =
   | 'typo'
   | 'chords'

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:presby_hymns/core/theme/app_colors.dart';
+import 'package:presby_hymns/core/widgets/catalog_list_intro.dart';
 import 'package:presby_hymns/data/database/app_database.dart';
 
 import '../providers/readings_providers.dart';
@@ -171,9 +172,14 @@ class _ReadingsListScreenState extends ConsumerState<ReadingsListScreen> {
                     horizontal: 16,
                     vertical: 8,
                   ),
-                  itemCount: readings.length,
+                  itemCount: readings.length + 1,
                   itemBuilder: (context, index) {
-                    final reading = readings[index];
+                    if (index == 0) {
+                      return const CatalogListIntro(
+                        text: 'Mga tugunang pagbasa mula sa Banal na Kasulatan para sa pagsamba.',
+                      );
+                    }
+                    final reading = readings[index - 1];
                     return _ReadingListCard(
                       reading: reading,
                       onTap: () => _openReading(reading.id),

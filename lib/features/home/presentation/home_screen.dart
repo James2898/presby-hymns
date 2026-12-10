@@ -21,6 +21,7 @@ class HomeScreen extends ConsumerStatefulWidget {
   final void Function(String language)? onBrowseCatalog;
   final VoidCallback? onBrowseReadings;
   final VoidCallback? onBrowseCatechism;
+  final VoidCallback? onBrowseConfession;
 
   const HomeScreen({
     super.key,
@@ -28,6 +29,7 @@ class HomeScreen extends ConsumerStatefulWidget {
     this.onBrowseCatalog,
     this.onBrowseReadings,
     this.onBrowseCatechism,
+    this.onBrowseConfession,
   });
 
   @override
@@ -44,7 +46,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   Widget _buildCatalogCards({required bool compact}) {
-    final cardGap = compact ? 8.0 : 12.0;
+    final cardGap = compact ? 6.0 : 12.0;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -53,8 +55,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         CatalogCard(
           compact: compact,
           title: 'Hymns',
-          description:
-              'English and Tagalog liturgical hymns with lyrics and chords where available.',
           primaryColor: AppColors.primary,
           topBarColor: AppColors.primary,
           buttonLabel: 'Browse Hymns',
@@ -66,8 +66,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         CatalogCard(
           compact: compact,
           title: 'Tugunang Pagbasa',
-          description:
-              'Mga tugunang pagbasa mula sa Banal na Kasulatan para sa pagsamba.',
           primaryColor: AppColors.accentText,
           topBarColor: AppColors.accent,
           buttonLabel: 'Tingnan ang mga Pagbasa',
@@ -79,13 +77,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         CatalogCard(
           compact: compact,
           title: 'Westminster Shorter Catechism',
-          description:
-              'Foundational Reformed questions and answers on Christian faith and duty.',
           primaryColor: AppColors.primary,
           topBarColor: AppColors.primary,
           buttonLabel: 'Browse Catechism',
           onTap: () {
             widget.onBrowseCatechism?.call();
+          },
+        ),
+        SizedBox(height: cardGap),
+        CatalogCard(
+          compact: compact,
+          title: 'Westminster Confession of Faith',
+          primaryColor: AppColors.primary,
+          topBarColor: AppColors.primary,
+          buttonLabel: 'Browse Confession',
+          onTap: () {
+            widget.onBrowseConfession?.call();
           },
         ),
       ],
@@ -179,8 +186,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
-            final compact = constraints.maxHeight < 700;
-            final allowLandscapeScroll = constraints.maxHeight < 520;
+            final compact = constraints.maxHeight < 730;
+            final allowLandscapeScroll = constraints.maxHeight < 600;
             final outerPadding = EdgeInsets.symmetric(
               horizontal: 16,
               vertical: compact ? 8 : 12,
@@ -259,7 +266,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               color: AppColors.canvasEn,
                               child: SingleChildScrollView(
                                 padding: EdgeInsets.only(
-                                  bottom: MediaQuery.viewInsetsOf(context).bottom,
+                                  bottom: MediaQuery.viewInsetsOf(context)
+                                      .bottom,
                                 ),
                                 child: searchDropdown,
                               ),

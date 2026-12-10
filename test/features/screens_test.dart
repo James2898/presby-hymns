@@ -172,10 +172,30 @@ void main() {
               scriptureProofs: '1 Cor. 10:31; Rom. 11:36; Ps. 73:25-28',
             ),
           );
+      final confessionChapterId = await db
+          .into(db.confessionChapters)
+          .insert(
+            ConfessionChaptersCompanion.insert(
+              language: 'EN',
+              chapterNumber: 1,
+              title: 'Of the Holy Scripture',
+            ),
+          );
+      await db
+          .into(db.confessionSections)
+          .insert(
+            ConfessionSectionsCompanion.insert(
+              chapterId: confessionChapterId,
+              sectionNumber: 1,
+              body: 'Although the light of nature, and the works of creation and providence, do so far manifest the goodness of God.^[a]',
+              scriptureProofs: 'a. Psa 19:1-3.',
+            ),
+          );
 
       String? browsedCatalog;
       bool browsedReadings = false;
       bool browsedCatechism = false;
+      bool browsedConfession = false;
 
       await tester.pumpWidget(
         ProviderScope(
@@ -185,6 +205,7 @@ void main() {
               onBrowseCatalog: (lang) => browsedCatalog = lang,
               onBrowseReadings: () => browsedReadings = true,
               onBrowseCatechism: () => browsedCatechism = true,
+              onBrowseConfession: () => browsedConfession = true,
             ),
           ),
         ),
@@ -201,28 +222,33 @@ void main() {
       expect(find.text('English Hymnal'), findsNothing);
       expect(find.text('Tagalog Himnaryo'), findsNothing);
 
-      // Strictly 3 CatalogCards in order (AC-1)
+      // Strictly 4 CatalogCards in order with descriptions omitted (AC-1, AC-2)
       final cards = tester
           .widgetList<CatalogCard>(find.byType(CatalogCard))
           .toList();
-      expect(cards.length, equals(3));
+      expect(cards.length, equals(4));
       expect(cards[0].title, equals('Hymns'));
       expect(cards[1].title, equals('Tugunang Pagbasa'));
       expect(cards[2].title, equals('Westminster Shorter Catechism'));
+      expect(cards[3].title, equals('Westminster Confession of Faith'));
+      for (final card in cards) {
+        expect(card.description, isNull);
+        expect(card.count, isNull);
+      }
 
       // Unified Hymns card shows no count metadata row
-      expect(cards[0].count, isNull);
       expect(find.text('3 Hymns'), findsNothing);
 
-      // Tugunang Pagbasa card shows Tagalog button and no count
-      expect(cards[1].count, isNull);
+      // Tugunang Pagbasa card shows Tagalog button
       expect(find.text('Tingnan ang mga Pagbasa'), findsOneWidget);
 
-      // Westminster Shorter Catechism card is enabled with AppColors.primary, no Coming soon badge, no count
-      expect(cards[2].count, isNull);
+      // Westminster Shorter Catechism & Confession cards use AppColors.primary
       expect(cards[2].enabled, isTrue);
       expect(cards[2].primaryColor, equals(AppColors.primary));
       expect(cards[2].topBarColor, equals(AppColors.primary));
+      expect(cards[3].enabled, isTrue);
+      expect(cards[3].primaryColor, equals(AppColors.primary));
+      expect(cards[3].topBarColor, equals(AppColors.primary));
       expect(find.text('Coming soon'), findsNothing);
       final wscButton = tester.widget<ElevatedButton>(
         find.descendant(
@@ -251,7 +277,14 @@ void main() {
       await tester.pump();
       expect(browsedCatechism, isTrue);
 
-      // Home search stays hymns-only: searching reading or catechism phrases returns no results
+      // Tapping Westminster Confession card invokes onBrowseConfession
+      await tester.ensureVisible(find.text('Browse Confession'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Browse Confession'));
+      await tester.pump();
+      expect(browsedConfession, isTrue);
+
+      // Home search stays hymns-only: searching reading, catechism, or confession returns no results
       await tester.ensureVisible(find.byType(TextField));
       await tester.pumpAndSettle();
       for (final query in [
@@ -260,6 +293,8 @@ void main() {
         'glorify God',
         'Westminster',
         'Q1',
+        'Holy Scripture',
+        'light of nature',
       ]) {
         await tester.enterText(find.byType(TextField), query);
         await tester.pump(const Duration(milliseconds: 300));
@@ -268,6 +303,12 @@ void main() {
           find.text('What is the chief end of man?'),
           findsNothing,
           reason: 'Home search must not return catechism entries for "$query"',
+        );
+        expect(
+          find.text('Of the Holy Scripture'),
+          findsNothing,
+          reason:
+              'Home search must not return confession chapters for "$query"',
         );
       }
     },
@@ -285,9 +326,15 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
 
-      // AC-6 Filter tabs exist
+      // AC-6 Filter tabs exist & moved catalog description renders at top of list
       expect(find.text('All Hymns'), findsOneWidget);
       expect(find.text('English'), findsOneWidget);
+      expect(
+        find.text(
+          'English and Tagalog liturgical hymns with lyrics and chords where available.',
+        ),
+        findsOneWidget,
+      );
       expect(find.text('Tagalog'), findsOneWidget);
 
       // AC-7 Sort toggle exists
