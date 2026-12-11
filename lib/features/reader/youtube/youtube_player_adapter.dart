@@ -69,7 +69,8 @@ class _DefaultYoutubePlayerSurfaceState
         showControls: true,
         showFullscreenButton: false,
         strictRelatedVideos: true,
-        privacyEnhancedMode: true,
+        // Use standard youtube.com embed to avoid youtube-nocookie.com SABR Error 5 drops.
+        privacyEnhancedMode: false,
         playsInline: true,
       ),
       onLoadError: (loadError) {

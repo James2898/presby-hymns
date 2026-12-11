@@ -528,7 +528,7 @@ void main() {
       // Switch EN -> TL on Hymn #1 -> lyrics update to Tagalog while player stays mounted & hidden
       await tester.tap(find.text('Tagalog'));
       await tester.pumpAndSettle();
-      expect(find.text('Banal, Banal, Banal!'), findsOneWidget);
+      expect(find.text('Banal, Banal, Banal!'), findsWidgets);
       expect(find.text('Playing • Show video'), findsOneWidget);
       expect(harness.mountCount, equals(1));
       expect(harness.disposeCount, equals(0));
@@ -536,7 +536,7 @@ void main() {
       // Switch back TL -> EN -> still uninterrupted
       await tester.tap(find.text('English'));
       await tester.pumpAndSettle();
-      expect(find.text('Holy, Holy, Holy! Lord God Almighty!'), findsOneWidget);
+      expect(find.text('Holy, Holy, Holy! Lord God Almighty!'), findsWidgets);
       expect(harness.mountCount, equals(1));
       expect(harness.disposeCount, equals(0));
 

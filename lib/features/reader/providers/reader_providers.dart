@@ -77,7 +77,7 @@ class ReaderPreferencesNotifier extends StateNotifier<ReaderPreferences> {
           fontSize: prefs?.getDouble('settings.fontSize') ?? 19.0,
           lineSpacing: prefs?.getDouble('settings.lineSpacing') ?? 1.5,
           textAlign: _parseAlign(prefs?.getString('settings.textAlign')),
-          hideChords: prefs?.getBool('settings.hideChords') ?? false,
+          hideChords: prefs?.getBool('settings.hideChords') ?? true,
         ));
 
   static ReaderTextAlign _parseAlign(String? name) {
