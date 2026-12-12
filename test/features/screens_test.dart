@@ -379,9 +379,9 @@ void main() {
       expect(find.byIcon(Icons.menu_book), findsNothing);
       expect(find.byIcon(Icons.translate), findsNothing);
 
-      // AC-13 Synchronized ChordPro layout
-      expect(find.text('Holy, Holy, Holy! Lord God Almighty!'), findsOneWidget);
-      expect(find.text('D'), findsWidgets);
+      // AC-13 Synchronized ChordPro layout (chords hidden by default for fresh users)
+      expect(find.text('Holy, Holy, Holy! Lord God Almighty!'), findsWidgets);
+      expect(find.text('D'), findsNothing);
 
       // AC-14 Controls summary
       expect(find.textContaining('Capo 0'), findsOneWidget);
@@ -424,11 +424,15 @@ void main() {
       await tester.tap(find.text('SONG CONTROLS'));
       await tester.pumpAndSettle();
 
-      // Text Alignment controls in SongControlsToolbar
+      // Text Alignment controls & Show/Hide Chords toggle in SongControlsToolbar
       expect(find.byIcon(Icons.format_align_left), findsOneWidget);
       expect(find.byIcon(Icons.format_align_center), findsOneWidget);
       expect(find.byIcon(Icons.format_align_right), findsOneWidget);
       expect(find.byIcon(Icons.format_align_justify), findsOneWidget);
+      expect(find.text('Show Chords'), findsOneWidget);
+      await tester.tap(find.text('Show Chords'));
+      await tester.pumpAndSettle();
+      expect(find.text('Hide Chords'), findsOneWidget);
     },
   );
 
