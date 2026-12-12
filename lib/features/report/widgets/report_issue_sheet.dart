@@ -10,6 +10,8 @@ import '../services/report_service.dart';
 Future<void> showReportIssueSheet(
   BuildContext context, {
   required ReportContext reportContext,
+  ReportCategory? initialCategory,
+  String? initialDescription,
 }) async {
   final messenger = ScaffoldMessenger.maybeOf(context);
   final result = await showModalBottomSheet<({bool submitted, bool isTagalog})>(
@@ -20,7 +22,11 @@ Future<void> showReportIssueSheet(
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
     ),
-    builder: (_) => ReportIssueSheet(reportContext: reportContext),
+    builder: (_) => ReportIssueSheet(
+      reportContext: reportContext,
+      initialCategory: initialCategory,
+      initialDescription: initialDescription,
+    ),
   );
 
   if (result != null &&
@@ -39,8 +45,15 @@ Future<void> showReportIssueSheet(
 
 class ReportIssueSheet extends ConsumerStatefulWidget {
   final ReportContext reportContext;
+  final ReportCategory? initialCategory;
+  final String? initialDescription;
 
-  const ReportIssueSheet({super.key, required this.reportContext});
+  const ReportIssueSheet({
+    super.key,
+    required this.reportContext,
+    this.initialCategory,
+    this.initialDescription,
+  });
 
   @override
   ConsumerState<ReportIssueSheet> createState() => _ReportIssueSheetState();
@@ -55,8 +68,13 @@ class _ReportIssueSheetState extends ConsumerState<ReportIssueSheet> {
   @override
   void initState() {
     super.initState();
-    _selectedCategory = widget.reportContext.source.defaultCategory;
+    _selectedCategory =
+        widget.initialCategory ?? widget.reportContext.source.defaultCategory;
     _isTagalog = widget.reportContext.language?.toUpperCase() == 'TL';
+    final initialDesc = widget.initialDescription;
+    if (initialDesc != null && initialDesc.isNotEmpty) {
+      _descriptionController.text = initialDesc;
+    }
     _loadAppVersion();
   }
 

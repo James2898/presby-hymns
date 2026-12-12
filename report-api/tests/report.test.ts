@@ -426,6 +426,52 @@ describe('report-api /api/report handler', () => {
     assert.ok(String(capturedPayload['subject']).includes('General / App-wide'));
   });
 
+  it('accepts confession source and formats Westminster Confession subject/body', async () => {
+    let capturedPayload: Record<string, unknown> = {};
+    globalThis.fetch = (async (_input: string | URL | Request, init?: RequestInit) => {
+      capturedPayload = JSON.parse(String(init?.body ?? '{}')) as Record<
+        string,
+        unknown
+      >;
+      return new Response(JSON.stringify({ id: 'email_confession' }), {
+        status: 200,
+      });
+    }) as typeof fetch;
+
+    const res = await POST(
+      makePostRequest({
+        source: 'confession',
+        category: 'typo',
+        description: 'Section 2 scripture proof typo in Chapter 1.',
+        website: '',
+        context: {
+          label: 'Westminster Confession Ch.1 (EN) – Of the Holy Scripture',
+          itemNumber: 1,
+          isUnnumbered: null,
+          title: 'Of the Holy Scripture',
+          language: 'EN',
+          soundingKey: null,
+          originalKey: null,
+          capo: null,
+          scriptureReference: null,
+        },
+        appVersion: '0.4.0+4',
+        platform: 'web',
+      }),
+    );
+
+    assert.equal(res.status, 200);
+    assert.ok(
+      String(capturedPayload['subject']).includes('Westminster Confession'),
+    );
+    assert.ok(
+      String(capturedPayload['html']).includes('Westminster Confession'),
+    );
+    assert.ok(
+      String(capturedPayload['text']).includes('Of the Holy Scripture'),
+    );
+  });
+
   it('returns generic 502 on Resend failure or network error without leaking upstream details', async () => {
     globalThis.fetch = (async () =>
       new Response(

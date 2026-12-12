@@ -148,7 +148,7 @@
         </a>
         <a class="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-ui text-label-ui transition-all shadow-sm active:translate-y-0.5" href="#download-box">
           <span class="material-symbols-outlined text-[18px]">download</span>
-          <span class="hidden sm:inline">Download APK (<span class="release-tag">v0.4.0</span>)</span>
+          <span class="hidden sm:inline">Download APK (<span class="release-tag">v0.5.0</span>)</span>
           <span class="sm:hidden">Download</span>
         </a>
       </div>
@@ -164,7 +164,7 @@
           <!-- Release Badge -->
           <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary-container/70 text-on-secondary-container mb-6 shadow-sm">
             <span class="material-symbols-outlined text-[16px] text-secondary">star</span>
-            <span class="font-label-badge text-label-badge tracking-widest uppercase">Latest Release <span class="release-tag">v0.4.0</span> • Android APK &amp; Web App</span>
+            <span class="font-label-badge text-label-badge tracking-widest uppercase">Latest Release <span class="release-tag">v0.5.0</span> • Android APK &amp; Web App</span>
           </div>
 
           <!-- Main Headline -->
@@ -213,7 +213,7 @@
               </svg>
               <div class="flex flex-col text-left">
                 <span class="font-headline-title-mobile text-headline-title-mobile font-bold tracking-tight leading-none text-on-primary">Download APK</span>
-                <span class="font-caption-meta text-caption-meta text-primary-fixed opacity-90 mt-1"><span class="release-tag">v0.4.0</span> &bull; <span class="release-size">~20 MB</span> &bull; Android 7.0+</span>
+                <span class="font-caption-meta text-caption-meta text-primary-fixed opacity-90 mt-1"><span class="release-tag">v0.5.0</span> &bull; <span class="release-size">~20 MB</span> &bull; Android 7.0+</span>
               </div>
               <span class="material-symbols-outlined text-[20px] text-secondary-fixed ml-1">arrow_downward</span>
             </a>
@@ -1054,7 +1054,7 @@
           <span class="px-3.5 py-1 rounded-full bg-secondary text-on-secondary font-label-badge text-label-badge uppercase tracking-wider inline-block">Official Release</span>
           <h2 class="font-display-lg-mobile sm:font-display-lg sm:text-display-lg text-on-primary mt-4 tracking-tight">Begin Worshiping With Your Fellowship Today</h2>
           <p class="font-body-reading text-body-reading text-primary-fixed mt-3 max-w-xl mx-auto">
-            Download Presbyterian Hymns <span class="release-tag">v0.4.0</span> for Android or open the Web App in any browser. Free, open source, and ready offline.
+            Download Presbyterian Hymns <span class="release-tag">v0.5.0</span> for Android or open the Web App in any browser. Free, open source, and ready offline.
           </p>
 
           <!-- Co-Primary Download APK, Open Web App & All Releases Buttons -->
@@ -1064,7 +1064,7 @@
                 <span class="material-symbols-outlined text-[24px]">download</span>
                 <span class="download-label flex flex-col items-start text-left leading-tight">
                   <span>Download APK</span>
-                  <span class="text-[12px] font-normal opacity-90 font-caption-meta"><span class="release-tag">v0.4.0</span> &bull; <span class="release-size">~20 MB</span></span>
+                  <span class="text-[12px] font-normal opacity-90 font-caption-meta"><span class="release-tag">v0.5.0</span> &bull; <span class="release-size">~20 MB</span></span>
                 </span>
               </a>
 
@@ -1244,7 +1244,7 @@
             </li>
             <li>
               <a class="hover:text-primary transition-colors flex items-center gap-1.5" href="https://github.com/James2898/presby-hymns/releases" rel="noopener noreferrer" target="_blank">
-                <span>Release Notes (<span class="release-tag">v0.4.0</span>)</span>
+                <span>Release Notes (<span class="release-tag">v0.5.0</span>)</span>
                 <span class="material-symbols-outlined text-[14px]">open_in_new</span>
               </a>
             </li>
@@ -1513,7 +1513,7 @@
         .then(function(res) { return res.ok ? res.json() : null; })
         .then(function(data) {
           if (!data) return;
-          var tag = data.tag_name || 'v0.4.0';
+          var tag = data.tag_name || 'v0.5.0';
           document.querySelectorAll('.release-tag').forEach(function(el) { el.textContent = tag; });
           var apkAsset = data.assets && data.assets.find(function(a) { return a.name.endsWith('.apk'); });
           if (apkAsset) {

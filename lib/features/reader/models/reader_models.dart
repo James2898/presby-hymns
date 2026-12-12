@@ -38,7 +38,7 @@ class ReaderPreferences {
     this.fontSize = 19.0,
     this.lineSpacing = 1.5,
     this.textAlign = ReaderTextAlign.left,
-    this.hideChords = false,
+    this.hideChords = true,
   });
 
   ReaderPreferences copyWith({

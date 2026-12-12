@@ -12,7 +12,7 @@ void main() {
       reason: 'assets/db/hymns.db must exist',
     );
 
-    final db = sqlite3.open(dbFile.path);
+    final db = sqlite3.open(dbFile.path, mode: OpenMode.readOnly);
 
     // 1. Verify meta table
     final metaRows = db.select(
@@ -102,20 +102,20 @@ void main() {
           'All chord tokens must match musical regex. Invalid chords found:\n${invalidChords.join('\n')}',
     );
 
-    // 5. Verify PRAGMA user_version and meta schema_version match Drift v3
+    // 5. Verify PRAGMA user_version and meta schema_version match Drift v4
     final userVersion =
         db.select('PRAGMA user_version;').first.values.first as int;
     expect(
       userVersion,
-      equals(3),
-      reason: 'PRAGMA user_version must match Drift schemaVersion (3)',
+      equals(4),
+      reason: 'PRAGMA user_version must match Drift schemaVersion (4)',
     );
     final schemaVersionMeta =
         db
                 .select("SELECT value FROM meta WHERE key = 'schema_version';")
                 .first['value']
             as String;
-    expect(schemaVersionMeta, equals('3'));
+    expect(schemaVersionMeta, equals('4'));
 
     // 6. Verify Tagalog Responsive Readings table & lines (AC-8..AC-15)
     final readings = db.select(
@@ -328,6 +328,55 @@ void main() {
       expect((row['answer'] as String).trim().isNotEmpty, isTrue);
       expect((row['scripture_proofs'] as String).trim().isNotEmpty, isTrue);
     }
+
+    // 11. Verify Westminster Confession of Faith (33 chapters, 172 sections, EN)
+    final confessionChapters = db.select(
+      "SELECT id, language, chapter_number, title FROM confession_chapters WHERE language = 'EN' ORDER BY chapter_number ASC;",
+    );
+    expect(
+      confessionChapters.length,
+      equals(33),
+      reason: 'Must contain all 33 Westminster Confession chapters',
+    );
+
+    var totalConfessionSections = 0;
+    for (int i = 0; i < confessionChapters.length; i++) {
+      final ch = confessionChapters[i];
+      final chNum = ch['chapter_number'] as int;
+      final title = ch['title'] as String;
+      expect(chNum, equals(i + 1));
+      expect(title.trim().isNotEmpty, isTrue);
+
+      final sections = db.select(
+        'SELECT section_number, body, scripture_proofs FROM confession_sections WHERE chapter_id = ? ORDER BY section_number ASC;',
+        [ch['id']],
+      );
+      expect(sections.isNotEmpty, isTrue);
+      for (int s = 0; s < sections.length; s++) {
+        final sec = sections[s];
+        expect(sec['section_number'], equals(s + 1));
+        final body = sec['body'] as String;
+        final proofs = sec['scripture_proofs'] as String;
+        expect(body.trim().isNotEmpty, isTrue);
+        expect(proofs.trim().isNotEmpty, isTrue);
+        expect(body.contains('<'), isFalse);
+        expect(proofs.contains('biblia.com'), isFalse);
+      }
+      totalConfessionSections += sections.length;
+    }
+    expect(totalConfessionSections, equals(172));
+
+    // Spot-check Ch 1 §2 Canon blocks and Ch 33 title
+    expect(confessionChapters.first['title'], equals('Of the Holy Scripture'));
+    expect(confessionChapters.last['title'], equals('Of the Last Judgment'));
+    final ch1Sec2 =
+        db.select(
+              'SELECT body FROM confession_sections WHERE chapter_id = ? AND section_number = 2;',
+              [confessionChapters.first['id']],
+            ).first['body']
+            as String;
+    expect(ch1Sec2, contains('#### Of the Old Testament'));
+    expect(ch1Sec2, contains('#### Of the New Testament'));
 
     db.close();
   });

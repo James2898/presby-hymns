@@ -7,6 +7,7 @@ import 'package:presby_hymns/features/report/widgets/report_issue_sheet.dart';
 
 import 'providers/home_search_provider.dart';
 import 'widgets/catalog_card.dart';
+import 'widgets/catalog_icons.dart';
 import 'widgets/hero_banner.dart';
 import 'widgets/search_bar_widget.dart';
 import 'widgets/search_results_dropdown.dart';
@@ -21,6 +22,7 @@ class HomeScreen extends ConsumerStatefulWidget {
   final void Function(String language)? onBrowseCatalog;
   final VoidCallback? onBrowseReadings;
   final VoidCallback? onBrowseCatechism;
+  final VoidCallback? onBrowseConfession;
 
   const HomeScreen({
     super.key,
@@ -28,6 +30,7 @@ class HomeScreen extends ConsumerStatefulWidget {
     this.onBrowseCatalog,
     this.onBrowseReadings,
     this.onBrowseCatechism,
+    this.onBrowseConfession,
   });
 
   @override
@@ -44,7 +47,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   Widget _buildCatalogCards({required bool compact}) {
-    final cardGap = compact ? 8.0 : 12.0;
+    final cardGap = compact ? 6.0 : 12.0;
+    final iconSize = compact ? 20.0 : 22.0;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -55,6 +59,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           title: 'Hymns',
           description:
               'English and Tagalog liturgical hymns with lyrics and chords where available.',
+          leadingIcon: CatalogIcon(
+            kind: CatalogIconKind.hymnal,
+            color: AppColors.primary,
+            size: iconSize,
+          ),
           primaryColor: AppColors.primary,
           topBarColor: AppColors.primary,
           buttonLabel: 'Browse Hymns',
@@ -68,6 +77,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           title: 'Tugunang Pagbasa',
           description:
               'Mga tugunang pagbasa mula sa Banal na Kasulatan para sa pagsamba.',
+          leadingIcon: CatalogIcon(
+            kind: CatalogIconKind.readings,
+            color: AppColors.accentText,
+            size: iconSize,
+          ),
           primaryColor: AppColors.accentText,
           topBarColor: AppColors.accent,
           buttonLabel: 'Tingnan ang mga Pagbasa',
@@ -81,11 +95,34 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           title: 'Westminster Shorter Catechism',
           description:
               'Foundational Reformed questions and answers on Christian faith and duty.',
+          leadingIcon: CatalogIcon(
+            kind: CatalogIconKind.catechism,
+            color: AppColors.primary,
+            size: iconSize,
+          ),
           primaryColor: AppColors.primary,
           topBarColor: AppColors.primary,
           buttonLabel: 'Browse Catechism',
           onTap: () {
             widget.onBrowseCatechism?.call();
+          },
+        ),
+        SizedBox(height: cardGap),
+        CatalogCard(
+          compact: compact,
+          title: 'Westminster Confession of Faith',
+          description:
+              'Historic 1647 Reformed confession of Christian doctrine in 33 chapters with Scripture proofs.',
+          leadingIcon: CatalogIcon(
+            kind: CatalogIconKind.confession,
+            color: AppColors.primary,
+            size: iconSize,
+          ),
+          primaryColor: AppColors.primary,
+          topBarColor: AppColors.primary,
+          buttonLabel: 'Browse Confession',
+          onTap: () {
+            widget.onBrowseConfession?.call();
           },
         ),
       ],
@@ -179,8 +216,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
-            final compact = constraints.maxHeight < 700;
-            final allowLandscapeScroll = constraints.maxHeight < 520;
+            final compact = constraints.maxHeight < 730;
+            final allowLandscapeScroll = constraints.maxHeight < 600;
             final outerPadding = EdgeInsets.symmetric(
               horizontal: 16,
               vertical: compact ? 8 : 12,
@@ -242,16 +279,31 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   Expanded(
                     child: Stack(
                       children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            _buildCatalogCards(compact: compact),
-                            const Spacer(),
-                            _buildFooter(
-                              compact: compact,
-                              versionLabel: versionLabel,
-                            ),
-                          ],
+                        LayoutBuilder(
+                          builder: (context, innerConstraints) {
+                            return SingleChildScrollView(
+                              child: ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  minHeight: innerConstraints.maxHeight,
+                                ),
+                                child: IntrinsicHeight(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                      _buildCatalogCards(compact: compact),
+                                      const SizedBox(height: 12),
+                                      const Spacer(),
+                                      _buildFooter(
+                                        compact: compact,
+                                        versionLabel: versionLabel,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
                         ),
                         if (isSearching)
                           Positioned.fill(
@@ -259,7 +311,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               color: AppColors.canvasEn,
                               child: SingleChildScrollView(
                                 padding: EdgeInsets.only(
-                                  bottom: MediaQuery.viewInsetsOf(context).bottom,
+                                  bottom: MediaQuery.viewInsetsOf(context)
+                                      .bottom,
                                 ),
                                 child: searchDropdown,
                               ),
