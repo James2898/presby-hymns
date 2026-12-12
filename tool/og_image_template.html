@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Presbyterian Hymns — OG Image Template (1200×630)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Space+Grotesk:wght@600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background: #F5F6F4;
+    }
+    .og-canvas {
+      width: 1200px;
+      height: 630px;
+      background: #F5F6F4;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #1E2429;
+    }
+    .og-top-bar {
+      height: 8px;
+      width: 100%;
+      display: flex;
+      flex-shrink: 0;
+    }
+    .og-bar-navy { flex: 7; background: #2C3E50; }
+    .og-bar-gold { flex: 3; background: #C29B48; }
+    .og-inner {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 44px;
+      padding: 48px 56px;
+      box-sizing: border-box;
+      background: radial-gradient(circle at 85% 20%, rgba(194, 155, 72, 0.09), transparent 55%),
+                  radial-gradient(circle at 12% 88%, rgba(44, 62, 80, 0.06), transparent 50%),
+                  #F5F6F4;
+    }
+    .og-left {
+      flex: 1.05;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+    }
+    .og-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .og-logo-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1.5px solid #E0E2DC;
+      box-shadow: 0 4px 14px rgba(44, 62, 80, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      box-sizing: border-box;
+      flex-shrink: 0;
+    }
+    .og-logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+    .og-eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #7A5E1B;
+      text-transform: uppercase;
+    }
+    .og-title {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+      color: #2C3E50;
+      margin: 0 0 18px 0;
+    }
+    .og-subtitle {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 21px;
+      line-height: 1.45;
+      color: #4E5861;
+      margin: 0 0 26px 0;
+    }
+    .og-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+    .og-pill {
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+    .og-pill-navy { background: #2C3E50; color: #FFFFFF; }
+    .og-pill-gold { background: #F6EED9; color: #7A5E1B; border: 1px solid #E5D4A6; }
+    .og-pill-muted { background: #E4E7E3; color: #2C3E50; }
+    .og-domain {
+      font-size: 15px;
+      font-weight: 600;
+      color: #646E78;
+      letter-spacing: 0.01em;
+    }
+
+    /* Right Mini Hymn Card (GUARD-009 compliant) */
+    .og-right {
+      flex: 0.95;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hymn-card {
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: 18px;
+      border: 1.5px solid #DCE0DA;
+      box-shadow: 0 18px 42px rgba(44, 62, 80, 0.12), 0 2px 6px rgba(44, 62, 80, 0.05);
+      overflow: hidden;
+    }
+    .hymn-card-bar {
+      height: 6px;
+      background: #2C3E50;
+      width: 100%;
+    }
+    .hymn-card-body {
+      padding: 24px 26px 22px;
+    }
+    .hymn-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #ECEEE9;
+    }
+    .hymn-header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .hymn-num {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1;
+      color: #2C3E50;
+      width: 34px;
+      text-align: center;
+    }
+    .hymn-cat {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #7A5E1B;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .hymn-title {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #2C3E50;
+      line-height: 1.15;
+    }
+    .lang-pill {
+      display: inline-flex;
+      background: #E4E7E3;
+      padding: 3px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .lang-active {
+      background: #2C3E50;
+      color: #FFFFFF;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .lang-inactive {
+      color: #646E78;
+      padding: 5px 12px;
+    }
+    .hymn-meta {
+      display: flex;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .meta-gold {
+      background: #F6EED9;
+      color: #7A5E1B;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .meta-chip {
+      background: #EEF0EC;
+      color: #4E5861;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .hymn-lyrics {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 18px;
+    }
+    .lyric-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: flex-end;
+    }
+    .chord-word {
+      display: inline-flex;
+      flex-direction: column;
+    }
+    .chord {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #2C3E50;
+      line-height: 1.1;
+      margin-bottom: 2px;
+    }
+    .chord.ghost { opacity: 0; }
+    .word {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 19px;
+      line-height: 1.2;
+      color: #1E2429;
+    }
+    .hymn-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #EEF0EC;
+      padding: 10px 14px;
+      border-radius: 10px;
+    }
+    .cue-btn {
+      background: #2C3E50;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+    .paired-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #7A5E1B;
+    }
+  </style>
+</head>
+<body>
+  <div class="og-canvas">
+    <div class="og-top-bar">
+      <div class="og-bar-navy"></div>
+      <div class="og-bar-gold"></div>
+    </div>
+    <div class="og-inner">
+      <div class="og-left">
+        <div class="og-brand-row">
+          <div class="og-logo-badge">
+            <img src="{{EMBLEM_DATA_URI}}" alt="Presbyterian Hymns Emblem" />
+          </div>
+          <div class="og-eyebrow">REFORMED WORSHIP COMPANION</div>
+        </div>
+        <h1 class="og-title">Presbyterian<br/>Hymns</h1>
+        <p class="og-subtitle">Bilingual English &amp; Tagalog Hymnal, Responsive Readings, Shorter Catechism &amp; Westminster Confession</p>
+        <div class="og-pills">
+          <span class="og-pill og-pill-navy">Guitar Chords &amp; Capo</span>
+          <span class="og-pill og-pill-gold">Offline-First</span>
+          <span class="og-pill og-pill-muted">Android &amp; Web</span>
+        </div>
+        <div class="og-domain">james2898.github.io/presby-hymns</div>
+      </div>
+
+      <div class="og-right">
+        <div class="hymn-card">
+          <div class="hymn-card-bar"></div>
+          <div class="hymn-card-body">
+            <div class="hymn-header">
+              <div class="hymn-header-left">
+                <span class="hymn-num">1</span>
+                <div>
+                  <div class="hymn-cat">ENGLISH HYMNAL</div>
+                  <div class="hymn-title">Doxology</div>
+                </div>
+              </div>
+              <div class="lang-pill">
+                <span class="lang-active">English</span>
+                <span class="lang-inactive">Tagalog</span>
+              </div>
+            </div>
+
+            <div class="hymn-meta">
+              <span class="meta-gold">&#9834; Key of G</span>
+              <span class="meta-chip">Capo 0</span>
+              <span class="meta-chip">CAGED G-shape</span>
+            </div>
+
+            <div class="hymn-lyrics">
+              <div class="lyric-line">
+                <div class="chord-word"><span class="chord">G</span><span class="word">Praise God,</span></div>
+                <div class="chord-word"><span class="chord ghost">-</span><span class="word">from whom all blessings flow</span></div>
+              </div>
+              <div class="lyric-line">
+                <div class="chord-word"><span class="chord">G</span><span class="word">Praise Him,</span></div>
+                <div class="chord-word"><span class="chord">C&nbsp;&nbsp;D</span><span class="word">all creatures here below</span></div>
+              </div>
+              <div class="lyric-line">
+                <div class="chord-word"><span class="chord">E&nbsp;&nbsp;D</span><span class="word">Praise Him above,</span></div>
+                <div class="chord-word"><span class="chord">C&nbsp;&nbsp;D&nbsp;&nbsp;Em</span><span class="word">ye heav&rsquo;nly host</span></div>
+              </div>
+              <div class="lyric-line">
+                <div class="chord-word"><span class="chord">G</span><span class="word">Praise Father,</span></div>
+                <div class="chord-word"><span class="chord">D&nbsp;&nbsp;C&nbsp;&nbsp;D&nbsp;&nbsp;G</span><span class="word">Son and Holy Ghost.</span></div>
+              </div>
+            </div>
+
+            <div class="hymn-footer">
+              <span class="cue-btn">&#9834; G Pitch Cue</span>
+              <span class="paired-tag">EN &#8644; TL PAIRED</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

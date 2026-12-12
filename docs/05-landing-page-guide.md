@@ -117,6 +117,7 @@ When a new worship module ships in the app, add it to `site/index.html` using th
 | `#specifications` Card 2 | Offline bundled catalog summary counts | `build/content-report.md`, `tool/build_content.dart` |
 | FAQ Card 2 & Footer Explore Links | Summary counts in FAQ answer and footer anchor labels | `build/content-report.md` |
 | Release Fallback Tags (`.release-tag`, `.release-size`) & `#specifications` APK Size Card | Update fallback `v0.4.0` / `~59 MB` and verify the static `#specifications` APK size card matches the actual release APK size (the inline script auto-fetches latest release at runtime) | `pubspec.yaml`, GitHub Releases |
+| Social Link Preview (`site/og-image.png` & `<head>` `og:*` / `twitter:*` in `site/index.html` and `web/index.html`) | Keep copy evergreen; if branding or Hymn #1 layout changes, run `python3 tool/generate_og_image.py` (`1200×630`, `< 250 KB`) and click **Scrape Again** in Meta Sharing Debugger after deploying to `main` | `tool/og_image_template.html`, `tool/generate_og_image.py`, `assets/images/app_logo.png` |
 
 ---
 
@@ -124,7 +125,7 @@ When a new worship module ships in the app, add it to `site/index.html` using th
 
 `.github/workflows/deploy-pages.yml` builds the site by copying `site/.` into `_site/` and placing the compiled Flutter Web app (`--base-href /presby-hymns/app/ --no-web-resources-cdn`) into `_site/app/` with `_site/.nojekyll`.
 
-- **Always use relative paths** for local assets and the web app:
+- **Always use relative paths** for local assets and the web app (exception: `<link rel="canonical">`, `og:url`, `og:image`, and `twitter:image` must remain absolute `https://james2898.github.io/presby-hymns/...` URLs as required by social crawlers):
   - Web App links: `href="./app/"` (never `/app/`).
   - Favicon link & header/footer icon: `./favicon.png` (copied from `web/favicon.png`, derived from `assets/images/app_logo.png`).
   - Internal section jumps: `#hymns`, `#readings`, `#catechism`, `#features`, `#installation-guide`, `#specifications`, `#download-box`, `#sources-license`.
